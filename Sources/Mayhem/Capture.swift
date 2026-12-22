@@ -6,9 +6,10 @@ enum Capture {
     static let gameID = "com.riotgames.LeagueofLegends.GameClient"
 
     enum Problem: LocalizedError {
-        case missing, unclear, file, permission
+        case missing, unclear, file, permission, wrongDisplay
         var errorDescription: String? {
             switch self {
+            case .wrongDisplay: return "Return to fullscreen League on the shared display."
             case .missing: return "No visible League game. Open a match or import an image."
             case .unclear: return "Couldn’t read three cards. Check the slots or scan again."
             case .file: return "Couldn’t read this file. Try PNG or JPEG."
@@ -31,7 +32,22 @@ enum Capture {
     static func observe(_ selected: SCContentFilter?) async throws -> (CardRow?, CGRect) {
         let filter: SCContentFilter
         let frame: CGRect
-        if let selected, #available(macOS 15.2, *),
+        let config = SCStreamConfiguration()
+        var sharedDisplay: CGRect?
+        if let selected, selected.style == .display {
+            let display: CGRect
+            if #available(macOS 15.2, *), let screen = selected.includedDisplays.first {
+                display = screen.frame
+            } else {
+                guard NSScreen.screens.count == 1 else { throw Problem.wrongDisplay }
+                display = CGDisplayBounds(CGMainDisplayID())
+            }
+            guard let crop = DisplayCrop.band(game: LeagueSurface.current?.frame, display: display) else { throw Problem.wrongDisplay }
+            filter = selected
+            config.sourceRect = crop
+            sharedDisplay = display
+            frame = crop.offsetBy(dx: display.minX, dy: display.minY)
+        } else if let selected, #available(macOS 15.2, *),
            let window = selected.includedWindows.first,
            window.owningApplication?.bundleIdentifier == gameID {
             filter = selected
@@ -51,27 +67,28 @@ enum Capture {
             }
             frame = game.frame
         }
-        let config = SCStreamConfiguration()
         config.showsCursor = false
         config.ignoreShadowsSingleWindow = true
         let scale = min(2304 / frame.width, CGFloat(filter.pointPixelScale))
         config.width = Int(frame.width * scale)
         config.height = Int(frame.height * scale)
         let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+        if let sharedDisplay, LeagueSurface.current?.frame != sharedDisplay { throw Problem.wrongDisplay }
         return (try Reader.detect(image), frame)
     }
 }
 
 final class WindowPicker: NSObject, SCContentSharingPickerObserver {
     var onPick: ((SCContentFilter?) -> Void)?
-    func present() {
+    func present(display: Bool) {
         let picker = SCContentSharingPicker.shared
         var options = SCContentSharingPickerConfiguration()
-        options.allowedPickerModes = [.singleWindow]
+        options.allowedPickerModes = display ? [.singleDisplay] : [.singleWindow]
         picker.defaultConfiguration = options
+        picker.remove(self)
         picker.add(self)
         picker.isActive = true
-        picker.present(using: .window)
+        picker.present(using: display ? .display : .window)
     }
     func contentSharingPicker(_ picker: SCContentSharingPicker, didUpdateWith filter: SCContentFilter, for stream: SCStream?) {
         DispatchQueue.main.async { self.onPick?(filter) }

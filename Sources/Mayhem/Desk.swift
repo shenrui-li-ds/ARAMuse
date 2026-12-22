@@ -129,22 +129,27 @@ import MayhemCore
         state.mode == .live && automatic &&
         NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Capture.gameID
     }
-    func grant() {
-        if #available(macOS 15.2, *) {
-            picker.onPick = { [weak self] filter in
-                guard let self else { return }
-                guard let filter, filter.includedWindows.count == 1,
+    @Published var captureState: String?
+    func grant(display: Bool = true) {
+        picker.onPick = { [weak self] filter in
+            guard let self else { return }
+            guard let filter else { self.issue = "Sharing failed. Check Screen Recording."; return }
+            if display {
+                guard filter.style == .display else { self.issue = "Select the display running League."; return }
+            } else {
+                guard #available(macOS 15.2, *), filter.includedWindows.count == 1,
                       filter.includedWindows.first?.owningApplication?.bundleIdentifier == Capture.gameID else {
-                    self.issue = "Choose the League game window."
+                    self.issue = "Use Share display for fullscreen League."
                     return
                 }
-                self.discardScan()
-                self.selected = filter
-                self.needsAccess = false
-                self.automatic = true
             }
-            picker.present()
-        } else { CGRequestScreenCaptureAccess() }
+            self.discardScan()
+            self.selected = filter
+            self.needsAccess = false
+            self.automatic = true
+            self.captureState = nil
+        }
+        picker.present(display: display)
     }
     func toggleAuto() {
         automatic.toggle()
@@ -165,6 +170,7 @@ import MayhemCore
                 try? await Task.sleep(for: .milliseconds(target == nil ? 650 : 270))
                 needsAccess = selected == nil && !CGPreflightScreenCaptureAccess()
                 guard active, !needsAccess, !preparing else {
+                    captureState = nil
                     target = nil
                     tracker = Tracker()
                     continue
@@ -174,6 +180,8 @@ import MayhemCore
                 do {
                     let result = try await Capture.observe(selected)
                     guard version == revision, active, !scanning else { continue }
+                    captureState = selected?.style == .display ? "Display active" : "Window active"
+                    if issue == Capture.Problem.wrongDisplay.localizedDescription { issue = nil }
                     let count = state.hand.picks.count
                     tracker.observe(result.0?.titles, at: ProcessInfo.processInfo.systemUptime, hand: &state.hand)
                     if let row = result.0, tracker.visible {
@@ -193,8 +201,13 @@ import MayhemCore
                     guard version == revision else { continue }
                     tracker = Tracker()
                     target = nil
+                    captureState = nil
+                    if let problem = error as? Capture.Problem, problem == .wrongDisplay {
+                        issue = problem.localizedDescription
+                        continue
+                    }
                     selected = nil
-                    issue = "Capture unavailable. Choose League or check Screen Recording."
+                    issue = "Capture failed. Try Share display or check Screen Recording."
                     stale = true
                     try? await Task.sleep(for: .seconds(2))
                 }

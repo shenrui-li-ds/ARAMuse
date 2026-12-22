@@ -69,8 +69,20 @@ private final class FloatingPanel: NSPanel {
         item.menu = menu
         registerKeys()
         resize()
+        updatePanelLevel()
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(updatePanelLevel),
+            name: NSWorkspace.didActivateApplicationNotification, object: nil)
         panel.orderFrontRegardless()
         desk.start()
+    }
+
+    @objc private func updatePanelLevel() {
+        guard let surface = LeagueSurface.current, surface.level > NSWindow.Level.floating.rawValue else {
+            panel.level = .floating
+            return
+        }
+        let ceiling = Int(CGWindowLevelForKey(.maximumWindow))
+        panel.level = NSWindow.Level(rawValue: min(ceiling, surface.level + 1))
     }
 
     func resize() {
@@ -85,7 +97,7 @@ private final class FloatingPanel: NSPanel {
     }
 
     @objc func togglePanel() {
-        if panel.isVisible { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
+        if panel.isVisible { panel.orderOut(nil) } else { updatePanelLevel(); panel.orderFrontRegardless() }
     }
     @objc func scan() {
         panel.orderFrontRegardless()

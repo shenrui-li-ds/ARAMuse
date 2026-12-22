@@ -215,3 +215,21 @@ func actualMatch() async throws {
     tracker.observe(nil, at: 6, hand: &hand)
     #expect(hand.picks.isEmpty)
 }
+
+@Test func soloMayhem() throws {
+    let payload = """
+    {"activePlayer":{"riotId":"test#1"},"allPlayers":[{"riotId":"test#1","team":"ORDER","championName":"Jinx"}],"gameData":{"gameTime":42,"gameMode":"KIWI"}}
+    """
+    let game = try Game.read(Data(payload.utf8))
+    #expect(game.teams.allies == ["Jinx","","","",""])
+    #expect(game.teams.enemies == Teams.empty.enemies)
+    #expect(Coach.compare(game.teams, Round(["Critical Rhythm","Magic Missile","Tank Engine"])).best == 0)
+}
+
+@Test func displayCropOnlyForFullscreenGame() {
+    let display = CGRect(x: -2560, y: 0, width: 2560, height: 1440)
+    #expect(DisplayCrop.band(game: display, display: display) == CGRect(x: 0, y: 302, width: 2560, height: 836))
+    #expect(DisplayCrop.band(game: nil, display: display) == nil)
+    #expect(DisplayCrop.band(game: display.offsetBy(dx: 2560, dy: 0), display: display) == nil)
+    #expect(DisplayCrop.band(game: display.insetBy(dx: 200,dy: 200), display: display) == nil)
+}

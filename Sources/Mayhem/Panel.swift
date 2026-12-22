@@ -207,7 +207,7 @@ struct Panel: View {
             }
             HStack(alignment: .center, spacing: 8) {
                 Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")
-                Text(desk.issue ?? desk.note ?? (desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
+                Text(desk.issue ?? desk.note ?? (desk.needsAccess && session.mode == .live ? "Share the display running fullscreen League, then return to the game." : desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
                     .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
                 .frame(height: 30)
@@ -253,7 +253,8 @@ struct Panel: View {
             Button { desk.hide() } label: { Image(systemName: "minus") }.help("Hide panel  ⌃⌥F")
             Menu {
                 Button(desk.automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
-                Button("Choose League window") { desk.grant() }
+                Button("Share game display") { desk.grant() }
+                Button("Choose League window") { desk.grant(display: false) }
                 Button("Restart Frostline") { desk.restart() }
                 Button("Reset session") { desk.changeMode(desk.state.mode) }
                 Button("Quit Frostline") { NSApp.terminate(nil) }
@@ -276,7 +277,7 @@ struct Panel: View {
             }.padding(3).background(.black.opacity(0.23), in: RoundedRectangle(cornerRadius: 9))
             Spacer()
             Circle().fill(desk.state.mode == .live && desk.state.seconds != nil ? mint : gold).frame(width: 6, height: 6)
-            Text(desk.state.mode == .live ? (desk.needsAccess ? "Capture blocked" : desk.status + (desk.automatic ? " · Auto" : " · Paused")) : desk.state.mode == .demo ? "Example match" : "Offline")
+            Text(desk.state.mode == .live ? (desk.needsAccess ? "Choose capture" : desk.captureState ?? desk.status + (desk.automatic ? " · Auto" : " · Paused")) : desk.state.mode == .demo ? "Example match" : "Offline")
                 .font(.system(size: 11)).foregroundStyle(frost).lineLimit(2)
         }
     }
@@ -345,7 +346,7 @@ struct Panel: View {
             Button { if desk.needsAccess { desk.grant() } else { desk.scan() } } label: {
                 HStack(spacing: 9) {
                     Image(systemName: "viewfinder")
-                    Text(desk.needsAccess ? "Choose League" : desk.scanning ? "Reading…" : desk.preparing ? "Preparing OCR…" : "Scan cards").font(.system(size: 14, weight: .bold))
+                    Text(desk.needsAccess ? "Share display" : desk.scanning ? "Reading…" : desk.preparing ? "Preparing OCR…" : "Scan cards").font(.system(size: 14, weight: .bold))
                     Spacer()
                     if !desk.needsAccess { Text("⌃⌥S").opacity(0.75) }
                 }.padding(.horizontal, 16).frame(height: 41)

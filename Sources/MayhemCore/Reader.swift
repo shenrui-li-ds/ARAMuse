@@ -109,3 +109,11 @@ public struct CardRow {
         }
     }
 }
+
+public enum DisplayCrop {
+    /// Return a display-local crop. Reject different displays and desktop windows.
+    public static func band(game: CGRect?, display: CGRect) -> CGRect? {
+        guard let game, game == display, game.width >= 600, game.height >= 400 else { return nil }
+        return CGRect(x: 0, y: floor(game.height * 0.21), width: game.width, height: ceil(game.height * 0.58))
+    }
+}

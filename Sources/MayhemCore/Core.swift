@@ -84,7 +84,7 @@ public struct Game {
         let activePlayer: Player
         let allPlayers: [Player]
         let gameData: Clock
-        struct Clock: Decodable { let gameTime: Double }
+        struct Clock: Decodable { let gameTime: Double; let gameMode: String? }
     }
     enum Issue: Error { case incomplete }
 
@@ -108,8 +108,11 @@ public struct Game {
         }
         let own = [me] + rows.indices.filter { $0 != me && rows[$0].team == side }
         let other = rows.indices.filter { rows[$0].team != side }
-        guard own.count == 5, other.count == 5 else { throw Issue.incomplete }
-        return try Game(teams: Teams(allies: own.map(name), enemies: other.map(name)), seconds: wire.gameData.gameTime)
+        guard own.count <= 5, other.count <= 5, wire.gameData.gameMode == "KIWI" || rows.count == 10 else { throw Issue.incomplete }
+        func padded(_ indices: [Int]) throws -> [String] {
+            try indices.map(name) + Array(repeating: "", count: 5 - indices.count)
+        }
+        return try Game(teams: Teams(allies: padded(own), enemies: padded(other)), seconds: wire.gameData.gameTime)
     }
 }
 

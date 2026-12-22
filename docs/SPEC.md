@@ -26,3 +26,7 @@ Use native Swift, SwiftUI/AppKit, ScreenCaptureKit and Vision. A deterministic s
 ## Hands-free Live mode
 
 While the game is foreground and macOS has granted capture, read the League window automatically. Confirm repeated rows before marking changed slots spent. Infer a pick only from a click inside a visible card followed by sustained disappearance. Never guess from disappearance alone. Discard click candidates on a changed row, timeout or loss of focus. Reopening the app must restore its panel. Expose restart, capture recovery and pause controls.
+
+## Fullscreen Mac and custom match acceptance
+
+Offer a display grant for games absent from the window picker. Capture the central band of a selected display only while the League game is foreground and occupies that display. Ignore utility windows. Do not retain pixels or expose unrelated displays. Show active scan status even without detected cards. Support undersized KIWI practice teams with blank slots and no invented opponents.
