@@ -1,0 +1,5148 @@
+{
+ "version": "16.24.1",
+ "champions": [
+  {
+   "name": "Aatrox",
+   "id": "Aatrox",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 175,
+   "sprite": "champion0.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "Ahri",
+   "id": "Ahri",
+   "tags": [
+    "Mage",
+    "Assassin"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "name": "Akali",
+   "id": "Akali",
+   "tags": [
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 96,
+   "y": 0
+  },
+  {
+   "name": "Akshan",
+   "id": "Akshan",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 500,
+   "sprite": "champion0.png",
+   "x": 144,
+   "y": 0
+  },
+  {
+   "name": "Alistar",
+   "id": "Alistar",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 192,
+   "y": 0
+  },
+  {
+   "name": "Ambessa",
+   "id": "Ambessa",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 240,
+   "y": 0
+  },
+  {
+   "name": "Amumu",
+   "id": "Amumu",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 288,
+   "y": 0
+  },
+  {
+   "name": "Anivia",
+   "id": "Anivia",
+   "tags": [
+    "Mage"
+   ],
+   "range": 600,
+   "sprite": "champion0.png",
+   "x": 336,
+   "y": 0
+  },
+  {
+   "name": "Annie",
+   "id": "Annie",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 625,
+   "sprite": "champion0.png",
+   "x": 384,
+   "y": 0
+  },
+  {
+   "name": "Aphelios",
+   "id": "Aphelios",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 432,
+   "y": 0
+  },
+  {
+   "name": "Ashe",
+   "id": "Ashe",
+   "tags": [
+    "Marksman",
+    "Support"
+   ],
+   "range": 600,
+   "sprite": "champion0.png",
+   "x": 0,
+   "y": 48
+  },
+  {
+   "name": "Aurelion Sol",
+   "id": "AurelionSol",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 48,
+   "y": 48
+  },
+  {
+   "name": "Aurora",
+   "id": "Aurora",
+   "tags": [
+    "Mage",
+    "Assassin"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 96,
+   "y": 48
+  },
+  {
+   "name": "Azir",
+   "id": "Azir",
+   "tags": [
+    "Mage",
+    "Marksman"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 144,
+   "y": 48
+  },
+  {
+   "name": "Bard",
+   "id": "Bard",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 500,
+   "sprite": "champion0.png",
+   "x": 192,
+   "y": 48
+  },
+  {
+   "name": "Bel'Veth",
+   "id": "Belveth",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 150,
+   "sprite": "champion0.png",
+   "x": 240,
+   "y": 48
+  },
+  {
+   "name": "Blitzcrank",
+   "id": "Blitzcrank",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 288,
+   "y": 48
+  },
+  {
+   "name": "Brand",
+   "id": "Brand",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 336,
+   "y": 48
+  },
+  {
+   "name": "Braum",
+   "id": "Braum",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 384,
+   "y": 48
+  },
+  {
+   "name": "Briar",
+   "id": "Briar",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 432,
+   "y": 48
+  },
+  {
+   "name": "Caitlyn",
+   "id": "Caitlyn",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 650,
+   "sprite": "champion0.png",
+   "x": 0,
+   "y": 96
+  },
+  {
+   "name": "Camille",
+   "id": "Camille",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 48,
+   "y": 96
+  },
+  {
+   "name": "Cassiopeia",
+   "id": "Cassiopeia",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 96,
+   "y": 96
+  },
+  {
+   "name": "Cho'Gath",
+   "id": "Chogath",
+   "tags": [
+    "Tank",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 144,
+   "y": 96
+  },
+  {
+   "name": "Corki",
+   "id": "Corki",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 192,
+   "y": 96
+  },
+  {
+   "name": "Darius",
+   "id": "Darius",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion0.png",
+   "x": 240,
+   "y": 96
+  },
+  {
+   "name": "Diana",
+   "id": "Diana",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 150,
+   "sprite": "champion0.png",
+   "x": 288,
+   "y": 96
+  },
+  {
+   "name": "Draven",
+   "id": "Draven",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 550,
+   "sprite": "champion0.png",
+   "x": 336,
+   "y": 96
+  },
+  {
+   "name": "Dr. Mundo",
+   "id": "DrMundo",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 384,
+   "y": 96
+  },
+  {
+   "name": "Ekko",
+   "id": "Ekko",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion0.png",
+   "x": 432,
+   "y": 96
+  },
+  {
+   "name": "Elise",
+   "id": "Elise",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion1.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "Evelynn",
+   "id": "Evelynn",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion1.png",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "name": "Ezreal",
+   "id": "Ezreal",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion1.png",
+   "x": 96,
+   "y": 0
+  },
+  {
+   "name": "Fiddlesticks",
+   "id": "Fiddlesticks",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 480,
+   "sprite": "champion1.png",
+   "x": 144,
+   "y": 0
+  },
+  {
+   "name": "Fiora",
+   "id": "Fiora",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 150,
+   "sprite": "champion1.png",
+   "x": 192,
+   "y": 0
+  },
+  {
+   "name": "Fizz",
+   "id": "Fizz",
+   "tags": [
+    "Assassin",
+    "Fighter"
+   ],
+   "range": 175,
+   "sprite": "champion1.png",
+   "x": 240,
+   "y": 0
+  },
+  {
+   "name": "Galio",
+   "id": "Galio",
+   "tags": [
+    "Tank",
+    "Mage"
+   ],
+   "range": 150,
+   "sprite": "champion1.png",
+   "x": 288,
+   "y": 0
+  },
+  {
+   "name": "Gangplank",
+   "id": "Gangplank",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion1.png",
+   "x": 336,
+   "y": 0
+  },
+  {
+   "name": "Garen",
+   "id": "Garen",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion1.png",
+   "x": 384,
+   "y": 0
+  },
+  {
+   "name": "Gnar",
+   "id": "Gnar",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion1.png",
+   "x": 432,
+   "y": 0
+  },
+  {
+   "name": "Gragas",
+   "id": "Gragas",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion1.png",
+   "x": 0,
+   "y": 48
+  },
+  {
+   "name": "Graves",
+   "id": "Graves",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 425,
+   "sprite": "champion1.png",
+   "x": 48,
+   "y": 48
+  },
+  {
+   "name": "Gwen",
+   "id": "Gwen",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 150,
+   "sprite": "champion1.png",
+   "x": 96,
+   "y": 48
+  },
+  {
+   "name": "Hecarim",
+   "id": "Hecarim",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion1.png",
+   "x": 144,
+   "y": 48
+  },
+  {
+   "name": "Heimerdinger",
+   "id": "Heimerdinger",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 550,
+   "sprite": "champion1.png",
+   "x": 192,
+   "y": 48
+  },
+  {
+   "name": "Hwei",
+   "id": "Hwei",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 550,
+   "sprite": "champion1.png",
+   "x": 240,
+   "y": 48
+  },
+  {
+   "name": "Illaoi",
+   "id": "Illaoi",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion1.png",
+   "x": 288,
+   "y": 48
+  },
+  {
+   "name": "Irelia",
+   "id": "Irelia",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 200,
+   "sprite": "champion1.png",
+   "x": 336,
+   "y": 48
+  },
+  {
+   "name": "Ivern",
+   "id": "Ivern",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 475,
+   "sprite": "champion1.png",
+   "x": 384,
+   "y": 48
+  },
+  {
+   "name": "Janna",
+   "id": "Janna",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion1.png",
+   "x": 432,
+   "y": 48
+  },
+  {
+   "name": "Jarvan IV",
+   "id": "JarvanIV",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion1.png",
+   "x": 0,
+   "y": 96
+  },
+  {
+   "name": "Jax",
+   "id": "Jax",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion1.png",
+   "x": 48,
+   "y": 96
+  },
+  {
+   "name": "Jayce",
+   "id": "Jayce",
+   "tags": [
+    "Fighter",
+    "Marksman"
+   ],
+   "range": 125,
+   "sprite": "champion1.png",
+   "x": 96,
+   "y": 96
+  },
+  {
+   "name": "Jhin",
+   "id": "Jhin",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion1.png",
+   "x": 144,
+   "y": 96
+  },
+  {
+   "name": "Jinx",
+   "id": "Jinx",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 525,
+   "sprite": "champion1.png",
+   "x": 192,
+   "y": 96
+  },
+  {
+   "name": "Kai'Sa",
+   "id": "Kaisa",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 525,
+   "sprite": "champion1.png",
+   "x": 240,
+   "y": 96
+  },
+  {
+   "name": "Kalista",
+   "id": "Kalista",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 525,
+   "sprite": "champion1.png",
+   "x": 288,
+   "y": 96
+  },
+  {
+   "name": "Karma",
+   "id": "Karma",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 525,
+   "sprite": "champion1.png",
+   "x": 336,
+   "y": 96
+  },
+  {
+   "name": "Karthus",
+   "id": "Karthus",
+   "tags": [
+    "Mage"
+   ],
+   "range": 450,
+   "sprite": "champion1.png",
+   "x": 384,
+   "y": 96
+  },
+  {
+   "name": "Kassadin",
+   "id": "Kassadin",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 150,
+   "sprite": "champion1.png",
+   "x": 432,
+   "y": 96
+  },
+  {
+   "name": "Katarina",
+   "id": "Katarina",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "Kayle",
+   "id": "Kayle",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 175,
+   "sprite": "champion2.png",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "name": "Kayn",
+   "id": "Kayn",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion2.png",
+   "x": 96,
+   "y": 0
+  },
+  {
+   "name": "Kennen",
+   "id": "Kennen",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 144,
+   "y": 0
+  },
+  {
+   "name": "Kha'Zix",
+   "id": "Khazix",
+   "tags": [
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 192,
+   "y": 0
+  },
+  {
+   "name": "Kindred",
+   "id": "Kindred",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 500,
+   "sprite": "champion2.png",
+   "x": 240,
+   "y": 0
+  },
+  {
+   "name": "Kled",
+   "id": "Kled",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 288,
+   "y": 0
+  },
+  {
+   "name": "Kog'Maw",
+   "id": "KogMaw",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 500,
+   "sprite": "champion2.png",
+   "x": 336,
+   "y": 0
+  },
+  {
+   "name": "K'Sante",
+   "id": "KSante",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ],
+   "range": 150,
+   "sprite": "champion2.png",
+   "x": 384,
+   "y": 0
+  },
+  {
+   "name": "LeBlanc",
+   "id": "Leblanc",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 525,
+   "sprite": "champion2.png",
+   "x": 432,
+   "y": 0
+  },
+  {
+   "name": "Lee Sin",
+   "id": "LeeSin",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 0,
+   "y": 48
+  },
+  {
+   "name": "Leona",
+   "id": "Leona",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 48,
+   "y": 48
+  },
+  {
+   "name": "Lillia",
+   "id": "Lillia",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ],
+   "range": 325,
+   "sprite": "champion2.png",
+   "x": 96,
+   "y": 48
+  },
+  {
+   "name": "Lissandra",
+   "id": "Lissandra",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 144,
+   "y": 48
+  },
+  {
+   "name": "Locke",
+   "id": "Locke",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 192,
+   "y": 48
+  },
+  {
+   "name": "Lucian",
+   "id": "Lucian",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 500,
+   "sprite": "champion2.png",
+   "x": 240,
+   "y": 48
+  },
+  {
+   "name": "Lulu",
+   "id": "Lulu",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 288,
+   "y": 48
+  },
+  {
+   "name": "Lux",
+   "id": "Lux",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 336,
+   "y": 48
+  },
+  {
+   "name": "Malphite",
+   "id": "Malphite",
+   "tags": [
+    "Tank",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 384,
+   "y": 48
+  },
+  {
+   "name": "Malzahar",
+   "id": "Malzahar",
+   "tags": [
+    "Mage"
+   ],
+   "range": 500,
+   "sprite": "champion2.png",
+   "x": 432,
+   "y": 48
+  },
+  {
+   "name": "Maokai",
+   "id": "Maokai",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 0,
+   "y": 96
+  },
+  {
+   "name": "Master Yi",
+   "id": "MasterYi",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion2.png",
+   "x": 48,
+   "y": 96
+  },
+  {
+   "name": "Mel",
+   "id": "Mel",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 96,
+   "y": 96
+  },
+  {
+   "name": "Milio",
+   "id": "Milio",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 525,
+   "sprite": "champion2.png",
+   "x": 144,
+   "y": 96
+  },
+  {
+   "name": "Miss Fortune",
+   "id": "MissFortune",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 192,
+   "y": 96
+  },
+  {
+   "name": "Wukong",
+   "id": "MonkeyKing",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion2.png",
+   "x": 240,
+   "y": 96
+  },
+  {
+   "name": "Mordekaiser",
+   "id": "Mordekaiser",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ],
+   "range": 175,
+   "sprite": "champion2.png",
+   "x": 288,
+   "y": 96
+  },
+  {
+   "name": "Morgana",
+   "id": "Morgana",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 450,
+   "sprite": "champion2.png",
+   "x": 336,
+   "y": 96
+  },
+  {
+   "name": "Naafiri",
+   "id": "Naafiri",
+   "tags": [
+    "Assassin",
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion2.png",
+   "x": 384,
+   "y": 96
+  },
+  {
+   "name": "Nami",
+   "id": "Nami",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion2.png",
+   "x": 432,
+   "y": 96
+  },
+  {
+   "name": "Nasus",
+   "id": "Nasus",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "Nautilus",
+   "id": "Nautilus",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 175,
+   "sprite": "champion3.png",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "name": "Neeko",
+   "id": "Neeko",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 550,
+   "sprite": "champion3.png",
+   "x": 96,
+   "y": 0
+  },
+  {
+   "name": "Nidalee",
+   "id": "Nidalee",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ],
+   "range": 525,
+   "sprite": "champion3.png",
+   "x": 144,
+   "y": 0
+  },
+  {
+   "name": "Nilah",
+   "id": "Nilah",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 225,
+   "sprite": "champion3.png",
+   "x": 192,
+   "y": 0
+  },
+  {
+   "name": "Nocturne",
+   "id": "Nocturne",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 240,
+   "y": 0
+  },
+  {
+   "name": "Nunu & Willump",
+   "id": "Nunu",
+   "tags": [
+    "Tank",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 288,
+   "y": 0
+  },
+  {
+   "name": "Olaf",
+   "id": "Olaf",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 336,
+   "y": 0
+  },
+  {
+   "name": "Orianna",
+   "id": "Orianna",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 525,
+   "sprite": "champion3.png",
+   "x": 384,
+   "y": 0
+  },
+  {
+   "name": "Ornn",
+   "id": "Ornn",
+   "tags": [
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion3.png",
+   "x": 432,
+   "y": 0
+  },
+  {
+   "name": "Pantheon",
+   "id": "Pantheon",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion3.png",
+   "x": 0,
+   "y": 48
+  },
+  {
+   "name": "Poppy",
+   "id": "Poppy",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 48,
+   "y": 48
+  },
+  {
+   "name": "Pyke",
+   "id": "Pyke",
+   "tags": [
+    "Support",
+    "Assassin"
+   ],
+   "range": 150,
+   "sprite": "champion3.png",
+   "x": 96,
+   "y": 48
+  },
+  {
+   "name": "Qiyana",
+   "id": "Qiyana",
+   "tags": [
+    "Assassin"
+   ],
+   "range": 150,
+   "sprite": "champion3.png",
+   "x": 144,
+   "y": 48
+  },
+  {
+   "name": "Quinn",
+   "id": "Quinn",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 525,
+   "sprite": "champion3.png",
+   "x": 192,
+   "y": 48
+  },
+  {
+   "name": "Rakan",
+   "id": "Rakan",
+   "tags": [
+    "Support"
+   ],
+   "range": 300,
+   "sprite": "champion3.png",
+   "x": 240,
+   "y": 48
+  },
+  {
+   "name": "Rammus",
+   "id": "Rammus",
+   "tags": [
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 288,
+   "y": 48
+  },
+  {
+   "name": "Rek'Sai",
+   "id": "RekSai",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion3.png",
+   "x": 336,
+   "y": 48
+  },
+  {
+   "name": "Rell",
+   "id": "Rell",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 175,
+   "sprite": "champion3.png",
+   "x": 384,
+   "y": 48
+  },
+  {
+   "name": "Renata Glasc",
+   "id": "Renata",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion3.png",
+   "x": 432,
+   "y": 48
+  },
+  {
+   "name": "Renekton",
+   "id": "Renekton",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 0,
+   "y": 96
+  },
+  {
+   "name": "Rengar",
+   "id": "Rengar",
+   "tags": [
+    "Assassin",
+    "Fighter"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 48,
+   "y": 96
+  },
+  {
+   "name": "Riven",
+   "id": "Riven",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 96,
+   "y": 96
+  },
+  {
+   "name": "Rumble",
+   "id": "Rumble",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 144,
+   "y": 96
+  },
+  {
+   "name": "Ryze",
+   "id": "Ryze",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion3.png",
+   "x": 192,
+   "y": 96
+  },
+  {
+   "name": "Samira",
+   "id": "Samira",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 500,
+   "sprite": "champion3.png",
+   "x": 240,
+   "y": 96
+  },
+  {
+   "name": "Sejuani",
+   "id": "Sejuani",
+   "tags": [
+    "Tank"
+   ],
+   "range": 150,
+   "sprite": "champion3.png",
+   "x": 288,
+   "y": 96
+  },
+  {
+   "name": "Senna",
+   "id": "Senna",
+   "tags": [
+    "Support",
+    "Marksman"
+   ],
+   "range": 600,
+   "sprite": "champion3.png",
+   "x": 336,
+   "y": 96
+  },
+  {
+   "name": "Seraphine",
+   "id": "Seraphine",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 525,
+   "sprite": "champion3.png",
+   "x": 384,
+   "y": 96
+  },
+  {
+   "name": "Sett",
+   "id": "Sett",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion3.png",
+   "x": 432,
+   "y": 96
+  },
+  {
+   "name": "Shaco",
+   "id": "Shaco",
+   "tags": [
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion4.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "Shen",
+   "id": "Shen",
+   "tags": [
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion4.png",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "name": "Shyvana",
+   "id": "Shyvana",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 150,
+   "sprite": "champion4.png",
+   "x": 96,
+   "y": 0
+  },
+  {
+   "name": "Singed",
+   "id": "Singed",
+   "tags": [
+    "Tank",
+    "Mage"
+   ],
+   "range": 125,
+   "sprite": "champion4.png",
+   "x": 144,
+   "y": 0
+  },
+  {
+   "name": "Sion",
+   "id": "Sion",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ],
+   "range": 175,
+   "sprite": "champion4.png",
+   "x": 192,
+   "y": 0
+  },
+  {
+   "name": "Sivir",
+   "id": "Sivir",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 500,
+   "sprite": "champion4.png",
+   "x": 240,
+   "y": 0
+  },
+  {
+   "name": "Skarner",
+   "id": "Skarner",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ],
+   "range": 150,
+   "sprite": "champion4.png",
+   "x": 288,
+   "y": 0
+  },
+  {
+   "name": "Smolder",
+   "id": "Smolder",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 336,
+   "y": 0
+  },
+  {
+   "name": "Sona",
+   "id": "Sona",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 384,
+   "y": 0
+  },
+  {
+   "name": "Soraka",
+   "id": "Soraka",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 432,
+   "y": 0
+  },
+  {
+   "name": "Swain",
+   "id": "Swain",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 525,
+   "sprite": "champion4.png",
+   "x": 0,
+   "y": 48
+  },
+  {
+   "name": "Sylas",
+   "id": "Sylas",
+   "tags": [
+    "Mage",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion4.png",
+   "x": 48,
+   "y": 48
+  },
+  {
+   "name": "Syndra",
+   "id": "Syndra",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 96,
+   "y": 48
+  },
+  {
+   "name": "Tahm Kench",
+   "id": "TahmKench",
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "range": 175,
+   "sprite": "champion4.png",
+   "x": 144,
+   "y": 48
+  },
+  {
+   "name": "Taliyah",
+   "id": "Taliyah",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 525,
+   "sprite": "champion4.png",
+   "x": 192,
+   "y": 48
+  },
+  {
+   "name": "Talon",
+   "id": "Talon",
+   "tags": [
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion4.png",
+   "x": 240,
+   "y": 48
+  },
+  {
+   "name": "Taric",
+   "id": "Taric",
+   "tags": [
+    "Support",
+    "Tank"
+   ],
+   "range": 150,
+   "sprite": "champion4.png",
+   "x": 288,
+   "y": 48
+  },
+  {
+   "name": "Teemo",
+   "id": "Teemo",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 500,
+   "sprite": "champion4.png",
+   "x": 336,
+   "y": 48
+  },
+  {
+   "name": "Thresh",
+   "id": "Thresh",
+   "tags": [
+    "Support",
+    "Tank"
+   ],
+   "range": 450,
+   "sprite": "champion4.png",
+   "x": 384,
+   "y": 48
+  },
+  {
+   "name": "Tristana",
+   "id": "Tristana",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 432,
+   "y": 48
+  },
+  {
+   "name": "Trundle",
+   "id": "Trundle",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion4.png",
+   "x": 0,
+   "y": 96
+  },
+  {
+   "name": "Tryndamere",
+   "id": "Tryndamere",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion4.png",
+   "x": 48,
+   "y": 96
+  },
+  {
+   "name": "Twisted Fate",
+   "id": "TwistedFate",
+   "tags": [
+    "Mage",
+    "Marksman"
+   ],
+   "range": 525,
+   "sprite": "champion4.png",
+   "x": 96,
+   "y": 96
+  },
+  {
+   "name": "Twitch",
+   "id": "Twitch",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 144,
+   "y": 96
+  },
+  {
+   "name": "Udyr",
+   "id": "Udyr",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion4.png",
+   "x": 192,
+   "y": 96
+  },
+  {
+   "name": "Urgot",
+   "id": "Urgot",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 350,
+   "sprite": "champion4.png",
+   "x": 240,
+   "y": 96
+  },
+  {
+   "name": "Varus",
+   "id": "Varus",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ],
+   "range": 575,
+   "sprite": "champion4.png",
+   "x": 288,
+   "y": 96
+  },
+  {
+   "name": "Vayne",
+   "id": "Vayne",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 336,
+   "y": 96
+  },
+  {
+   "name": "Veigar",
+   "id": "Veigar",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion4.png",
+   "x": 384,
+   "y": 96
+  },
+  {
+   "name": "Vel'Koz",
+   "id": "Velkoz",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 525,
+   "sprite": "champion4.png",
+   "x": 432,
+   "y": 96
+  },
+  {
+   "name": "Vex",
+   "id": "Vex",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion5.png",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "Vi",
+   "id": "Vi",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion5.png",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "name": "Viego",
+   "id": "Viego",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 200,
+   "sprite": "champion5.png",
+   "x": 96,
+   "y": 0
+  },
+  {
+   "name": "Viktor",
+   "id": "Viktor",
+   "tags": [
+    "Mage"
+   ],
+   "range": 525,
+   "sprite": "champion5.png",
+   "x": 144,
+   "y": 0
+  },
+  {
+   "name": "Vladimir",
+   "id": "Vladimir",
+   "tags": [
+    "Mage",
+    "Fighter"
+   ],
+   "range": 450,
+   "sprite": "champion5.png",
+   "x": 192,
+   "y": 0
+  },
+  {
+   "name": "Volibear",
+   "id": "Volibear",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 150,
+   "sprite": "champion5.png",
+   "x": 240,
+   "y": 0
+  },
+  {
+   "name": "Warwick",
+   "id": "Warwick",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 125,
+   "sprite": "champion5.png",
+   "x": 288,
+   "y": 0
+  },
+  {
+   "name": "Xayah",
+   "id": "Xayah",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 525,
+   "sprite": "champion5.png",
+   "x": 336,
+   "y": 0
+  },
+  {
+   "name": "Xerath",
+   "id": "Xerath",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 525,
+   "sprite": "champion5.png",
+   "x": 384,
+   "y": 0
+  },
+  {
+   "name": "Xin Zhao",
+   "id": "XinZhao",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion5.png",
+   "x": 432,
+   "y": 0
+  },
+  {
+   "name": "Yasuo",
+   "id": "Yasuo",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion5.png",
+   "x": 0,
+   "y": 48
+  },
+  {
+   "name": "Yone",
+   "id": "Yone",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "range": 175,
+   "sprite": "champion5.png",
+   "x": 48,
+   "y": 48
+  },
+  {
+   "name": "Yorick",
+   "id": "Yorick",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ],
+   "range": 175,
+   "sprite": "champion5.png",
+   "x": 96,
+   "y": 48
+  },
+  {
+   "name": "Yunara",
+   "id": "Yunara",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 575,
+   "sprite": "champion5.png",
+   "x": 144,
+   "y": 48
+  },
+  {
+   "name": "Yuumi",
+   "id": "Yuumi",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 425,
+   "sprite": "champion5.png",
+   "x": 192,
+   "y": 48
+  },
+  {
+   "name": "Zaahen",
+   "id": "Zaahen",
+   "tags": [
+    "Fighter"
+   ],
+   "range": 175,
+   "sprite": "champion5.png",
+   "x": 240,
+   "y": 48
+  },
+  {
+   "name": "Zac",
+   "id": "Zac",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ],
+   "range": 175,
+   "sprite": "champion5.png",
+   "x": 288,
+   "y": 48
+  },
+  {
+   "name": "Zed",
+   "id": "Zed",
+   "tags": [
+    "Assassin"
+   ],
+   "range": 125,
+   "sprite": "champion5.png",
+   "x": 336,
+   "y": 48
+  },
+  {
+   "name": "Zeri",
+   "id": "Zeri",
+   "tags": [
+    "Marksman"
+   ],
+   "range": 550,
+   "sprite": "champion5.png",
+   "x": 384,
+   "y": 48
+  },
+  {
+   "name": "Ziggs",
+   "id": "Ziggs",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion5.png",
+   "x": 432,
+   "y": 48
+  },
+  {
+   "name": "Zilean",
+   "id": "Zilean",
+   "tags": [
+    "Support",
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion5.png",
+   "x": 0,
+   "y": 96
+  },
+  {
+   "name": "Zoe",
+   "id": "Zoe",
+   "tags": [
+    "Mage"
+   ],
+   "range": 550,
+   "sprite": "champion5.png",
+   "x": 48,
+   "y": 96
+  },
+  {
+   "name": "Zyra",
+   "id": "Zyra",
+   "tags": [
+    "Mage",
+    "Support"
+   ],
+   "range": 575,
+   "sprite": "champion5.png",
+   "x": 96,
+   "y": 96
+  }
+ ],
+ "augments": [
+  {
+   "name": "Empower!",
+   "rarity": "Gold",
+   "tier": 0,
+   "featured": [
+    "Miss Fortune",
+    "Ezreal",
+    "Caitlyn",
+    "Jhin",
+    "Teemo"
+   ]
+  },
+  {
+   "name": "The Boom and the Bass",
+   "rarity": "Gold",
+   "tier": 0,
+   "featured": [
+    "Ezreal",
+    "Jhin",
+    "Vayne",
+    "Sylas",
+    "Yone"
+   ]
+  },
+  {
+   "name": "Recursion",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Teemo",
+    "Karthus",
+    "Morgana",
+    "Brand",
+    "Blitzcrank"
+   ]
+  },
+  {
+   "name": "Transmute: Prismatic",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Karthus",
+    "Aurelion Sol",
+    "Teemo",
+    "Brand"
+   ]
+  },
+  {
+   "name": "Jeweled Gauntlet",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Xerath",
+    "Jayce",
+    "Ezreal",
+    "Miss Fortune",
+    "Lucian"
+   ]
+  },
+  {
+   "name": "BEES!!!",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Teemo",
+    "Brand",
+    "Morgana",
+    "Kai'Sa",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "Weapon of Destiny",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Vayne",
+    "Aurelion Sol",
+    "Karthus",
+    "Jinx"
+   ]
+  },
+  {
+   "name": "HEAVY",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Ezreal",
+    "Caitlyn",
+    "Senna",
+    "Xerath",
+    "Smolder"
+   ]
+  },
+  {
+   "name": "Shrink Engine",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Teemo",
+    "Morgana",
+    "Pyke",
+    "Miss Fortune",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Warlock Juicebox",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Aurelion Sol",
+    "Ryze",
+    "Lillia",
+    "Sylas",
+    "Swain"
+   ]
+  },
+  {
+   "name": "Eureka",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Teemo",
+    "Xerath",
+    "Lux",
+    "Seraphine"
+   ]
+  },
+  {
+   "name": "Still Here",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Yone",
+    "Vayne",
+    "Yasuo",
+    "Jinx",
+    "Graves"
+   ]
+  },
+  {
+   "name": "Scopier Weapons",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Jinx",
+    "Vayne",
+    "Senna"
+   ]
+  },
+  {
+   "name": "Blunt Force",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Graves",
+    "Jayce",
+    "Ezreal"
+   ]
+  },
+  {
+   "name": "Upgrade Stormsurge",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Lux",
+    "Nidalee",
+    "Ahri",
+    "Xerath"
+   ]
+  },
+  {
+   "name": "Magic Missile",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Brand",
+    "Xerath",
+    "Morgana",
+    "Teemo",
+    "Vel'Koz"
+   ]
+  },
+  {
+   "name": "Ethereal Weapon",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Kai'Sa",
+    "Hecarim",
+    "Teemo",
+    "Ezreal",
+    "Ekko"
+   ]
+  },
+  {
+   "name": "Soul Siphon",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Yone",
+    "Jhin",
+    "Graves",
+    "Caitlyn",
+    "Jinx"
+   ]
+  },
+  {
+   "name": "Ultimate Recursion",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Teemo",
+    "Lux",
+    "Malphite",
+    "Seraphine"
+   ]
+  },
+  {
+   "name": "Take'em Down Down Down",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Ryze",
+    "Hecarim",
+    "Aurelion Sol",
+    "Katarina",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Upgrade Infinity Edge",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Jinx",
+    "Graves",
+    "Lucian"
+   ]
+  },
+  {
+   "name": "Archmage",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Teemo",
+    "Zilean",
+    "Jayce",
+    "Seraphine",
+    "Ahri"
+   ]
+  },
+  {
+   "name": "Twin Fire",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Brand",
+    "Miss Fortune",
+    "Ezreal",
+    "Xerath",
+    "Smolder"
+   ]
+  },
+  {
+   "name": "Phenomenal Evil",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Aurelion Sol",
+    "Brand",
+    "Karthus",
+    "Morgana",
+    "Veigar"
+   ]
+  },
+  {
+   "name": "Tank Engine",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Sett",
+    "Swain",
+    "Thresh"
+   ]
+  },
+  {
+   "name": "Transmute: Gold",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Kai'Sa",
+    "Ezreal",
+    "Jhin",
+    "Brand",
+    "Caitlyn"
+   ]
+  },
+  {
+   "name": "Witchful Thinking",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Xerath",
+    "Nidalee",
+    "Lux",
+    "Ahri",
+    "Karthus"
+   ]
+  },
+  {
+   "name": "Homeguard",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Twisted Fate",
+    "Xerath",
+    "Miss Fortune",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Infinite Recursion",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Teemo",
+    "Jayce",
+    "Seraphine",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Goliath",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Tahm Kench",
+    "Dr. Mundo",
+    "Sett",
+    "Thresh",
+    "Cho'Gath"
+   ]
+  },
+  {
+   "name": "Escape Plan",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Sylas",
+    "Tahm Kench",
+    "Yone",
+    "Sett"
+   ]
+  },
+  {
+   "name": "Thread the Needle",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jayce",
+    "Zed",
+    "Pyke",
+    "Kha'Zix",
+    "Kayn"
+   ]
+  },
+  {
+   "name": "CRIMSON COBALT",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Sylas",
+    "Ekko",
+    "Ryze",
+    "Tahm Kench",
+    "Pantheon"
+   ]
+  },
+  {
+   "name": "Skilled Sniper",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jayce",
+    "Miss Fortune",
+    "Morgana",
+    "Xerath",
+    "Varus"
+   ]
+  },
+  {
+   "name": "Purist - Caster",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Teemo",
+    "Karthus",
+    "Jayce",
+    "Zilean",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Goredrink",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Swain",
+    "Sylas",
+    "Graves",
+    "Ryze",
+    "Katarina"
+   ]
+  },
+  {
+   "name": "Dual Wield",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Vayne",
+    "Jinx",
+    "Caitlyn",
+    "Senna",
+    "Ashe"
+   ]
+  },
+  {
+   "name": "Bread And Butter",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Hecarim",
+    "Twisted Fate",
+    "Master Yi",
+    "Zilean",
+    "Kayn"
+   ]
+  },
+  {
+   "name": "Scopiest Weapons",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Jinx",
+    "Senna",
+    "Vayne"
+   ]
+  },
+  {
+   "name": "Get Jinxed",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Pyke",
+    "Pantheon",
+    "Sett",
+    "Ambessa",
+    "Singed"
+   ]
+  },
+  {
+   "name": "Giant Slayer",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Vayne",
+    "Lillia",
+    "Kog'Maw"
+   ]
+  },
+  {
+   "name": "Mad Scientist",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Tahm Kench",
+    "Sett",
+    "Dr. Mundo",
+    "Sion",
+    "Singed"
+   ]
+  },
+  {
+   "name": "Ravenous Bind",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Swain",
+    "Trundle",
+    "Maokai",
+    "Alistar",
+    "Thresh"
+   ]
+  },
+  {
+   "name": "Critical Rhythm",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jinx",
+    "Caitlyn",
+    "Ashe",
+    "Vayne",
+    "Tristana"
+   ]
+  },
+  {
+   "name": "Biggest Snowball Ever",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Zoe",
+    "Poppy",
+    "Blitzcrank",
+    "Thresh",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "Mystic Punch",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Master Yi",
+    "Yasuo",
+    "Hecarim",
+    "Yone",
+    "Trundle"
+   ]
+  },
+  {
+   "name": "Vulnerability",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Lucian",
+    "Miss Fortune",
+    "Smolder",
+    "Gangplank",
+    "Twitch"
+   ]
+  },
+  {
+   "name": "Jeweled Bracelet",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Lucian",
+    "Jhin",
+    "Caitlyn",
+    "Graves",
+    "Ezreal"
+   ]
+  },
+  {
+   "name": "Transmute: Chaos",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Jayce",
+    "Tahm Kench",
+    "Xerath",
+    "Jhin",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "Armored Impact",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Thresh",
+    "Leona",
+    "Dr. Mundo",
+    "Malphite",
+    "Nautilus"
+   ]
+  },
+  {
+   "name": "Deft",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Jinx",
+    "Vayne",
+    "Ashe",
+    "Caitlyn",
+    "Yone"
+   ]
+  },
+  {
+   "name": "ADAPt",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Twisted Fate",
+    "Veigar",
+    "Viktor",
+    "Ekko",
+    "Akali"
+   ]
+  },
+  {
+   "name": "Big Shot",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Lucian",
+    "Gangplank",
+    "Graves"
+   ]
+  },
+  {
+   "name": "Clown College",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Shaco",
+    "Zed",
+    "Lee Sin",
+    "Pyke",
+    "Talon"
+   ]
+  },
+  {
+   "name": "Zealot",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Kai'Sa",
+    "Kayle",
+    "Jinx",
+    "Twitch",
+    "Yone"
+   ]
+  },
+  {
+   "name": "Steel Your Heart",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Sett",
+    "Thresh",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Heavy Hitter",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Sett",
+    "Tahm Kench",
+    "Thresh",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Tooth Fairy",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Zed",
+    "Gangplank",
+    "Kha'Zix",
+    "Talon",
+    "Rengar"
+   ]
+  },
+  {
+   "name": "Marksmage",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Sylas",
+    "Kayle",
+    "Kai'Sa",
+    "Ekko",
+    "Fizz"
+   ]
+  },
+  {
+   "name": "From Beginning To End",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Jayce",
+    "Zed",
+    "Kha'Zix",
+    "Talon",
+    "Evelynn"
+   ]
+  },
+  {
+   "name": "Final Form",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Viego",
+    "Kassadin",
+    "Zed",
+    "Katarina",
+    "Samira"
+   ]
+  },
+  {
+   "name": "Back To Basics",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Ryze",
+    "Twisted Fate",
+    "Kai'Sa",
+    "Gangplank",
+    "Pantheon"
+   ]
+  },
+  {
+   "name": "Infernal Conduit",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Brand",
+    "Morgana",
+    "Malzahar",
+    "Aurelion Sol",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Celestial Body",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Sett",
+    "Thresh",
+    "Nautilus"
+   ]
+  },
+  {
+   "name": "Leg Day",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Singed",
+    "Lillia",
+    "Sett",
+    "Darius",
+    "Poppy"
+   ]
+  },
+  {
+   "name": "Shadow Runner",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Shaco",
+    "Vayne",
+    "Pyke",
+    "Fizz",
+    "Ekko"
+   ]
+  },
+  {
+   "name": "Erosion",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Brand",
+    "Malzahar",
+    "Morgana",
+    "Teemo",
+    "Zyra"
+   ]
+  },
+  {
+   "name": "Sap Magic",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Thresh",
+    "Aatrox",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Wooglet's Witchcap",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Viktor",
+    "Ahri",
+    "Twisted Fate",
+    "Orianna",
+    "Syndra"
+   ]
+  },
+  {
+   "name": "Forged By The Master",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Brand",
+    "Morgana",
+    "Teemo",
+    "Malzahar",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "No Mana, No Problem",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Veigar",
+    "Xerath",
+    "Kai'Sa",
+    "Nidalee"
+   ]
+  },
+  {
+   "name": "Ultra Hydra",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Lee Sin",
+    "Zed",
+    "Pantheon",
+    "Trundle",
+    "Jarvan IV"
+   ]
+  },
+  {
+   "name": "Donation",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Caitlyn",
+    "Jayce",
+    "Aurelion Sol",
+    "Teemo"
+   ]
+  },
+  {
+   "name": "Lich Brain",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Swain",
+    "Tahm Kench",
+    "Ryze",
+    "Vladimir",
+    "Galio"
+   ]
+  },
+  {
+   "name": "Titan's Resolve",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Tahm Kench",
+    "Dr. Mundo",
+    "Sion",
+    "Leona",
+    "Nautilus"
+   ]
+  },
+  {
+   "name": "Tap Dancer",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Jinx",
+    "Vayne",
+    "Senna",
+    "Yunara",
+    "Tristana"
+   ]
+  },
+  {
+   "name": "Dawnbringer's Resolve",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Sett",
+    "Nautilus",
+    "Galio",
+    "Singed"
+   ]
+  },
+  {
+   "name": "Growth Spurt",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Galio",
+    "Nautilus",
+    "Alistar"
+   ]
+  },
+  {
+   "name": "Blue Barrier",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Ryze",
+    "Kassadin",
+    "Anivia",
+    "Sona",
+    "Viktor"
+   ]
+  },
+  {
+   "name": "Flow of Spirit",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Vayne",
+    "Sivir",
+    "Trundle",
+    "Kayle",
+    "Azir"
+   ]
+  },
+  {
+   "name": "Swift and Safe",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Sylas",
+    "Fizz",
+    "Ambessa",
+    "Kassadin",
+    "Irelia"
+   ]
+  },
+  {
+   "name": "Mind to Matter",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Ryze",
+    "Kassadin",
+    "Soraka",
+    "Blitzcrank",
+    "Anivia"
+   ]
+  },
+  {
+   "name": "Enchanting Butterflies",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Yuumi",
+    "Sona",
+    "Soraka",
+    "Seraphine",
+    "Milio"
+   ]
+  },
+  {
+   "name": "escAPADe",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Fiora",
+    "Ezreal",
+    "Jhin",
+    "Jayce",
+    "Varus"
+   ]
+  },
+  {
+   "name": "Tank It Or Leave It",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Yone",
+    "Graves",
+    "Yasuo",
+    "Master Yi",
+    "Viego"
+   ]
+  },
+  {
+   "name": "Draw Your Sword",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Graves",
+    "Ezreal",
+    "Samira",
+    "Corki",
+    "Varus"
+   ]
+  },
+  {
+   "name": "It's Killing Time",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Karthus",
+    "Teemo",
+    "Zed",
+    "Katarina",
+    "Fiddlesticks"
+   ]
+  },
+  {
+   "name": "Pursuit of Power",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Nidalee",
+    "Aurelion Sol",
+    "Taliyah",
+    "Ezreal",
+    "Varus"
+   ]
+  },
+  {
+   "name": "Ultimate Revolution",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Karthus",
+    "Malphite",
+    "Amumu",
+    "Rumble",
+    "Renata Glasc"
+   ]
+  },
+  {
+   "name": "Ultimate Awakening",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Teemo",
+    "Hecarim",
+    "Karma",
+    "Master Yi",
+    "Alistar"
+   ]
+  },
+  {
+   "name": "Pursuit of Haste",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Master Yi",
+    "Zilean",
+    "Fiora",
+    "Blitzcrank",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Arcane Axiom",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Karthus",
+    "Rumble",
+    "Talon",
+    "Ashe",
+    "Malphite"
+   ]
+  },
+  {
+   "name": "One Hit Wonder",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Jayce",
+    "Qiyana",
+    "Rumble",
+    "Zilean",
+    "Zoe"
+   ]
+  },
+  {
+   "name": "Scoped Weapons",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Caitlyn",
+    "Jinx",
+    "Senna",
+    "Vayne",
+    "Tristana"
+   ]
+  },
+  {
+   "name": "Upgrade Collector",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Jhin",
+    "Caitlyn",
+    "Graves",
+    "Zed",
+    "Gangplank"
+   ]
+  },
+  {
+   "name": "Steadfaster Presence",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Dr. Mundo",
+    "Thresh",
+    "Galio",
+    "Nautilus",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Bread and Cheese",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Aurelion Sol",
+    "Fizz",
+    "Lillia",
+    "Yuumi",
+    "Ivern"
+   ]
+  },
+  {
+   "name": "Lil' Extra Help",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Ashe",
+    "Tristana",
+    "Vayne",
+    "Twitch",
+    "Kog'Maw"
+   ]
+  },
+  {
+   "name": "Bread And Jam",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Zilean",
+    "Sona",
+    "Kai'Sa",
+    "Morgana",
+    "Sylas"
+   ]
+  },
+  {
+   "name": "Overloaded",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Ryze",
+    "Qiyana",
+    "Viktor",
+    "Seraphine",
+    "Twisted Fate"
+   ]
+  },
+  {
+   "name": "Nightstalking",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Pyke",
+    "Shaco",
+    "Zed",
+    "Kha'Zix",
+    "Talon"
+   ]
+  },
+  {
+   "name": "With Haste",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Lillia",
+    "Zilean",
+    "Vladimir",
+    "Hecarim",
+    "Pyke"
+   ]
+  },
+  {
+   "name": "Double Tap",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Vayne",
+    "Tristana",
+    "Yunara",
+    "Yone",
+    "Yasuo"
+   ]
+  },
+  {
+   "name": "Hextech Soul",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Xerath",
+    "Miss Fortune",
+    "Kai'Sa",
+    "Nidalee",
+    "Lux"
+   ]
+  },
+  {
+   "name": "From Downtown",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Xerath",
+    "Miss Fortune",
+    "Seraphine",
+    "Morgana",
+    "Lux"
+   ]
+  },
+  {
+   "name": "Get Excited!",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Jinx",
+    "Aphelios",
+    "Kalista",
+    "Caitlyn",
+    "Jhin"
+   ]
+  },
+  {
+   "name": "Typhoon",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Jinx",
+    "Senna",
+    "Tristana",
+    "Yunara",
+    "Kayle"
+   ]
+  },
+  {
+   "name": "POWER",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Sylas",
+    "Sett",
+    "Sona",
+    "Nami",
+    "Kled"
+   ]
+  },
+  {
+   "name": "THRASH",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Viktor",
+    "Kayle",
+    "Yuumi",
+    "Kassadin",
+    "Bel'Veth"
+   ]
+  },
+  {
+   "name": "Pandora's Box",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Zed",
+    "Sett",
+    "Singed",
+    "Master Yi",
+    "Viego"
+   ]
+  },
+  {
+   "name": "Siphon",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Smolder",
+    "Aurelion Sol",
+    "Yasuo",
+    "Ryze",
+    "Trundle"
+   ]
+  },
+  {
+   "name": "Upgrade Zhonya's",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Morgana",
+    "Fiddlesticks",
+    "Rumble",
+    "Lissandra",
+    "Neeko"
+   ]
+  },
+  {
+   "name": "Ice Cold",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Aurelion Sol",
+    "Morgana",
+    "Anivia",
+    "Zyra",
+    "Malzahar"
+   ]
+  },
+  {
+   "name": "Can't Touch This",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Katarina",
+    "Kassadin",
+    "Samira",
+    "Viego",
+    "Jayce"
+   ]
+  },
+  {
+   "name": "Dashing",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Sylas",
+    "Fizz",
+    "Pyke",
+    "Master Yi",
+    "Kayn"
+   ]
+  },
+  {
+   "name": "It's Critical",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Yone",
+    "Yasuo",
+    "Master Yi",
+    "Viego",
+    "Rengar"
+   ]
+  },
+  {
+   "name": "Recoil",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Twisted Fate",
+    "Kai'Sa",
+    "Xerath",
+    "Veigar",
+    "Sett"
+   ]
+  },
+  {
+   "name": "Upgrade Sheen",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Ezreal",
+    "Smolder",
+    "Corki",
+    "Xin Zhao",
+    "Ekko"
+   ]
+  },
+  {
+   "name": "Ultimate Unstoppable",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Katarina",
+    "Samira",
+    "Kassadin",
+    "Fiddlesticks",
+    "Kennen"
+   ]
+  },
+  {
+   "name": "Upgrade Death's Dance",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Yone",
+    "Lee Sin",
+    "Pantheon",
+    "Aatrox",
+    "Yasuo"
+   ]
+  },
+  {
+   "name": "Fey Magic",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Katarina",
+    "Anivia",
+    "Fiddlesticks",
+    "Kassadin",
+    "Kennen"
+   ]
+  },
+  {
+   "name": "Symphony of War",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Yasuo",
+    "Kayle",
+    "Bel'Veth",
+    "Jinx",
+    "Yone"
+   ]
+  },
+  {
+   "name": "Lonely Warrior",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Xin Zhao",
+    "Rell",
+    "Poppy",
+    "Zaahen",
+    "Kled"
+   ]
+  },
+  {
+   "name": "Triggered Inferno",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Ambessa",
+    "Hecarim",
+    "Zaahen",
+    "Lee Sin",
+    "Samira"
+   ]
+  },
+  {
+   "name": "Flashy",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Blitzcrank",
+    "Lee Sin",
+    "Pyke",
+    "Malphite",
+    "Sett"
+   ]
+  },
+  {
+   "name": "Pinball",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Zoe",
+    "Blitzcrank",
+    "Pyke",
+    "Thresh",
+    "Neeko"
+   ]
+  },
+  {
+   "name": "Courage of the Colossus",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Leona",
+    "Thresh",
+    "Nautilus",
+    "Maokai",
+    "Alistar"
+   ]
+  },
+  {
+   "name": "Fortified",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Thresh",
+    "Leona",
+    "Ornn",
+    "Shen",
+    "Rell"
+   ]
+  },
+  {
+   "name": "Stats on Stats!",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Teemo",
+    "Aurelion Sol",
+    "Caitlyn",
+    "Pyke",
+    "Zed"
+   ]
+  },
+  {
+   "name": "Endless Decimation",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Darius",
+    "Ambessa",
+    "Dr. Mundo",
+    "Sett",
+    "Pantheon"
+   ]
+  },
+  {
+   "name": "Firebrand",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Kayle",
+    "Kalista",
+    "Bel'Veth",
+    "Ashe",
+    "Jinx"
+   ]
+  },
+  {
+   "name": "Dive Bomber",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Sion",
+    "Karthus",
+    "Malphite",
+    "Blitzcrank",
+    "Shaco"
+   ]
+  },
+  {
+   "name": "Urf's Champion",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Kai'Sa",
+    "Ezreal",
+    "Jhin",
+    "Miss Fortune",
+    "Varus"
+   ]
+  },
+  {
+   "name": "Cruelty",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Alistar",
+    "Maokai",
+    "Leona",
+    "Nautilus",
+    "Galio"
+   ]
+  },
+  {
+   "name": "Juiced",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Kassadin",
+    "Ezreal",
+    "Senna",
+    "Corki",
+    "Smolder"
+   ]
+  },
+  {
+   "name": "Big Brain",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Veigar",
+    "Ryze",
+    "Aurelion Sol",
+    "Ahri",
+    "Brand"
+   ]
+  },
+  {
+   "name": "Pressure Cooker",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Leona",
+    "Nautilus",
+    "Alistar",
+    "Galio",
+    "Sion"
+   ]
+  },
+  {
+   "name": "Infernal Soul",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Xerath",
+    "Nidalee",
+    "Morgana",
+    "Teemo",
+    "Twisted Fate"
+   ]
+  },
+  {
+   "name": "Spin To Win",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Katarina",
+    "Hecarim",
+    "Lillia",
+    "Zed",
+    "Kayn"
+   ]
+  },
+  {
+   "name": "Blade Waltz",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Master Yi",
+    "Fiora",
+    "Garen",
+    "Zed",
+    "Yone"
+   ]
+  },
+  {
+   "name": "Slap Around",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Alistar",
+    "Leona",
+    "Rell",
+    "Maokai",
+    "Thresh"
+   ]
+  },
+  {
+   "name": "Overflow",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Ryze",
+    "Kassadin",
+    "Ezreal",
+    "Karthus",
+    "Gangplank"
+   ]
+  },
+  {
+   "name": "Spell Split",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Blitzcrank",
+    "Morgana",
+    "Nidalee",
+    "Veigar",
+    "Ahri"
+   ]
+  },
+  {
+   "name": "Ocean Soul",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Swain",
+    "Morgana",
+    "Tahm Kench",
+    "Soraka",
+    "Dr. Mundo"
+   ]
+  },
+  {
+   "name": "Soul Eater",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Thresh",
+    "Leona",
+    "Nautilus",
+    "Alistar",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Double Time",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Ryze",
+    "Kassadin",
+    "Brand",
+    "Orianna",
+    "Ahri"
+   ]
+  },
+  {
+   "name": "Salvation",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Sona",
+    "Ivern",
+    "Soraka",
+    "Lulu",
+    "Seraphine"
+   ]
+  },
+  {
+   "name": "Rite of Ascension",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Pyke",
+    "Zed",
+    "Pantheon",
+    "Talon",
+    "Naafiri"
+   ]
+  },
+  {
+   "name": "Mystic Guard",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Thresh",
+    "Dr. Mundo",
+    "Galio",
+    "Tahm Kench",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Heavy Is The Crown",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Katarina",
+    "Kai'Sa",
+    "Jhin",
+    "Caitlyn",
+    "Aurelion Sol"
+   ]
+  },
+  {
+   "name": "Outlaw's Grit",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Ambessa",
+    "Kalista",
+    "Irelia",
+    "Yasuo",
+    "Kassadin"
+   ]
+  },
+  {
+   "name": "Circle of Death",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Dr. Mundo",
+    "Swain",
+    "Soraka",
+    "Yuumi",
+    "Vladimir"
+   ]
+  },
+  {
+   "name": "Echo Cast",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Twisted Fate",
+    "Neeko",
+    "Amumu",
+    "Lux",
+    "Blitzcrank"
+   ]
+  },
+  {
+   "name": "BONK!",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Vayne",
+    "Trundle",
+    "Jax",
+    "Nasus",
+    "Wukong"
+   ]
+  },
+  {
+   "name": "Icathia's Fall",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Leona",
+    "Nautilus",
+    "Galio",
+    "Sion",
+    "Ornn"
+   ]
+  },
+  {
+   "name": "Bouncing Bees",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Ezreal",
+    "Yasuo",
+    "Yone",
+    "Draven",
+    "Irelia"
+   ]
+  },
+  {
+   "name": "Divine Intervention",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Yuumi",
+    "Taric",
+    "Lulu",
+    "Thresh",
+    "Renata Glasc"
+   ]
+  },
+  {
+   "name": "Shrink Ray",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Senna",
+    "Jinx",
+    "Tristana",
+    "Sivir",
+    "Kalista"
+   ]
+  },
+  {
+   "name": "RISE",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Cho'Gath",
+    "Evelynn",
+    "Lux",
+    "Aurelion Sol",
+    "Lee Sin"
+   ]
+  },
+  {
+   "name": "Snowday",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Zoe",
+    "Neeko",
+    "Thresh",
+    "Alistar",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Quickstep",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Darius",
+    "Blitzcrank",
+    "Ahri",
+    "Hecarim",
+    "Sett"
+   ]
+  },
+  {
+   "name": "Master of Duality",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Kayle",
+    "Xin Zhao",
+    "Yunara",
+    "Gwen",
+    "Kai'Sa"
+   ]
+  },
+  {
+   "name": "Brass Blast",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Morgana",
+    "Renata Glasc",
+    "Lulu",
+    "Zilean",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Porcupine",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Leona",
+    "Rammus",
+    "Sion",
+    "Rell",
+    "Poppy"
+   ]
+  },
+  {
+   "name": "Omni Soul",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Xerath",
+    "Jayce",
+    "Miss Fortune",
+    "Aurelion Sol",
+    "Jhin"
+   ]
+  },
+  {
+   "name": "FireFox",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Ahri",
+    "Twisted Fate",
+    "Orianna",
+    "Mel",
+    "Syndra"
+   ]
+  },
+  {
+   "name": "Chain Reaction",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Lee Sin",
+    "Gragas",
+    "Syndra",
+    "Alistar",
+    "Qiyana"
+   ]
+  },
+  {
+   "name": "Holy Snowball",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Zoe",
+    "Poppy",
+    "Singed",
+    "Rek'Sai",
+    "Lee Sin"
+   ]
+  },
+  {
+   "name": "Minionmancer",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Zyra",
+    "Heimerdinger",
+    "Malzahar",
+    "Shaco",
+    "Azir"
+   ]
+  },
+  {
+   "name": "Slime Time",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Maokai",
+    "Thresh",
+    "Swain"
+   ]
+  },
+  {
+   "name": "Light 'Em Up!",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Yunara",
+    "Kayle",
+    "Jinx",
+    "Ashe",
+    "Tristana"
+   ]
+  },
+  {
+   "name": "Apex Inventor",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Dr. Mundo",
+    "Tahm Kench",
+    "Thresh",
+    "Sion",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Bolstered",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Sett",
+    "Yuumi",
+    "Lulu",
+    "Milio",
+    "Janna"
+   ]
+  },
+  {
+   "name": "Tripleshot",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Jhin",
+    "Ryze",
+    "Teemo",
+    "LeBlanc",
+    "Cassiopeia"
+   ]
+  },
+  {
+   "name": "Ominous Pact",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Singed",
+    "Vladimir",
+    "Gwen",
+    "Sylas",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Upgrade Immolate",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Leona",
+    "Galio",
+    "Shen",
+    "Alistar",
+    "Sion"
+   ]
+  },
+  {
+   "name": "Trusty Weapon",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Ezreal",
+    "Twisted Fate",
+    "Cassiopeia",
+    "Veigar",
+    "Ziggs"
+   ]
+  },
+  {
+   "name": "Stuck In Here With Me",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Malphite",
+    "Blitzcrank",
+    "Swain",
+    "Dr. Mundo",
+    "Fiddlesticks"
+   ]
+  },
+  {
+   "name": "First-Aid Kit",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Soraka",
+    "Sona",
+    "Yuumi",
+    "Milio",
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Kill Secured",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Pyke",
+    "Singed",
+    "Darius",
+    "Pantheon",
+    "Sett"
+   ]
+  },
+  {
+   "name": "Sonata",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Yuumi",
+    "Sona",
+    "Lulu",
+    "Soraka",
+    "Janna"
+   ]
+  },
+  {
+   "name": "All For You",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Yuumi",
+    "Soraka",
+    "Sona",
+    "Lulu",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Multishot",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Vel'Koz",
+    "Ekko",
+    "Blitzcrank",
+    "Nidalee",
+    "Lux"
+   ]
+  },
+  {
+   "name": "Impassable",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Thresh",
+    "Nautilus",
+    "Alistar",
+    "Maokai",
+    "Galio"
+   ]
+  },
+  {
+   "name": "Gift of the Drowned",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Jayce",
+    "Zed",
+    "Pantheon",
+    "Jhin",
+    "Graves"
+   ]
+  },
+  {
+   "name": "It's Go Time",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Ashe",
+    "Kog'Maw",
+    "Tristana",
+    "Blitzcrank",
+    "Xayah"
+   ]
+  },
+  {
+   "name": "Goldrend",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Miss Fortune",
+    "Xerath",
+    "Aurelion Sol",
+    "Mel",
+    "Malzahar"
+   ]
+  },
+  {
+   "name": "Fruitify",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Yuumi",
+    "Thresh",
+    "Blitzcrank",
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Stay Resolute",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Alistar",
+    "Leona",
+    "Hecarim",
+    "Nautilus",
+    "Amumu"
+   ]
+  },
+  {
+   "name": "Third Times the Harm",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Bel'Veth",
+    "Katarina",
+    "Vayne",
+    "Yunara",
+    "Kayle"
+   ]
+  },
+  {
+   "name": "Upgrade Ravenous Hydra",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Ambessa",
+    "Fiora",
+    "Zaahen",
+    "Lee Sin",
+    "Hecarim"
+   ]
+  },
+  {
+   "name": "En Passant",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Fiora",
+    "Singed",
+    "Hecarim",
+    "Yasuo",
+    "Yone"
+   ]
+  },
+  {
+   "name": "Glass Cannon",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Karthus",
+    "Xerath",
+    "Kai'Sa",
+    "Jayce",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "Tickle Monster",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Kayle",
+    "Vayne",
+    "Kog'Maw",
+    "Bel'Veth",
+    "Kalista"
+   ]
+  },
+  {
+   "name": "Sonic Boom",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Sona",
+    "Yuumi",
+    "Milio",
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Critical Healing",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Yuumi",
+    "Sona",
+    "Soraka",
+    "Lulu",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Don't Blink",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Lillia",
+    "Jhin",
+    "Miss Fortune",
+    "Pyke",
+    "Hecarim"
+   ]
+  },
+  {
+   "name": "Stats on Stats on Stats!",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Jayce",
+    "Tahm Kench",
+    "Gangplank",
+    "Rammus",
+    "Kai'Sa"
+   ]
+  },
+  {
+   "name": "Empowered By The Faithful",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Sona",
+    "Soraka",
+    "Yuumi",
+    "Milio",
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Wee Woo Wee Woo",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Sona",
+    "Lulu",
+    "Yuumi",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Nature is Healing",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Dr. Mundo",
+    "Singed",
+    "Soraka",
+    "Thresh",
+    "Galio"
+   ]
+  },
+  {
+   "name": "Pin Cushion",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Ashe",
+    "Tristana",
+    "Twitch",
+    "Kog'Maw",
+    "Xayah"
+   ]
+  },
+  {
+   "name": "Stats!",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Karthus",
+    "Ashe",
+    "Shaco",
+    "Nidalee",
+    "Malphite"
+   ]
+  },
+  {
+   "name": "Hands off the Talent",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Caitlyn",
+    "Jhin",
+    "Senna",
+    "Jinx",
+    "Yunara"
+   ]
+  },
+  {
+   "name": "Upgrade Sundered Sky",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Zaahen",
+    "Aatrox",
+    "Pantheon",
+    "Wukong",
+    "Jax"
+   ]
+  },
+  {
+   "name": "Veil of Warding",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Zed",
+    "Zoe",
+    "Pantheon",
+    "Graves",
+    "Talon"
+   ]
+  },
+  {
+   "name": "Rejuvenation",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Lee Sin",
+    "Rammus",
+    "Taric",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "Totentanz",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Zed",
+    "Viego",
+    "Master Yi",
+    "Rengar",
+    "Talon"
+   ]
+  },
+  {
+   "name": "Hellbent",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Yasuo",
+    "Ambessa",
+    "Zaahen",
+    "Viego",
+    "Irelia"
+   ]
+  },
+  {
+   "name": "Mercy's Strike",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Senna",
+    "Sona",
+    "Bard",
+    "Renata Glasc",
+    "Nami"
+   ]
+  },
+  {
+   "name": "Protein Shake",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Sona",
+    "Janna",
+    "Taric",
+    "Ivern"
+   ]
+  },
+  {
+   "name": "Squishy Slappy Grab",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Thresh",
+    "Nautilus",
+    "Sion",
+    "Galio",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Searing Dawn",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Morgana",
+    "Aurelion Sol",
+    "Seraphine",
+    "Zyra",
+    "Twisted Fate"
+   ]
+  },
+  {
+   "name": "Spirit Bomb",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Sona",
+    "Yuumi",
+    "Milio",
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Stackosaurus Rex",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Smolder",
+    "Aurelion Sol",
+    "Senna",
+    "Veigar",
+    "Nasus"
+   ]
+  },
+  {
+   "name": "Hand of Baron",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Heimerdinger",
+    "Xerath",
+    "Malzahar",
+    "Viktor",
+    "Taliyah"
+   ]
+  },
+  {
+   "name": "Terrain'd",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Trundle",
+    "Anivia",
+    "Jarvan IV",
+    "Ornn",
+    "Azir"
+   ]
+  },
+  {
+   "name": "Don't Change the Channel",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Aurelion Sol",
+    "Fiddlesticks",
+    "Galio",
+    "Nunu & Willump",
+    "Sion"
+   ]
+  },
+  {
+   "name": "Windspeaker's Blessing",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Soraka",
+    "Sona",
+    "Yuumi",
+    "Lulu",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Prom Queen",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Singed",
+    "Galio",
+    "Alistar",
+    "Rakan",
+    "Poppy"
+   ]
+  },
+  {
+   "name": "Earthwake",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Ambessa",
+    "Pyke",
+    "Yasuo",
+    "Irelia",
+    "Kassadin"
+   ]
+  },
+  {
+   "name": "Adaptive Ward",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Hecarim",
+    "Dr. Mundo",
+    "K'Sante",
+    "Aatrox",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Overextender",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Singed",
+    "Pyke",
+    "Alistar",
+    "Sion",
+    "Udyr"
+   ]
+  },
+  {
+   "name": "Shark Bait",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Udyr",
+    "Singed",
+    "Malphite",
+    "Blitzcrank",
+    "Pyke"
+   ]
+  },
+  {
+   "name": "Group Hug",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Yuumi",
+    "Lulu",
+    "Janna",
+    "Karma",
+    "Ivern"
+   ]
+  },
+  {
+   "name": "King Me",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Kai'Sa",
+    "Jhin",
+    "Aurelion Sol",
+    "Shaco",
+    "Ashe"
+   ]
+  },
+  {
+   "name": "Ok Boomerang",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Nidalee",
+    "Sivir",
+    "Yuumi",
+    "Vel'Koz",
+    "Malzahar"
+   ]
+  },
+  {
+   "name": "Empyrean Promise",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Sona",
+    "Ivern",
+    "Soraka",
+    "Lulu",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Spin Me Right Round",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Blitzcrank",
+    "Tahm Kench",
+    "Urgot",
+    "Thresh",
+    "Volibear"
+   ]
+  },
+  {
+   "name": "Mountain Soul",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Ornn",
+    "Thresh",
+    "Braum",
+    "Poppy",
+    "Sejuani"
+   ]
+  },
+  {
+   "name": "Sound Barrier",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Sona",
+    "Ivern",
+    "Yuumi",
+    "Lulu",
+    "Milio"
+   ]
+  },
+  {
+   "name": "Poltergeist",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Ashe",
+    "Jhin",
+    "Kog'Maw",
+    "Singed",
+    "Zeri"
+   ]
+  },
+  {
+   "name": "Mosh Monster",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Dr. Mundo",
+    "Singed",
+    "Fiddlesticks",
+    "Aatrox",
+    "Alistar"
+   ]
+  },
+  {
+   "name": "Terror",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Dr. Mundo",
+    "Zeri",
+    "Aatrox",
+    "Jax",
+    "Renekton"
+   ]
+  },
+  {
+   "name": "Mighty Shield",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Shen",
+    "Diana",
+    "Rumble",
+    "Sion",
+    "Ambessa"
+   ]
+  },
+  {
+   "name": "Upgrade Sword of Blossoming Dawn",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Senna",
+    "Lulu",
+    "Bard",
+    "Sona",
+    "Renata Glasc"
+   ]
+  },
+  {
+   "name": "DOOM",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Aphelios",
+    "Yuumi",
+    "Lux",
+    "Swain",
+    "Dr. Mundo"
+   ]
+  },
+  {
+   "name": "Flash 2",
+   "rarity": "Silver",
+   "tier": 5,
+   "featured": [
+    "Blitzcrank",
+    "Pyke",
+    "Neeko",
+    "Kennen",
+    "Lee Sin"
+   ]
+  },
+  {
+   "name": "Flashbang",
+   "rarity": "Silver",
+   "tier": 5,
+   "featured": [
+    "Pyke",
+    "Neeko",
+    "Kennen",
+    "Blitzcrank",
+    "Lee Sin"
+   ]
+  },
+  {
+   "name": "Critical Missile",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Jinx",
+    "Caitlyn",
+    "Jhin",
+    "Ashe",
+    "Yunara"
+   ]
+  },
+  {
+   "name": "Spiritual Purification",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Pyke",
+    "Malphite",
+    "Karthus",
+    "Brand",
+    "Jayce"
+   ]
+  },
+  {
+   "name": "Dropkick",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Dr. Mundo",
+    "Sett",
+    "Cho'Gath",
+    "Leona",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Fan The Hammer",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Vayne",
+    "Caitlyn",
+    "Jhin",
+    "Jinx",
+    "Tristana"
+   ]
+  },
+  {
+   "name": "Combusting Interest",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Brand",
+    "Teemo",
+    "Lillia",
+    "Morgana",
+    "Aurelion Sol"
+   ]
+  },
+  {
+   "name": "Grandma's Chili Oil",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Brand",
+    "Morgana",
+    "Malzahar",
+    "Zyra",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Snowblast",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Blitzcrank",
+    "Malphite",
+    "Zoe",
+    "Leona",
+    "Yasuo"
+   ]
+  },
+  {
+   "name": "DropBear",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Karthus",
+    "Malphite",
+    "Sion",
+    "Udyr",
+    "Blitzcrank"
+   ]
+  },
+  {
+   "name": "Our Healing",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Dr. Mundo",
+    "Swain",
+    "Cho'Gath",
+    "Sylas",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "Pat On The Back",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Singed",
+    "Blitzcrank",
+    "Lillia",
+    "Nunu & Willump",
+    "Hecarim"
+   ]
+  },
+  {
+   "name": "Snowball Roulette",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Blitzcrank",
+    "Sett",
+    "Neeko",
+    "Swain",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Poro Blaster",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Vel'Koz",
+    "Brand",
+    "Xerath",
+    "Ahri",
+    "Mel"
+   ]
+  },
+  {
+   "name": "Surge Field",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Anivia",
+    "Brand",
+    "Aurelion Sol",
+    "Vel'Koz",
+    "Swain"
+   ]
+  },
+  {
+   "name": "Hide on Bush",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Rengar",
+    "Shaco",
+    "Nidalee",
+    "Pyke",
+    "Qiyana"
+   ]
+  },
+  {
+   "name": "Final City Transit",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Blitzcrank",
+    "Pantheon",
+    "Pyke",
+    "Shaco",
+    "Lee Sin"
+   ]
+  },
+  {
+   "name": "Laser Heal",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Yuumi",
+    "Sona",
+    "Soraka",
+    "Seraphine",
+    "Thresh"
+   ]
+  },
+  {
+   "name": "I'm a Baby Kitty Where is Mama",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Soraka",
+    "Lulu",
+    "Yuumi",
+    "Nami",
+    "Sona"
+   ]
+  },
+  {
+   "name": "Bounce of the Poro King",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Shen",
+    "Tahm Kench",
+    "Blitzcrank",
+    "Rammus",
+    "Cho'Gath"
+   ]
+  },
+  {
+   "name": "Droppybara",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Hwei",
+    "Nami",
+    "Heimerdinger",
+    "Annie",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Sneakerhead",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Singed",
+    "Kai'Sa",
+    "Vayne",
+    "Tahm Kench",
+    "Ezreal"
+   ]
+  }
+ ]
+}
