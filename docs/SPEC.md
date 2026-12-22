@@ -38,3 +38,7 @@ A picker grant must use its original SCContentFilter with SCStream. No separate 
 ## Focus and overlay regression
 
 Recheck the game window level after fullscreen transitions and keep visible panels above it without raising a panel hidden by the user. Queue desktop scan requests until a valid game surface returns. Keep prior confirmed advice labeled during OCR gaps. Recover the same row immediately after focus changes. Expose the automatic scan state and stop suggesting that an active watcher needs a manual scan.
+
+## Partial reroll visibility
+
+After a confirmed row, two repeated, aligned known titles with one unchanged anchor may update one changed slot even while a dialog hides the third title. Preserve and label the obscured title as unverified. Partial rows cannot initialize a round, count as complete reads, or confirm picks.

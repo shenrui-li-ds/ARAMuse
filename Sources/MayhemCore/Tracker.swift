@@ -24,6 +24,19 @@ public struct Tracker {
             return
         }
         missing = 0
+        if row.contains("") {
+            candidate = nil
+            visible = false
+            guard row.count == 3, row == last, !hand.offers.contains(""),
+                  row.filter({ !$0.isEmpty }).count == 2,
+                  row.indices.contains(where: { row[$0] == hand.offers[$0] }) else { return }
+            var updated = hand.offers
+            for slot in row.indices where !row[slot].isEmpty && !hand.spent.contains(slot) {
+                updated[slot] = row[slot]
+            }
+            hand.receive(updated)
+            return
+        }
         if row != last || time - (candidate?.time ?? time) > 1 {
             candidate = nil
         }

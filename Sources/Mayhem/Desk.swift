@@ -224,10 +224,10 @@ import MayhemCore
                 if request.pending && !request.shouldRead(gameReady: LeagueSurface.current != nil) { continue }
                 let version = revision
                 do {
-                    let result = try await Capture.observe(selected)
+                    let result = try await Capture.observe(selected, previous: state.hand.offers)
                     guard version == revision, active, !scanning else { continue }
                     captureState = selected?.style == .display ? "Display active" : "Window active"
-                    stats.record(hasCards: result.0 != nil)
+                    stats.record(hasCards: result.0?.titles.contains("") == false)
                     issue = nil
                     let requested = request.pending
                     let count = state.hand.picks.count
@@ -242,6 +242,10 @@ import MayhemCore
                         issue = nil
                         stale = false
                         note = nil
+                    } else if let hidden = result.0?.titles.firstIndex(of: "") {
+                        target = nil
+                        showingLast = false
+                        note = "Card \(hidden + 1) obscured · Showing its last confirmed title"
                     } else if !tracker.visible {
                         if target != nil && state.hand.picks.count == count { showingLast = true }
                         target = nil

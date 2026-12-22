@@ -85,20 +85,44 @@ public enum Reader {
 
     /// The title line in the Mac HUD is about 41% down the full game surface.
     /// Try the uncluttered strip first, then fall back to the original for other HUD scales.
-    public static func detectLive(_ image: CGImage, croppedDisplay: Bool) throws -> CardRow? {
+    public static func detectLive(_ image: CGImage, croppedDisplay: Bool, previous: [String] = []) throws -> CardRow? {
         let w = CGFloat(image.width), h = CGFloat(image.height)
         let y: CGFloat = croppedDisplay ? 0.345 : 0.41
         let radius: CGFloat = croppedDisplay ? 0.065 : 0.04
         let strip = CGRect(x: w*0.18, y: h*(y-radius), width: w*0.64, height: h*radius*2).integral
-        if let cropped = image.cropping(to: strip), let row = try detect(cropped) {
+        guard let cropped = image.cropping(to: strip) else { return try detect(image) }
+        let words = try recognize(cropped)
+        if let row = layout(words) {
             return CardRow(titles: row.titles, centers: row.centers.map {
                 CGPoint(x: (strip.minX + $0.x*strip.width)/w, y: (strip.minY + $0.y*strip.height)/h)
             })
         }
-        return try detect(image)
+        if let full = try detect(image) { return full }
+        guard let partial = partialTitles(words, previous: previous) else { return nil }
+        return CardRow(titles: partial, centers: [])
+    }
+
+    // Coordinates are relative to the central 64% title strip. Never infer
+    // the covered title or reuse a row without a matching positional anchor.
+    static func partialTitles(_ words: [Word], previous: [String]) -> [String]? {
+        guard previous.count == 3, !previous.contains("") else { return nil }
+        var slots = ["","",""]
+        for word in words where word.confidence >= 0.75 && abs(word.y - 0.5) < 0.22 {
+            guard let name = Catalog.shared.augment(word.text)?.name,
+                  let i = [0.20,0.50,0.80].firstIndex(where: { abs(word.x - $0) < 0.055 }) else { continue }
+            guard slots[i].isEmpty else { return nil }
+            slots[i] = name
+        }
+        guard slots.contains(""), Set(slots).count == 3,
+              slots.indices.contains(where: { slots[$0] == previous[$0] }) else { return nil }
+        return slots
     }
 
     public static func detect(_ image: CGImage) throws -> CardRow? {
+        layout(try recognize(image))
+    }
+
+    private static func recognize(_ image: CGImage) throws -> [Word] {
         let request = VNRecognizeTextRequest()
         request.recognitionLanguages = ["en-US"]
         request.recognitionLevel = .accurate
@@ -110,7 +134,7 @@ public enum Reader {
             let box = item.boundingBox
             return Word(candidate.string, box.midX, box.midY, candidate.confidence)
         }
-        return layout(words)
+        return words
     }
 }
 
@@ -118,6 +142,7 @@ public struct CardRow {
     public let titles: [String]
     let centers: [CGPoint]
     public func slot(at point: CGPoint, aspect: CGFloat) -> Int? {
+        guard centers.count == 3 else { return nil }
         let spacing = (centers[2].x - centers[0].x)/2
         return centers.firstIndex { center in
             abs(center.x-point.x) < spacing*0.45 && abs(center.y-point.y) < spacing*aspect*0.65

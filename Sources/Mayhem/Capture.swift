@@ -30,7 +30,7 @@ enum Capture {
         return row.titles
     }
 
-    static func observe(_ selected: SCContentFilter?) async throws -> (CardRow?, CGRect) {
+    static func observe(_ selected: SCContentFilter?, previous: [String] = []) async throws -> (CardRow?, CGRect) {
         let filter: SCContentFilter
         let frame: CGRect
         let config = SCStreamConfiguration()
@@ -80,7 +80,7 @@ enum Capture {
             image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
         }
         if let sharedDisplay, LeagueSurface.current?.frame != sharedDisplay { throw Problem.wrongDisplay }
-        return (try Reader.detectLive(image, croppedDisplay: sharedDisplay != nil), frame)
+        return (try Reader.detectLive(image, croppedDisplay: sharedDisplay != nil, previous: previous), frame)
     }
 }
 

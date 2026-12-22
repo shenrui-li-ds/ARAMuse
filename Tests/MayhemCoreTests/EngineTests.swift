@@ -291,3 +291,32 @@ func actualMatch() async throws {
     #expect(abs(row.centers[1].y - 0.345) < 0.03)
     #expect(row.slot(at: CGPoint(x: 0.69,y: 0.34), aspect: 3.06) == 2)
 }
+
+@Test func obscuredMiddleDoesNotBlockThirdReroll() {
+    let original = ["Blue Barrier", "Fruitify", "Twin Fire"]
+    let partial = ["Blue Barrier", "", "Juiced"]
+    var hand = Round(original)
+    hand.spent = [0,1]
+    var tracker = Tracker()
+    tracker.observe(original, at: 0, hand: &hand)
+    tracker.click(1, at: 0.1)
+    tracker.observe(partial, at: 0.4, hand: &hand)
+    #expect(hand.offers == original)
+    tracker.observe(partial, at: 0.8, hand: &hand)
+    #expect(hand.offers == ["Blue Barrier", "Fruitify", "Juiced"])
+    #expect(hand.spent == [0,1,2])
+    #expect(hand.picks.isEmpty)
+    #expect(!tracker.visible)
+    var empty = Round()
+    tracker.observe(partial, at: 1, hand: &empty)
+    #expect(empty.offers == ["","",""])
+}
+
+@Test func partialTitleAnchors() {
+    let old = ["Blue Barrier","Fruitify","Twin Fire"]
+    let sides = [Word("Blue Barrier",0.2,0.5),Word("Juiced",0.8,0.51)]
+    #expect(Reader.partialTitles(sides,previous:old) == ["Blue Barrier","","Juiced"])
+    #expect(Reader.partialTitles(sides,previous:[]) == nil)
+    #expect(Reader.partialTitles(sides,previous:["Deft","Fruitify","Twin Fire"]) == nil)
+    #expect(Reader.partialTitles(sides + [Word("Deft",0.8,0.5)],previous:old) == nil)
+}
