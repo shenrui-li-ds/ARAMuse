@@ -10,11 +10,11 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 
 ## First launch and upgrades
 
-Quit the previous build and open `dist/ARAMuse.app` before queuing. ARAMuse uses `local.aramhelper.ARAMuse` for its macOS identity and preferences. On the first normal launch it imports missing preferences, maps the panel position to `ARAMusePanel`, and copies the contents of `~/Library/Application Support/Frostline/` to `~/Library/Application Support/ARAMuse/`. This includes edited strategies, backups and learning history for every patch. The originals remain as backups. After verification, a completion flag prevents later launches from restoring old data over new changes.
+Quit the previous build and open `dist/ARAMuse.app` before queuing. ARAMuse uses `local.aramhelper.ARAMuse` for its macOS identity and preferences. If you upgrade from an older installation, the first launch imports missing preferences and the panel position. It copies your edited strategies, backups and learning history to `~/Library/Application Support/ARAMuse/` and leaves the original files in place. ARAMuse verifies the migration and runs it only once.
 
 If a file conflicts or verification fails, startup stops. Back up both folders and move the conflicting destination file aside before retrying. After migration, edit only the ARAMuse copy.
 
-On the first launch with League gameplay closed, ARAMuse requests Screen Recording access if needed. Approve **ARAMuse** in **System Settings → Privacy & Security → Screen & System Audio Recording** and quit and reopen if macOS asks. The old Frostline permission does not transfer. To revisit this later, use **••• → Screen Recording settings…**. Automatic setup runs once. You can also use the display picker without granting system-wide access.
+On the first launch with League gameplay closed, ARAMuse requests Screen Recording access if needed. An upgrade from an older installation may require granting access again. Approve **ARAMuse** in **System Settings → Privacy & Security → Screen & System Audio Recording** and quit and reopen if macOS asks. To revisit this later, use **••• → Screen Recording settings…**. Automatic setup runs once. You can also use the display picker without granting system-wide access.
 
 ## Use in a match
 

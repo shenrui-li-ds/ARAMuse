@@ -12,6 +12,6 @@ cp scripts/Info.plist "$contents/"
 cp Sources/MayhemCore/Resources/* "$contents/Resources/"
 swift scripts/Icon.swift .build/ARAMuse.iconset
 iconutil -c icns .build/ARAMuse.iconset -o "$contents/Resources/ARAMuse.icns"
-codesign --force --sign "${ARAMUSE_SIGN_IDENTITY:-${FROSTLINE_SIGN_IDENTITY:--}}" dist/ARAMuse.app
+codesign --force --sign "${ARAMUSE_SIGN_IDENTITY:--}" dist/ARAMuse.app
 codesign --verify --strict --verbose=2 dist/ARAMuse.app
 echo "Ready at $PWD/dist/ARAMuse.app"

@@ -16,11 +16,8 @@ private final class FloatingPanel: NSPanel {
     static func main() {
         let app = NSApplication.shared
         if !CommandLine.arguments.contains("--preview") {
-            let defaults = UserDefaults.standard
             do {
-                try Migration.run(root: .applicationSupportDirectory,
-                    legacy: defaults.persistentDomain(forName:"local.aramhelper.Frostline") ?? [:],
-                    defaults: defaults)
+                try Migration.run(root: .applicationSupportDirectory, defaults: .standard)
             } catch {
                 NSAlert(error:error).runModal()
                 return

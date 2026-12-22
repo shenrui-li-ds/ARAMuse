@@ -2,11 +2,13 @@ import Foundation
 
 public enum Migration {
     private static let marker = "ARAMuseMigrationV1"
+    // Use the identifiers written by older builds so the one-time import can find them.
+    private static let previousAppName = "Frostline"
 
-    public static func run(root: URL, legacy: [String:Any], defaults: UserDefaults) throws {
+    public static func run(root: URL, legacy: [String:Any]? = nil, defaults: UserDefaults) throws {
         guard !defaults.bool(forKey:marker) else { return }
         let fm = FileManager.default
-        let source = root.appending(path:"Frostline")
+        let source = root.appending(path:previousAppName)
         let target = root.appending(path:"ARAMuse")
         if fm.fileExists(atPath:source.path) {
             try fm.createDirectory(at:target,withIntermediateDirectories:true)
@@ -22,8 +24,11 @@ public enum Migration {
                 try verify(file,destination)
             }
         }
-        for (key,value) in legacy {
-            let name = key == "NSWindow Frame FrostlinePanel" ? "NSWindow Frame ARAMusePanel" : key
+        let previousDomain = "local.aramhelper." + previousAppName
+        let previousFrameKey = "NSWindow Frame " + previousAppName + "Panel"
+        let previousSettings = legacy ?? defaults.persistentDomain(forName:previousDomain) ?? [:]
+        for (key,value) in previousSettings {
+            let name = key == previousFrameKey ? "NSWindow Frame ARAMusePanel" : key
             guard defaults.object(forKey:name) == nil else { continue }
             defaults.set(value,forKey:name)
             guard let saved = defaults.object(forKey:name) as? NSObject, saved.isEqual(value) else {
@@ -41,6 +46,6 @@ public enum Migration {
 
     private static func failure(_ name: String) -> NSError {
         NSError(domain:"ARAMuse.Migration",code:1,userInfo:[NSLocalizedDescriptionKey:
-            "Could not verify \(name). Your Frostline originals are intact. Check for conflicting ARAMuse files before reopening."])
+            "ARAMuse could not verify \(name) during migration. Your original files are intact. Check for conflicting files before reopening."])
     }
 }
