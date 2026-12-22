@@ -298,6 +298,34 @@ private struct TitleHandle: NSViewRepresentable {
     func updateNSView(_ view: Handle, context: Context) {}
 }
 
+// Keep menu tracking independent of frequent OCR and inventory publications.
+private struct SettingsMenu: View, Equatable {
+    let desk: Desk
+    let opacity: Int
+    let automatic: Bool
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.desk === rhs.desk && lhs.opacity == rhs.opacity && lhs.automatic == rhs.automatic
+    }
+
+    var body: some View {
+        Menu {
+            Section("Background opacity") {
+                ForEach([55,70,85,100], id: \.self) { value in
+                    Button((opacity == value ? "✓ " : "") + String(value) + "%") { desk.opacity = value }
+                }
+            }
+            Divider()
+            Button(automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
+            Button("Share game display") { desk.grant() }
+            Button("Choose League window") { desk.grant(display: false) }
+            Button("Restart Frostline") { desk.restart() }
+            Button("Reset session") { desk.changeMode(desk.state.mode) }
+            Button("Quit Frostline") { NSApp.terminate(nil) }
+        } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+    }
+}
+
 struct Panel: View {
     @ObservedObject var desk: Desk
     @ViewState private var showHelp = false
@@ -402,19 +430,7 @@ struct Panel: View {
                 Image(systemName: desk.compact ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left")
             }.help("Toggle compact view")
             Button { desk.hide() } label: { Image(systemName: "minus") }.help("Hide panel  ⌃⌥F")
-            Menu {
-                Menu("Background opacity") {
-                    ForEach([55,70,85,100], id: \.self) { value in
-                        Button((desk.opacity == value ? "✓ " : "") + String(value) + "%") { desk.opacity = value }
-                    }
-                }
-                Button(desk.automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
-                Button("Share game display") { desk.grant() }
-                Button("Choose League window") { desk.grant(display: false) }
-                Button("Restart Frostline") { desk.restart() }
-                Button("Reset session") { desk.changeMode(desk.state.mode) }
-                Button("Quit Frostline") { NSApp.terminate(nil) }
-            } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            SettingsMenu(desk: desk, opacity: desk.opacity, automatic: desk.automatic).equatable()
         }.font(.system(size: 14))
     }
 

@@ -16,7 +16,7 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 
 ## During a fight
 
-The team plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Team** or **Augments** to toggle either section. Scanning continues while folded. Use **••• → Background opacity** for 55%, 70%, 85% (default), or 100%. Only the background changes.
+The team plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Team** or **Augments** to toggle either section. Scanning continues while folded. Open **•••** and click a percentage directly under **Background opacity**. Choose from 55%, 70%, 85% (default), or 100%. Only the background changes.
 
 <img src="docs/picked.png" width="420" alt="After a pick, Frostline shows the next purchase, build, inventory and recorded picks.">
 

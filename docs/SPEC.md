@@ -55,3 +55,7 @@ After a confirmed row, two repeated, aligned known titles with one unchanged anc
 - Give a new live roster eight seconds to read before folding the team and strategy section. Respect manual reopening through subsequent polls. A recorded pick with no offers folds both sections. Reopen offers on a new row or manual scan, without disturbing the team section. Reset on mode or match changes.
 - Resize the actual window to match visible content. Leave both disclosure controls, purchase guidance and pick corrections accessible. Keep capture failures visible. Persist background opacity separately from text and icons.
 - Distinguish live gold from recipe costs. Without a frontline on a known five-player lineup, prefer a defensive option for fragile carries. Do not infer missing protection from an incomplete roster.
+
+## Stable settings menu
+
+All four opacity options must be directly selectable in the main menu with the current value marked. Live scan, gold and roster updates must not rebuild the menu.
