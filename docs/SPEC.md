@@ -59,3 +59,8 @@ After a confirmed row, two repeated, aligned known titles with one unchanged anc
 ## Stable settings menu
 
 All four opacity options must be directly selectable in the main menu with the current value marked. Live scan, gold and roster updates must not rebuild the menu.
+
+## Hybrid item recommendations
+- Use patch-matched OP.GG ARAM Mayhem individual item and boot tables only. Preserve published pick rate, win rate and games for each champion and item. Never assign a combination or completed item rate to a component.
+- Blend observed popularity and sample-adjusted win evidence with champion compatibility, owned components, offers, recorded picks and matchup counters. Reject Shieldbow on Trundle even under defensive augments. Missing data keeps contextual recommendations available without invented percentages.
+- Show the target's evidence inline and make the reasoning and sample available for every target in previews and Next Buy, including in the folded view.

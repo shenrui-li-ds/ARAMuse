@@ -111,3 +111,37 @@ import Testing
     session.shop.owned.append(3161)
     #expect(Shopper.plans(session).active?.path.first?.id != 3161)
 }
+
+@Test func trundleEvidence() throws {
+    var s = Session()
+    s.switchTo(.demo)
+    s.teams.allies[0] = "Trundle"
+    s.shop = Shop(gold: 200)
+    s.hand = Round(["Escape Plan","Divine Intervention","Veil of Warding"])
+    let plans = Shopper.plans(s)
+    let trinity = try #require(ItemStats.lookup("Trundle", 3078))
+    #expect(trinity.games == 15)
+    #expect(abs(trinity.win - 66.67) < 0.01)
+    #expect(abs(trinity.pick - 27.78) < 0.01)
+    #expect(ItemStats.lookup("Unknown",3078) == nil)
+    for plan in [plans.active] + plans.previews {
+        let p = try #require(plan)
+        #expect(!p.path.contains { $0.id == 6673 })
+        for item in p.path {
+            #expect(!p.explanation(item).isEmpty)
+            #expect(p.stats(item) == ItemStats.lookup("Trundle", item.id))
+        }
+    }
+    #expect(try #require(plans.active).path.contains { $0.id == 3078 })
+    #expect(ItemStats(games:1,win:100,pick:1).bonus < trinity.bonus)
+}
+
+@Test func itemSnapshotCoverage() throws {
+    for champion in Catalog.shared.champions {
+        let rows = try #require(ItemStats.table[champion.id])
+        #expect(rows.count > 5)
+        #expect(rows.values.allSatisfy { $0.games > 0 && (0...100).contains($0.win) && (0...100).contains($0.pick) })
+    }
+    #expect(ItemStats.lookup("Jinx", 3032)?.games == 237)
+    #expect(ItemStats.lookup("Jinx", 3161) == nil)
+}

@@ -84,3 +84,11 @@ The default personal build uses ad-hoc signing. Its designated code requirement 
 ## Switching away during a game
 
 Live mode watches automatically. **Scan on return** queues a scan until League is foreground, then tries up to eight actual frames. The desktop does not consume attempts. During recognition gaps the previous confirmed cards remain available with a last-confirmed label. A recorded pick or Next round still clears the row. Keep the game borderless at desktop resolution if exclusive fullscreen prevents other windows from appearing. The panel checks League’s layer twice a second and after Space changes. Control + Option + F still deliberately hides it.
+
+## Item evidence
+
+Click **Why?** under a preview or Next Buy for each target’s reasoning, pick rate, win rate and games. The inline values follow the first finished target, even when the next purchase is a component. The offline snapshot covers 173 champions from the English [OP.GG Mayhem item tables](https://op.gg/lol/modes/aram-mayhem/trundle/items), patch 16.24. Boots and regular items use their own source tables. Rates describe observed games, including completion bias. They are neither conditioned on a given augment nor forecasts of your next game.
+
+Ranking starts with role and champion rules and includes commonly observed items (10+ games and at least 10% pick rate for eligible additional candidates). It adjusts for augment interactions, team threats and inventory. The statistical score adds up to 20 points for popularity and ±10 for win rate relative to 50%, weighted by games divided by games plus 40. These weights are heuristics. Missing entries contribute zero. Explicit compatibility and inventory checks take precedence.
+
+To refresh, save each English OP.GG page from /lol/modes/aram-mayhem/<lowercase champion ID>/items as <lowercase champion ID>.items in one directory. Run `node scripts/mayhem-stats.mjs DIRECTORY` after refreshing the catalog. Inspect coverage and update snapshot-specific checks when the patch changes. The importer ignores starter bundles and build combinations. Run Swift tests and rebuild. The app never fetches public stats during a match.

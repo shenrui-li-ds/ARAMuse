@@ -49,6 +49,10 @@ public struct ShopItem: Decodable, Identifiable {
 }
 
 public struct ShoppingPlan {
+    public let championID: String
+    let reasons: [Int:String]
+    public func stats(_ item: ShopItem) -> ItemStats? { ItemStats.lookup(championID,item.id) }
+    public func explanation(_ item: ShopItem) -> String { reasons[item.id] ?? reason }
     public let path: [ShopItem]
     public let next: ShopItem?
     public let price: Int
@@ -168,13 +172,24 @@ public enum Shopper {
             func add(_ id: Int,_ score: Int,_ reason: String) {
                 guard let item = ShopItem.get(id), item.buy, item.cost > 0,
                       compatible(id,with:s.shop.owned), score > (candidates[id]?.0 ?? 0) else { return }
+                if id == 6673 && style != .marksman { return }
                 if noMana && item.tags.contains("Mana") { return }
                 if item.tags.contains("Boots") && me.name == "Cassiopeia" { return }
                 if id == 3085 && me.range < 300 { return }
                 candidates[id] = (score,reason)
             }
             for (i,id) in style.base.enumerated() { add(id,100-i*8,"\(me.name) core build") }
+            // Only add well-observed finished items, never quest rewards or components.
+            for (id,stat) in ItemStats.table[me.id] ?? [:] where stat.games >= 10 && stat.pick >= 10 {
+                guard let item = ShopItem.get(id), id < 10000, item.cost >= 2200,
+                      !item.tags.contains("Consumable"), !item.tags.contains("Boots") else { continue }
+                add(id,94,"Common on " + me.name + " in Mayhem")
+            }
             switch me.name {
+            case "Trundle":
+                add(3078,119,"Spellblade after Chomp")
+                add(3065,104,"Amplify healing from Subjugate")
+                add(3153,103,"Repeated attacks against high HP")
             case "Singed","Brand","Zyra","Teemo","Swain","Cassiopeia","Malzahar","Karthus","Mordekaiser","Rumble","Lillia":
                 add(6653,118,"Sustained spell damage")
                 add(3116,98,"Slow enemies with repeated spells")
@@ -199,7 +214,7 @@ public enum Shopper {
             if health && style == .mage { add(6653,130,"Burn high-health enemies") }
             if health && style == .marksman { add(3153,130,"On-hit damage against high HP") }
             if noFront && (style == .marksman || style == .mage) {
-                add(style == .marksman ? 6673 : 3157,126,"No allied frontline · Protect yourself")
+                add(style == .marksman ? 6673 : 3157,145,"No allied frontline · Protect yourself")
             }
             if dive && style == .mage { add(3157,129,"Stasis against divers") }
             if dive && style == .marksman { add(6673,129,"Shield against burst") }
@@ -235,7 +250,7 @@ public enum Shopper {
                     case "attack": boost(ap ? 3115 : pick == "Critical Rhythm" ? 3032 : 6672,"Repeated attacks")
                     case "reach": boost(3094,"Extended attack range")
                     case "bulk": boost(style == .tank || style == .fighter ? 3084 : ap ? 4633 : 3748,"Health scaling")
-                    case "guard": boost(ap ? 3157 : style == .tank ? 6665 : 6673,"Survive burst")
+                    case "guard": boost(ap ? 3157 : style == .tank ? 6665 : style == .marksman ? 6673 : style == .fighter ? 3053 : 3814,"Survive burst")
                     case "magic": boost(4645,"Spell damage")
                     case "sustain": boost(style == .tank ? 3065 : ap ? 4633 : 3072,"Sustain")
                     case "shred": boost(ap ? 6653 : 3153,"Anti-frontline")
@@ -243,12 +258,12 @@ public enum Shopper {
                     }
                 }
             }
-            return plan(candidates,shop:s.shop)
+            return plan(candidates,shop:s.shop,championID:me.id)
         }
         return Plans(active: make(nil), previews: s.hand.offers.map { $0.isEmpty ? nil : make($0) })
     }
 
-    private static func plan(_ candidates: [Int:(Int,String)], shop: Shop) -> ShoppingPlan {
+    private static func plan(_ candidates: [Int:(Int,String)], shop: Shop, championID: String) -> ShoppingPlan {
         var ranked = [(item:ShopItem, score:Int, reason:String, steps:[Step])]()
         for (id,entry) in candidates {
             guard let item = ShopItem.get(id) else { continue }
@@ -256,7 +271,9 @@ public enum Shopper {
             let credit = recipe(id, owned: &bag, steps: &steps)
             if shop.owned.count >= 6 && credit == 0 { continue }
             // Give partly built items a bounded preference over a fresh build.
-            ranked.append((item,entry.0 + min(30,credit/60),entry.1,steps))
+            let evidence = ItemStats.lookup(championID,id)?.bonus ?? 0
+            let reason = entry.1 + (credit > 0 ? " · Parts owned" : "")
+            ranked.append((item,entry.0 + min(30,credit/60) + evidence,reason,steps))
         }
         ranked.sort { $0.score == $1.score ? $0.item.id < $1.item.id : $0.score > $1.score }
         var path = [ShopItem]()
@@ -271,13 +288,14 @@ public enum Shopper {
         }
         guard let best = ranked.first, let goal = best.steps.last else {
             let message = shop.owned.count >= 6 ? "Inventory full · No compatible upgrade" : "Core build complete"
-            return ShoppingPlan(path: [],next:nil,price:0,reason:message,remaining:0)
+            return ShoppingPlan(championID:championID,reasons:[:],path: [],next:nil,price:0,reason:message,remaining:0)
         }
         let legal = best.steps.filter { shop.owned.count < 6 || $0.used > 0 }
         let budget = shop.gold ?? Int.max
         let affordable = legal.filter { $0.cost <= budget }
         let step = goal.cost <= budget ? goal : affordable.max { $0.item.cost < $1.item.cost }
             ?? legal.min { $0.cost < $1.cost } ?? goal
-        return ShoppingPlan(path:path,next:step.item,price:step.cost,reason:best.reason,remaining:goal.cost)
+        let reasons = Dictionary(uniqueKeysWithValues: ranked.map { ($0.item.id,$0.reason) })
+        return ShoppingPlan(championID:championID,reasons:reasons,path:path,next:step.item,price:step.cost,reason:best.reason,remaining:goal.cost)
     }
 }

@@ -92,6 +92,55 @@ private struct ItemIcon: View {
     }
 }
 
+private struct EvidenceLine: View {
+    let plan: ShoppingPlan
+    @ViewState private var showing = false
+
+    func rates(_ item: ShopItem) -> String {
+        guard let stat = plan.stats(item) else { return "No rates in snapshot" }
+        return String(format: "%.1f%% win · %.1f%% pick · %d games", stat.win, stat.pick, stat.games)
+    }
+
+    var body: some View {
+        if let first = plan.path.first {
+            Button { showing.toggle() } label: {
+                HStack(spacing: 5) {
+                    Text(rates(first)).lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer(minLength: 0)
+                    Text("Why?").foregroundStyle(mint)
+                }.contentShape(Rectangle())
+            }
+            .font(.system(size: 11, weight: .medium)).foregroundStyle(frost)
+            .popover(isPresented: $showing) {
+                VStack(alignment: .leading, spacing: 11) {
+                    Text("OP.GG · ARAM Mayhem · " + db.version).font(.headline)
+                    Text(plan.championID + " · Suggested build order").foregroundStyle(frost)
+                    ForEach(plan.path) { item in
+                        Divider()
+                        HStack {
+                            ItemIcon(item: item,size: 30)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(item.name).bold()
+                                Text(rates(item)).foregroundStyle(frost)
+                            }
+                        }
+                        Text(plan.explanation(item)).foregroundStyle(mint)
+                        if let stat = plan.stats(item), stat.games < 30 {
+                            Text("Small sample · Limited weight").foregroundStyle(gold)
+                        } else if let stat = plan.stats(item), stat.bonus > 0 {
+                            Text("Champion stats raised this item’s score").foregroundStyle(frost)
+                        } else if plan.stats(item) == nil {
+                            Text("Based on build rules only").foregroundStyle(frost)
+                        }
+                    }
+                    Text("Champion item results across augments. Boots have a separate pick rate. These rates do not predict your chance of winning.")
+                        .font(.caption).foregroundStyle(frost).fixedSize(horizontal:false,vertical:true)
+                }.font(.system(size:12)).padding(16).frame(width:345).preferredColorScheme(.dark)
+            }
+        }
+    }
+}
+
 private struct ItemPreview: View {
     let plan: ShoppingPlan
     var body: some View {
@@ -142,11 +191,12 @@ private struct BuildView: View {
                                     .foregroundStyle(gap > 0 ? gold : mint)
                             }
                             if let goal = plan.path.first, goal.id != next.id {
-                                Text("→ " + goal.name).foregroundStyle(frost).lineLimit(1).minimumScaleFactor(0.8)
+                                Text("→ " + goal.name + " · target stats ↓").foregroundStyle(frost).lineLimit(1).minimumScaleFactor(0.8)
                             }
                         }.font(.system(size: 11, weight: .semibold))
                     }
                 }
+                EvidenceLine(plan:plan)
                 Text(plan.reason).font(.system(size: 12)).foregroundStyle(frost).lineLimit(1).minimumScaleFactor(0.78)
             } else {
                 Text(plan?.reason ?? "Choose your champion to see a shopping plan.")
@@ -273,8 +323,8 @@ private struct Offer: View {
                     .onTapGesture { editing = true }
             }
         }
-        if let preview { ItemPreview(plan:preview).padding(.leading, 38) }
-        }.padding(.horizontal, 12).frame(height: preview == nil ? 55 : 78)
+        if let preview { VStack(spacing: 4) { ItemPreview(plan:preview); EvidenceLine(plan:preview) }.padding(.leading,38) }
+        }.padding(.horizontal, 12).frame(height: preview == nil ? 55 : 97)
             .background(best ? mint.opacity(0.105) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(best ? mint.opacity(0.65) : .white.opacity(0.07)))
     }

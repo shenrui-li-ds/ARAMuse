@@ -2,7 +2,7 @@ public struct OverlayLayout: Equatable {
     public var team = true
     public var cards = true
     public private(set) var pendingFold = false
-    public var height: Double { 298 + (team ? 280 : 0) + (cards ? 386 : 0) }
+    public var height: Double { 322 + (team ? 280 : 0) + (cards ? 443 : 0) }
     public init() {}
 
     public mutating func update(from old: Session, to new: Session) {
