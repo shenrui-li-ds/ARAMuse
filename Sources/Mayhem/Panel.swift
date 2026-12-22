@@ -541,7 +541,7 @@ struct Panel: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
                 .compositingGroup()
-                .shadow(color: .black.opacity(0.24), radius: 3, x: 0, y: 2)
+                .shadow(color: .black.opacity(0.24), radius: 3, x: 0, y: 0)
                 .compositingGroup()
                 .opacity(Double(desk.opacity) / 100)
             }
