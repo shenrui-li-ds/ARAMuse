@@ -1,0 +1,24 @@
+# Frostline · personal ARAM Mayhem companion
+
+## Goal
+
+During an English-language Mayhem match on macOS 14+, compare three visible offers in a glance, with a plan for the two lineups. All recommendations are advisory. Keep everything local, work without model servers or cloud accounts and don't intercept game input.
+
+## Acceptance criteria
+
+- **C1 · Coverage.** Ship a versioned offline Data Dragon roster and OP.GG Mayhem snapshot with source links, rarity, overall tier and featured pairings. Keep tier distinct from probability. Unlisted champions and offers must never silently map to other entries.
+- **C2 · Teams.** Read Riot's read-only Live Client Data API on loopback. Resolve the active player by Riot ID or unambiguous legacy name, then order allies with self first regardless of side. Reject partial, ambiguous and invalid snapshots. Support editing both teams and the player without League. Clear stale live advice on disconnect. No player identifiers on disk.
+- **C3 · Sight.** On demand, read only the League game window with ScreenCaptureKit. Use local Vision OCR and match three distinct horizontally aligned titles in screen order. Tolerate minor errors in long names, reject low-confidence, ambiguous and partial rows. Never silently fill missing slots. Allow manual correction and imported screenshots. Never save or transmit captures. No background screen polling by default.
+- **C4 · Advice.** Evaluate champion fit, featured pairings, global tier, allies, threats and previously chosen augments. Explain the strongest option and alternatives with readable evidence. Compare each rerollable slot against the same-rarity pool, excluding seen options. Show a sensible backup, respect spent rolls and allow passing. No invented win odds or hidden enemy information. Provide a specific team plan and alternative for different compositions.
+- **C5 · Session.** Expose an always-on-top panel and global show/hide and scan shortcuts without taking focus on capture. Retain slot identity through rerolls, record chosen augments locally for subsequent rounds, and reset between games. Offer a labeled, isolated demo. Permission denial or missing client must leave manual mode usable.
+- **C6 · Delivery.** Build a locally signed app without Xcode project setup. Run deterministic engine, fixture, real Vision and packaged-app smoke checks. Document manual verification steps for live components.
+
+## Scope and tradeoffs
+
+Use native Swift, SwiftUI/AppKit, ScreenCaptureKit and Vision. A deterministic strategy engine gives immediate comparisons with no LLM dependency. Estimated game odds, gold graphs, automated decisions, input injection, opponent tracking and patch auto-downloads are out of scope for this build. The game client supplies teams because the scoreboard usually shows portraits, not champion names. The game window must be visible for a scan. No Riot endorsement or policy approval assumed.
+
+## References
+
+- https://developer.riotgames.com/docs/lol (Live Client Data, Data Dragon and game integrity)
+- https://op.gg/lol/modes/aram-mayhem (Mayhem tiers and example champion pairings)
+- https://wiki.leagueoflegends.com/en-us/ARAM%3A_Mayhem (per-slot rerolls, exclusions and golden rolls)
