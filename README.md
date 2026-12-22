@@ -1,0 +1,59 @@
+# Frostline
+
+Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a fight plan, a fallback plan and three augment comparisons. Use **Demo** to simulate rerolls without League or permissions.
+
+<img src="docs/demo.png" width="420" alt="The demo ranks Critical Rhythm for Jinx and compares a reroll of Tank Engine.">
+
+## Use in a match
+
+1. Open `dist/Frostline.app` before you queue. The mountain icon in the menu bar shows or hides the panel and lets you quit. Drag the header to move the panel. The diagonal arrows toggle compact view. On first launch Apple Vision can take tens of seconds to prepare. It uses synthetic text at startup.
+2. Use English game text and preferably borderless windowed mode. **Live** checks Riot’s local game endpoint every four seconds. Check that your portrait comes first in the top row. If the client is unavailable, select **Manual** and click the portraits to search both teams. Press Return to select the first match. Editing a live portrait switches to Manual with a copy of the current lineup. Switching mode with the tabs starts over.
+3. When all three cards are visible, press **Control + Option + S** or click **Scan cards**. Allow Frostline access in System Settings → Privacy & Security → Screen & System Audio Recording when prompted. Reopen if macOS asks. Use **Control + Option + F** to hide or show the panel. Shortcuts are global while the app runs. If another app has one reserved, use the mountain menu.
+4. Check the titles left to right. Click a card to correct it. **Import** reads a PNG, JPEG, HEIC or TIFF you choose. Low confidence, unknown or ambiguous rows suppress recommendations until another scan or manual correction. Hover a card for the full fit reasons.
+5. Use the card’s **•••** to flag a golden reroll or a spent roll. Reroll in League yourself, then scan again. A changed title in the same slot marks it spent. A manual edit is treated as a correction. After picking in League, select **Record pick & clear cards** to track synergy, or click **Next round** to clear without recording. Do this between offers or the next screen will look like three spent rolls.
+6. The header **•••** resets the session. In Live, a match clock reset, roster change or two consecutive failed refreshes also clear a previously connected game. Quit to stop background team refresh and release shortcuts.
+
+## Data and limits
+
+- **Live** uses [Riot’s Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api) at `https://127.0.0.1:2999/liveclientdata/allgamedata`. The app pins [Riot’s local CA](https://static.developer.riotgames.com/docs/lol/riotgames.pem) for this connection, refuses redirects and keeps team data in memory. No keys, login or external model server are needed. Use this mode only for Mayhem. Other five-versus-five modes may also return valid rosters.
+- ScreenCaptureKit requests one image of the visible game window per scan. Vision reads English text on device. The app does not save captures, send game data elsewhere, inject code, click cards, or read game memory. Ad-hoc signing can require granting screen access again after a rebuild.
+- The bundled snapshot contains 173 champions and 259 named augments. [Data Dragon 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json) supplies roles, range and portraits. [OP.GG Mayhem](https://op.gg/lol/modes/aram-mayhem) supplies tiers and featured champion pairings. Unnamed entries were omitted. Patches may change names, pool eligibility and balance. The offline catalog does not auto-update.
+- The engine starts at 53 minus five per OP.GG tier, adds 28 for a featured pairing or adjusts for role overlap, then applies explicit rules for common champion and augment interactions, team threats and earlier picks. Only some augments have custom rules. See [Coach.swift](Sources/MayhemCore/Coach.swift) for every weight. Reroll advice preserves the highest-scoring offer. It highlights the largest deficit over five points from the median fit of unseen cards at the target rarity. It treats a marked golden reroll as one rarity higher. The catalog approximates the available pool. Fit is a heuristic and does not predict the match result or actual roll probability.
+- This version does not estimate hidden economy, win odds or cooldowns. No LLM is used. It offers alternatives and leaves game actions to you. Review [Riot’s game integrity guidance](https://developer.riotgames.com/docs/lol#game-integrity) before use. This personal project is unaffiliated with Riot Games and OP.GG. League of Legends and champion imagery belong to Riot Games.
+
+## Build and verify
+
+Use the Apple command-line tools with Swift Testing (Swift 6 or newer). The app has no third-party package dependencies. The build produces an ad-hoc signed local bundle in the ignored dist directory.
+
+```sh
+swift test
+./scripts/build.sh
+open dist/Frostline.app
+```
+
+For the optional additional OCR integration test, use the [League wiki selection screen](https://wiki.leagueoflegends.com/en-us/ARAM%3A_Mayhem). The example is downloaded only for testing.
+
+```sh
+sample="$(mktemp)"
+curl -fsSL https://wiki.leagueoflegends.com/en-us/images/ARAM_Mayhem_augment_selection_screen.png -o "$sample"
+MAYHEM_SAMPLE="$sample" swift test
+dist/Frostline.app/Contents/MacOS/Frostline --preview /tmp/frostline-demo.png
+```
+
+The [spec](docs/SPEC.md) describes acceptance criteria. Tests cover team ordering, disconnects, roster coverage, OCR, choice ranking, history and reroll state. For live acceptance, check the ten portraits against a match, scan a visible round, rescan one changed slot, toggle the panel while League retains focus, then confirm the roster clears after the game. Live game capture and the client TLS handshake require a running game. A screenshot import tests recognition independently.
+
+## Refresh the offline catalog
+
+Node.js is only used by the maintainer import script. Verify the OP.GG page and Data Dragon cover the same patch. Inspect the diff and run tests after import. If either source changes format, update the importer before rebuilding.
+
+```sh
+work="$(mktemp -d)"
+version=16.24.1
+curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/data/en_US/champion.json" -o "$work/may-champs.json"
+curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/img/sprite/champion[0-5].png" -o "$work/may-sprite#1.png"
+curl -fsSL https://op.gg/lol/modes/aram-mayhem -o "$work/may-op.html"
+node scripts/catalog.mjs "$work"
+git diff --stat
+swift test
+./scripts/build.sh
+```
