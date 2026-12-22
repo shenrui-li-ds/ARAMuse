@@ -3,6 +3,7 @@ import Foundation
 public struct Tracker {
     public init() {}
     public private(set) var visible = false
+    public private(set) var confirmed: [String]?
     private var last: [String]?
     private var candidate: (slot: Int, time: Double)?
     private var missing = 0
@@ -11,6 +12,7 @@ public struct Tracker {
         candidate = (index,time)
     }
     public mutating func observe(_ row: [String]?, at time: Double, hand: inout Round) {
+        confirmed = nil
         defer { last = row }
         guard let row else {
             missing += 1
@@ -35,6 +37,7 @@ public struct Tracker {
                 updated[slot] = row[slot]
             }
             hand.receive(updated)
+            if hand.offers == updated { confirmed = row.enumerated().map { updated[$0.offset] == $0.element ? $0.element : "" } }
             return
         }
         if row != last || time - (candidate?.time ?? time) > 1 {
@@ -45,6 +48,7 @@ public struct Tracker {
             if Set(row).isDisjoint(with: hand.offers) { hand.choose(nil) }
             hand.receive(row)
         }
+        if row == last && row == hand.offers { confirmed = row }
         visible = true
     }
 }

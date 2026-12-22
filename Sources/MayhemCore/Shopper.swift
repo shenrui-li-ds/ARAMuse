@@ -66,6 +66,7 @@ public struct Plans {
 }
 
 public enum Shopper {
+    static let manaless: Set<String> = ["Akali","Katarina","Rumble","Kennen","Mordekaiser","Vladimir","Shen","Zed","Garen","Dr. Mundo","Zac","Sett","Briar","Yasuo","Yone","Tryndamere","Lee Sin","Riven","Rek'Sai","Renekton","Kled","Gnar","Ambessa","Aatrox","Shyvana","Viego","Rengar"]
     // Each recipe branch consumes matching components from the same multiset.
     // A completed subassembly never also claims its own ingredients.
     private struct Step {
@@ -167,7 +168,7 @@ public enum Shopper {
         let health = stacks("Health") || enemies.filter(\.front).count >= 3
         let dive = enemies.filter(\.dives).count >= 2
         let ap = style == .mage || style == .support
-        let noMana = ["Akali","Katarina","Rumble","Kennen","Mordekaiser","Vladimir","Shen","Zed","Garen","Dr. Mundo","Zac","Sett","Briar","Yasuo","Yone","Tryndamere","Lee Sin","Riven","Rek'Sai","Renekton","Kled","Gnar","Ambessa","Aatrox","Shyvana","Viego","Rengar"].contains(me.name)
+        let noMana = Self.manaless.contains(me.name)
         func make(_ extra: String?) -> ShoppingPlan {
             var candidates = [Int:(Int,String)]()
             func add(_ id: Int,_ score: Int,_ reason: String) {

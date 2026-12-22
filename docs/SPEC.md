@@ -69,3 +69,8 @@ All four opacity options must be directly selectable in the main menu with the c
 - Retain champion-specific OP.GG tiers and popularity when available. Never label a performance score as win rate. Explain score contributions from champion fit, equipment, enemies and previous augments.
 - For each available roll report the share of unseen same-rarity catalog entries that strictly beat the slot and the best offer. Model an equal draw, handle golden rarity and spent slots, and state limitations.
 - Keep three upcoming items inline. Show up to six compatible future purchases in details. Purchases advance the plan and six finished slots end it.
+
+## Source consensus and local offer learning
+- Merge patch-matched METAsrc and Mobalytics grades into champion fit with capped positive bonuses for published top lists. Report contributing grades. Missing rows are neutral.
+- Record confirmed live cards once per match, including rejected offers, replacements and aligned partial changes. Persist only local game metadata and titles. Repeated frames, manual imports and Demo do not train the model.
+- Use a conservative champion prior, adjusted by same-champion and rarity observations. Emphasize matching rounds and replacements. Keep missing cards possible, exclude seen titles, and show weighted slot and best-card odds with sample-based confidence and limits.

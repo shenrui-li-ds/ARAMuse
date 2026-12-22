@@ -257,18 +257,18 @@ private struct CardEvidence: View {
 
     var body: some View {
         Button { open.toggle() } label: {
-            Text(odds.map { "≈" + $0.percent($0.improve) + " better · Why?" } ?? "Why?")
+            Text(odds.map { "≈" + $0.percent($0.improveRate) + " · " + $0.confidence + " · Why?" } ?? "Why?")
                 .foregroundStyle(mint).font(.system(size: 10,weight: .semibold))
         }
-        .help("Modeled chance to improve this slot and scoring details")
+        .help("Modeled chance to improve this slot · Confidence · Scoring details")
         .popover(isPresented:$open) {
             VStack(alignment:.leading,spacing:9) {
                 Text(card.name).font(.headline)
-                Text(champion + " · OP.GG Mayhem · " + db.version).foregroundStyle(frost)
+                Text(champion + " · Mayhem · " + db.version).foregroundStyle(frost)
                 if let stats = option.stats {
-                    Text("Champion tier " + String(stats.tier) + " · Popularity " + String(format:"%.2f",stats.popular))
-                    Text("OP.GG scores, not win or pick percentages. Lower tier numbers rank higher.").font(.caption).foregroundStyle(frost)
-                } else { Text("No champion data · Using overall tier and fit").foregroundStyle(frost) }
+                    Text("OP.GG tier " + String(stats.tier) + " · Popularity " + String(format:"%.2f",stats.popular))
+                    Text("Popularity is a score. Lower OP.GG tier numbers rank higher.").font(.caption).foregroundStyle(frost)
+                } else { Text("No OP.GG champion grade").foregroundStyle(frost) }
                 Divider()
                 Text("Fit score " + String(option.score)).bold().foregroundStyle(mint)
                 Text("Overall tier " + String(card.tier) + " · Base " + String(53 - 5 * card.tier))
@@ -276,9 +276,11 @@ private struct CardEvidence: View {
                 Divider()
                 if let odds {
                     Text(odds.rarity + " reroll · " + String(odds.total) + " unseen cards").bold()
-                    Text("Improve this slot  ≈" + odds.percent(odds.improve))
-                    Text("Beat the best offer  ≈" + odds.percent(odds.beatBest))
-                    Text("Assumes equal chances for unseen catalog cards. Actual eligibility and draw weights may differ. Ties count as no improvement.")
+                    Text("Improve this slot  ≈" + odds.percent(odds.improveRate))
+                    Text("Beat the best offer  ≈" + odds.percent(odds.bestRate))
+                    Text("Confidence · " + odds.confidence).foregroundStyle(odds.confidence == "Low" ? gold : mint)
+                    Text("\(odds.samples) local offers for this champion and rarity · \(odds.matching) rerolls in this round")
+                    Text("Champion listings and local offers weight unseen cards. Confidence reflects matching reroll volume. Actual eligibility and draw weights are unknown.")
                         .font(.caption).foregroundStyle(frost)
                 } else { Text(spent ? "Reroll spent" : "No reroll estimate available") }
             }.font(.system(size:12)).fixedSize(horizontal:false,vertical:true)
@@ -432,7 +434,7 @@ struct Panel: View {
     @ViewState private var showHelp = false
     var body: some View {
         let session = desk.state
-        let report = Coach.compare(session.teams, session.hand, shop:session.shop)
+        let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory())
         let plans = Shopper.plans(session)
         VStack(alignment: .leading, spacing: 13) {
             header
@@ -485,7 +487,7 @@ struct Panel: View {
             }
             HStack(alignment: .center, spacing: 8) {
                 Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")
-                Text(desk.issue ?? desk.liveHint ?? desk.note ?? (desk.needsAccess && session.mode == .live ? "Share the display running fullscreen League, then return to the game." : desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
+                Text(desk.issue ?? desk.historyWarning ?? desk.liveHint ?? desk.note ?? (desk.needsAccess && session.mode == .live ? "Share the display running fullscreen League, then return to the game." : desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
                     .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
                 .frame(height: 30)
@@ -639,8 +641,9 @@ struct Panel: View {
             Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
             Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
             Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. ≈ uses Data Dragon recipes and owned components. Live gold comes from League.")
-            Text("Card Why? shows fit and modeled rerolls using equally likely unseen cards. Build · Why? shows upcoming purchases for up to six slots.")
-            Text("Data Dragon \(db.version) · OP.GG Mayhem").foregroundStyle(frost)
+            Text("Card Why? shows source grades and weighted reroll estimates. Low, Medium and High reflect local reroll samples. Build · Why? shows upcoming purchases for up to six slots.")
+            Text("Local history · \(desk.history.count) confirmed cards · This patch").foregroundStyle(mint)
+            Text("Data Dragon \(db.version) · OP.GG · METAsrc · Mobalytics").foregroundStyle(frost)
             if desk.shortcutWarning { Text("A shortcut is busy. Use the menu bar or buttons.").foregroundStyle(gold) }
         }.padding(18).frame(width: 325).fixedSize(horizontal: false, vertical: true).preferredColorScheme(.dark)
     }

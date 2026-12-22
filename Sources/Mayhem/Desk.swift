@@ -3,6 +3,19 @@ import SwiftUI
 import MayhemCore
 
 @MainActor final class Desk: ObservableObject {
+    private let historyURL = URL.applicationSupportDirectory.appending(path:"Frostline/offers-" + Catalog.shared.version + ".json")
+    private(set) var history = OfferHistory()
+    private var canSaveHistory = true
+    @Published var historyWarning: String?
+    private func learn(_ row:[String]) {
+        guard state.mode == .live, let seconds = state.seconds,
+              let me = Catalog.shared.champion(state.teams.allies[0]),
+              history.record(row,champion:me.id,start:Date().timeIntervalSince1970-seconds,
+                             round:state.hand.picks.count+1), canSaveHistory else { return }
+        do { try history.save(historyURL); historyWarning = nil }
+        catch { historyWarning = "Offer history could not be saved" }
+    }
+
     private var foldTimer: Task<Void, Never>?
     @Published var state = Session() {
         didSet {
@@ -62,6 +75,11 @@ import MayhemCore
     private var misses = 0
 
     func start() {
+        do { history = try OfferHistory.load(historyURL) }
+        catch {
+            canSaveHistory = false
+            historyWarning = "History unreadable · Learning in memory only"
+        }
         startWatching()
         Task {
             _ = await Task.detached(priority: .utility) { try? Reader.prepare() }.value
@@ -260,6 +278,7 @@ import MayhemCore
                     let requested = request.pending
                     let count = state.hand.picks.count
                     tracker.observe(result.0?.titles, at: ProcessInfo.processInfo.systemUptime, hand: &state.hand)
+                    if let confirmed = tracker.confirmed { learn(confirmed) }
                     request.processed(found: tracker.visible && result.0 != nil)
                     if requested && !request.pending && result.0 == nil {
                         note = "No complete row yet. Leave the cards open in League."

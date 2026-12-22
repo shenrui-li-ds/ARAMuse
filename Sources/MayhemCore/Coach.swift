@@ -103,6 +103,11 @@ struct Matchup {
             let weight = 12 - stats.tier * 5 + min(4,Int(stats.popular))
             add(weight,me.name + " tier and popularity")
         }
+        for (source,label) in [("meta","METAsrc"),("mob","Mobalytics")] {
+            if let tier = Rankings.grades[me.id]?[source]?[a.name] {
+                add(tier == "S+" ? 5 : tier == "S" ? 4 : 2,label + " " + tier)
+            }
+        }
         let peers = a.featured.compactMap(Catalog.shared.champion)
         if a.featured.contains(me.name) {
             add(stats == nil ? 28 : 16, "Featured for \(me.name)")
@@ -156,7 +161,7 @@ struct Matchup {
 }
 
 public enum Coach {
-    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop()) -> Comparison {
+    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop(), history: OfferHistory = OfferHistory()) -> Comparison {
         let db = Catalog.shared
         let context = Matchup(teams, picks: hand.picks, shop:shop)
         let options = hand.offers.map { title -> Option in
@@ -169,25 +174,22 @@ public enum Coach {
         var roll: Int?
         var text = "Fill all three slots to compare."
         if let winner, let context {
-            let seen = hand.seen
             var gain = 0.55
-            var cache = [String:[Int]]()
+            var cache = [String:OfferPool]()
             text = "Keep your options. No clear reroll edge."
             for i in options.indices where !hand.spent.contains(i) {
                 guard let offer = db.augment(hand.offers[i]) else { continue }
                 let rarity = hand.golden.contains(i) ? (offer.rarity == "Silver" ? "Gold" : "Prismatic") : offer.rarity
-                let scores = cache[rarity] ?? db.augments.filter { $0.rarity == rarity && !seen.contains($0.name) }.map { context.rate($0).score }
-                cache[rarity] = scores
-                guard !scores.isEmpty else { continue }
-                let model = RollOdds(rarity:rarity,total:scores.count,
-                    improve:scores.filter { $0 > options[i].score }.count,
-                    beatBest:scores.filter { $0 > options[winner].score }.count)
+                let pool = cache[rarity] ?? OfferPool(rarity:rarity,hand:hand,context:context,history:history)
+                cache[rarity] = pool
+                guard !pool.entries.isEmpty else { continue }
+                let model = pool.odds(slot:options[i].score,best:options[winner].score)
                 odds[i] = model
-                let delta = Double(model.improve) / Double(model.total)
+                let delta = model.improveRate
                 if i != winner && model.beatBest > 0 && delta > gain {
                     gain = delta
                     roll = i
-                    text = "Roll #\(i+1) · \(model.percent(model.improve)) modeled improvement. Keep #\(winner+1)."
+                    text = "Roll #\(i+1) · \(model.percent(model.improveRate)) modeled improvement. Keep #\(winner+1)."
                 }
             }
         }
