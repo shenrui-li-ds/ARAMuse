@@ -53,7 +53,8 @@ public struct ShoppingPlan {
     let reasons: [Int:String]
     public func stats(_ item: ShopItem) -> ItemStats? { ItemStats.lookup(championID,item.id) }
     public func explanation(_ item: ShopItem) -> String { reasons[item.id] ?? reason }
-    public let path: [ShopItem]
+    public let targets: [ShopItem]
+    public var path: [ShopItem] { Array(targets.prefix(3)) }
     public let next: ShopItem?
     public let price: Int
     public let reason: String
@@ -107,7 +108,7 @@ public enum Shopper {
         return !groups.contains { $0.contains(id) && !$0.isDisjoint(with: bag) }
     }
 
-    private static let upgrades: [String:Int] = [
+    static let upgrades: [String:Int] = [
         "Upgrade Infinity Edge":3031, "Upgrade Stormsurge":4646, "Upgrade Collector":6676,
         "Upgrade Zhonya's":3157, "Upgrade Sundered Sky":6610, "Upgrade Ravenous Hydra":3074,
         "Upgrade Sword of Blossoming Dawn":124011, "Upgrade Death's Dance":6333,
@@ -278,7 +279,7 @@ public enum Shopper {
         ranked.sort { $0.score == $1.score ? $0.item.id < $1.item.id : $0.score > $1.score }
         var path = [ShopItem]()
         var projected = shop.owned
-        for candidate in ranked where path.count < 3 {
+        for candidate in ranked where path.count < 6 {
             guard compatible(candidate.item.id, with:path.map(\.id)) else { continue }
             var remaining = projected, steps = [Step]()
             _ = recipe(candidate.item.id, owned: &remaining, steps: &steps)
@@ -288,7 +289,7 @@ public enum Shopper {
         }
         guard let best = ranked.first, let goal = best.steps.last else {
             let message = shop.owned.count >= 6 ? "Inventory full · No compatible upgrade" : "Core build complete"
-            return ShoppingPlan(championID:championID,reasons:[:],path: [],next:nil,price:0,reason:message,remaining:0)
+            return ShoppingPlan(championID:championID,reasons:[:],targets: [],next:nil,price:0,reason:message,remaining:0)
         }
         let legal = best.steps.filter { shop.owned.count < 6 || $0.used > 0 }
         let budget = shop.gold ?? Int.max
@@ -296,6 +297,6 @@ public enum Shopper {
         let step = goal.cost <= budget ? goal : affordable.max { $0.item.cost < $1.item.cost }
             ?? legal.min { $0.cost < $1.cost } ?? goal
         let reasons = Dictionary(uniqueKeysWithValues: ranked.map { ($0.item.id,$0.reason) })
-        return ShoppingPlan(championID:championID,reasons:reasons,path:path,next:step.item,price:step.cost,reason:best.reason,remaining:goal.cost)
+        return ShoppingPlan(championID:championID,reasons:reasons,targets:path,next:step.item,price:step.cost,reason:best.reason,remaining:goal.cost)
     }
 }

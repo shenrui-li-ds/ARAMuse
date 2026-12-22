@@ -64,3 +64,8 @@ All four opacity options must be directly selectable in the main menu with the c
 - Use patch-matched OP.GG ARAM Mayhem individual item and boot tables only. Preserve published pick rate, win rate and games for each champion and item. Never assign a combination or completed item rate to a component.
 - Blend observed popularity and sample-adjusted win evidence with champion compatibility, owned components, offers, recorded picks and matchup counters. Reject Shieldbow on Trundle even under defensive augments. Missing data keeps contextual recommendations available without invented percentages.
 - Show the target's evidence inline and make the reasoning and sample available for every target in previews and Next Buy, including in the folded view.
+
+## Augment evidence and rolling builds
+- Retain champion-specific OP.GG tiers and popularity when available. Never label a performance score as win rate. Explain score contributions from champion fit, equipment, enemies and previous augments.
+- For each available roll report the share of unseen same-rarity catalog entries that strictly beat the slot and the best offer. Model an equal draw, handle golden rarity and spent slots, and state limitations.
+- Keep three upcoming items inline. Show up to six compatible future purchases in details. Purchases advance the plan and six finished slots end it.

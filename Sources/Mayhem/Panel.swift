@@ -107,15 +107,16 @@ private struct EvidenceLine: View {
                 HStack(spacing: 5) {
                     Text(rates(first)).lineLimit(1).minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
-                    Text("Why?").foregroundStyle(mint)
+                    Text("Build · Why?").foregroundStyle(mint)
                 }.contentShape(Rectangle())
             }
             .font(.system(size: 11, weight: .medium)).foregroundStyle(frost)
             .popover(isPresented: $showing) {
                 VStack(alignment: .leading, spacing: 11) {
                     Text("OP.GG · ARAM Mayhem · " + db.version).font(.headline)
-                    Text(plan.championID + " · Suggested build order").foregroundStyle(frost)
-                    ForEach(plan.path) { item in
+                    Text(plan.championID + " · Upcoming purchases").foregroundStyle(frost)
+                    ScrollView { VStack(alignment:.leading,spacing:10) {
+                    ForEach(plan.targets) { item in
                         Divider()
                         HStack {
                             ItemIcon(item: item,size: 30)
@@ -133,6 +134,7 @@ private struct EvidenceLine: View {
                             Text("Based on build rules only").foregroundStyle(frost)
                         }
                     }
+                    } }.frame(height:min(390,CGFloat(plan.targets.count) * 108))
                     Text("Champion item results across augments. Boots have a separate pick rate. These rates do not predict your chance of winning.")
                         .font(.caption).foregroundStyle(frost).fixedSize(horizontal:false,vertical:true)
                 }.font(.system(size:12)).padding(16).frame(width:345).preferredColorScheme(.dark)
@@ -245,7 +247,52 @@ private struct BuildView: View {
     }
 }
 
+private struct CardEvidence: View {
+    let option: Option
+    let card: Augment
+    let odds: RollOdds?
+    let champion: String
+    let spent: Bool
+    @ViewState private var open = false
+
+    var body: some View {
+        Button { open.toggle() } label: {
+            Text(odds.map { "≈" + $0.percent($0.improve) + " better · Why?" } ?? "Why?")
+                .foregroundStyle(mint).font(.system(size: 10,weight: .semibold))
+        }
+        .help("Modeled chance to improve this slot and scoring details")
+        .popover(isPresented:$open) {
+            VStack(alignment:.leading,spacing:9) {
+                Text(card.name).font(.headline)
+                Text(champion + " · OP.GG Mayhem · " + db.version).foregroundStyle(frost)
+                if let stats = option.stats {
+                    Text("Champion tier " + String(stats.tier) + " · Popularity " + String(format:"%.2f",stats.popular))
+                    Text("OP.GG scores, not win or pick percentages. Lower tier numbers rank higher.").font(.caption).foregroundStyle(frost)
+                } else { Text("No champion data · Using overall tier and fit").foregroundStyle(frost) }
+                Divider()
+                Text("Fit score " + String(option.score)).bold().foregroundStyle(mint)
+                Text("Overall tier " + String(card.tier) + " · Base " + String(53 - 5 * card.tier))
+                ForEach(option.reasons,id: \.self) { Text($0) }
+                Divider()
+                if let odds {
+                    Text(odds.rarity + " reroll · " + String(odds.total) + " unseen cards").bold()
+                    Text("Improve this slot  ≈" + odds.percent(odds.improve))
+                    Text("Beat the best offer  ≈" + odds.percent(odds.beatBest))
+                    Text("Assumes equal chances for unseen catalog cards. Actual eligibility and draw weights may differ. Ties count as no improvement.")
+                        .font(.caption).foregroundStyle(frost)
+                } else { Text(spent ? "Reroll spent" : "No reroll estimate available") }
+            }.font(.system(size:12)).fixedSize(horizontal:false,vertical:true)
+                .padding(16).frame(width:340).preferredColorScheme(.dark)
+        }
+    }
+}
+
 private struct Offer: View {
+    private func cardSummary(_ option: Option, _ item: Augment, _ ranking: Bool) -> String {
+        guard ranking else { return "Tier " + String(item.tier) }
+        if let stats = option.stats { return "Champion tier " + String(stats.tier) }
+        return option.reasons.first ?? "Overall tier only"
+    }
     @ObservedObject var desk: Desk
     let index: Int
     let report: Comparison
@@ -273,7 +320,7 @@ private struct Offer: View {
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(name.isEmpty ? frost : Color.white).lineLimit(1).minimumScaleFactor(0.78)
                         if let item {
-                            let evidence = ranking ? option.reasons.prefix(1).joined() : "Tier \(item.tier)"
+                            let evidence = cardSummary(option, item, ranking)
                             Text("\(item.rarity) · \(evidence)").font(.system(size: 11)).foregroundStyle(frost)
                                 .lineLimit(1).truncationMode(.tail)
                         }
@@ -289,11 +336,15 @@ private struct Offer: View {
                         editing = false
                     }
                 }
-            if item != nil {
+            if let item {
                 VStack(alignment: .trailing, spacing: 3) {
                     if ranking {
                         Text(best ? "Top fit" : roll ? "Reroll?" : option.fit)
                             .font(.system(size: 11, weight: .bold)).foregroundStyle(accent)
+                    }
+                    if ranking {
+                        CardEvidence(option:option,card:item,odds:report.odds[index],
+                                     champion:desk.state.teams.allies[0],spent:hand.spent.contains(index))
                     }
                     if hand.spent.contains(index) { Text("Spent").font(.caption2).foregroundStyle(frost) }
                     else if hand.golden.contains(index) { Text("Golden").font(.caption2).foregroundStyle(gold) }
@@ -308,7 +359,7 @@ private struct Offer: View {
                         if hand.spent.contains(index) { desk.state.hand.spent.remove(index) }
                         else { desk.state.hand.spent.insert(index); desk.state.hand.golden.remove(index) }
                     }
-                    if item?.rarity != "Prismatic" {
+                    if item.rarity != "Prismatic" {
                         Button(hand.golden.contains(index) ? "Use regular reroll" : "Mark golden reroll") {
                             desk.state.hand.golden = hand.golden.contains(index) ? [] : [index]
                             desk.state.hand.spent.remove(index)
@@ -381,7 +432,7 @@ struct Panel: View {
     @ViewState private var showHelp = false
     var body: some View {
         let session = desk.state
-        let report = Coach.compare(session.teams, session.hand)
+        let report = Coach.compare(session.teams, session.hand, shop:session.shop)
         let plans = Shopper.plans(session)
         VStack(alignment: .leading, spacing: 13) {
             header
@@ -588,7 +639,7 @@ struct Panel: View {
             Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
             Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
             Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. ≈ uses Data Dragon recipes and owned components. Live gold comes from League.")
-            Text("Fit blends OP.GG tier and pairings with role, matchup and past picks. Rerolls compare the slot to the remaining tier’s median fit. Actual eligibility and odds vary.")
+            Text("Card Why? shows fit and modeled rerolls using equally likely unseen cards. Build · Why? shows upcoming purchases for up to six slots.")
             Text("Data Dragon \(db.version) · OP.GG Mayhem").foregroundStyle(frost)
             if desk.shortcutWarning { Text("A shortcut is busy. Use the menu bar or buttons.").foregroundStyle(gold) }
         }.padding(18).frame(width: 325).fixedSize(horizontal: false, vertical: true).preferredColorScheme(.dark)

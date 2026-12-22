@@ -1,6 +1,7 @@
 import Foundation
 
 public struct Option {
+    public let stats: AugmentStats?
     public let score: Int
     public let reasons: [String]
     public var fit: String {
@@ -13,6 +14,7 @@ public struct Option {
     }
 }
 public struct Comparison {
+    public let odds: [RollOdds?]
     public let options: [Option]
     public let best, roll: Int?
     public let plan, alternative, rollText: String
@@ -24,7 +26,13 @@ struct Matchup {
     let plan, alternative: String
     let history: Set<String>
 
-    init?(_ teams: Teams, picks: [String]) {
+    let gear: [ShopItem]
+    let enemyGear: [ShopItem]
+    let picks: [String]
+    init?(_ teams: Teams, picks: [String], shop: Shop = Shop()) {
+        self.picks = picks
+        gear = shop.owned.compactMap(ShopItem.get)
+        enemyGear = shop.enemy.flatMap { $0 }.compactMap(ShopItem.get)
         let db = Catalog.shared
         guard let player = db.champion(teams.allies[0]) else { return nil }
         me = player
@@ -86,10 +94,18 @@ struct Matchup {
         let role = me.tags[0]
         var score = 53 - a.tier * 5
         var reasons = [String]()
-        func add(_ bonus: Int, _ why: String) { score += bonus; reasons.append(why) }
+        func add(_ bonus: Int, _ why: String) {
+            score += bonus
+            reasons.append(why + (bonus >= 0 ? " +" : " ") + String(bonus))
+        }
+        let stats = AugmentStats.table[me.id]?[a.name]
+        if let stats {
+            let weight = 12 - stats.tier * 5 + min(4,Int(stats.popular))
+            add(weight,me.name + " tier and popularity")
+        }
         let peers = a.featured.compactMap(Catalog.shared.champion)
         if a.featured.contains(me.name) {
-            add(28, "Featured for \(me.name)")
+            add(stats == nil ? 28 : 16, "Featured for \(me.name)")
         } else if peers.filter({ $0.tags.first == role }).count >= 2 {
             add(14, "Similar playstyle")
         } else if !peers.isEmpty && !peers.contains(where: { $0.tags.contains(role) }) {
@@ -112,42 +128,70 @@ struct Matchup {
             (["attack","crit","reach"].contains(family) && !history.isDisjoint(with: ["attack","crit","reach"]))) {
             add(8, "Build synergy")
         }
+        if let id = Shopper.upgrades[a.name], let owned = gear.first(where: { $0.id == id }) {
+            add(24,"Already own " + owned.name)
+        } else {
+            let tag = ["attack":"AttackSpeed","magic":"SpellDamage","bulk":"Health","crit":"CriticalStrike","sustain":"LifeSteal"][family]
+            if let item = gear.first(where: { item in
+                if a.name == "Mystic Punch" { return item.tags.contains("OnHit") || item.id == 3078 }
+                if ["Overflow","Mind to Matter","Blue Barrier"].contains(a.name) { return item.tags.contains("Mana") }
+                return tag.map { item.tags.contains($0) } ?? false
+            }) { add(7,"Fits " + item.name) }
+        }
+        if family == "shred" && enemyGear.filter({ $0.tags.contains("Armor") || $0.tags.contains("SpellBlock") }).count >= 2 {
+            add(10,"Enemy resistance items")
+        }
+        if ["attack","shred"].contains(family) && enemyGear.filter({ $0.tags.contains("Health") }).count >= 2 {
+            add(6,"Enemy health stacking")
+        }
+        let pairs = [["Tank Engine","Heavy Hitter"],["Goliath","Heavy Hitter"],["Steel Your Heart","Heavy Hitter"],
+                     ["Phenomenal Evil","Archmage"],["Phenomenal Evil","Eureka"],["Overflow","Mind to Matter"],
+                     ["Critical Rhythm","It's Critical"],["Mystic Punch","Ethereal Weapon"]]
+        if let pick = picks.first(where: { p in p != a.name && pairs.contains { $0.contains(p) && $0.contains(a.name) } }) {
+            add(10,"Combines with " + pick)
+        }
         if reasons.isEmpty { reasons.append("Overall tier only") }
-        return Option(score: score, reasons: reasons)
+        return Option(stats:stats, score: score, reasons: reasons)
     }
 }
 
 public enum Coach {
-    public static func compare(_ teams: Teams, _ hand: Round) -> Comparison {
+    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop()) -> Comparison {
         let db = Catalog.shared
-        let context = Matchup(teams, picks: hand.picks)
+        let context = Matchup(teams, picks: hand.picks, shop:shop)
         let options = hand.offers.map { title -> Option in
-            guard let a = db.augment(title), let context else { return Option(score: 0, reasons: []) }
+            guard let a = db.augment(title), let context else { return Option(stats:nil, score: 0, reasons: []) }
             return context.rate(a)
         }
         let complete = options.count == 3 && options.allSatisfy { $0.score > 0 } && Set(hand.offers).count == 3
         let winner = complete ? options.indices.max { options[$0].score < options[$1].score } : nil
+        var odds = [RollOdds?](repeating:nil,count:3)
         var roll: Int?
         var text = "Fill all three slots to compare."
         if let winner, let context {
             let seen = hand.seen
-            var gain = 5
+            var gain = 0.55
+            var cache = [String:[Int]]()
             text = "Keep your options. No clear reroll edge."
-            for i in options.indices where i != winner && !hand.spent.contains(i) {
+            for i in options.indices where !hand.spent.contains(i) {
                 guard let offer = db.augment(hand.offers[i]) else { continue }
                 let rarity = hand.golden.contains(i) ? (offer.rarity == "Silver" ? "Gold" : "Prismatic") : offer.rarity
-                let pool = db.augments.filter { $0.rarity == rarity && !seen.contains($0.name) }
-                guard !pool.isEmpty else { continue }
-                let scores = pool.map { context.rate($0).score }.sorted()
-                let delta = scores[scores.count/2] - options[i].score
-                if delta > gain {
+                let scores = cache[rarity] ?? db.augments.filter { $0.rarity == rarity && !seen.contains($0.name) }.map { context.rate($0).score }
+                cache[rarity] = scores
+                guard !scores.isEmpty else { continue }
+                let model = RollOdds(rarity:rarity,total:scores.count,
+                    improve:scores.filter { $0 > options[i].score }.count,
+                    beatBest:scores.filter { $0 > options[winner].score }.count)
+                odds[i] = model
+                let delta = Double(model.improve) / Double(model.total)
+                if i != winner && model.beatBest > 0 && delta > gain {
                     gain = delta
                     roll = i
-                    text = "Slot \(i+1) trails the \(rarity) median. Keep #\(winner+1) as backup."
+                    text = "Roll #\(i+1) · \(model.percent(model.improve)) modeled improvement. Keep #\(winner+1)."
                 }
             }
         }
-        return Comparison(options: options, best: winner, roll: roll,
+        return Comparison(odds:odds, options: options, best: winner, roll: roll,
                           plan: context?.plan ?? "Connect to a match or enter your champion first.",
                           alternative: context?.alternative ?? "Press ⌃⌥S when the three cards appear. Use ⌃⌥F to hide or show this panel.", rollText: text)
     }
