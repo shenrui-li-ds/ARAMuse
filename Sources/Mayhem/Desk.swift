@@ -3,6 +3,18 @@ import SwiftUI
 import MayhemCore
 
 @MainActor final class Desk: ObservableObject {
+    @Published var targetAH: Int?
+    @Published var rolls: [Int] = UserDefaults.standard.array(forKey:"anvilHaste") as? [Int] ?? [] {
+        didSet { UserDefaults.standard.set(rolls,forKey:"anvilHaste") }
+    }
+    var timingRule: TimingRule {
+        var rule = TimingRule()
+        if let plan = strategy, plan.status != "Pivot", plan.pinned || plan.progress > 0 {
+            rule = plan.build.timing ?? TimingRule()
+        }
+        if let targetAH { rule.targetHaste = targetAH; rule.targetSeconds = nil }
+        return rule
+    }
     private let strategyFile = URL.applicationSupportDirectory.appending(path:"Frostline/strategies.json")
     private let logFile = URL.applicationSupportDirectory.appending(path:"Frostline/builds-" + Catalog.shared.version + ".json")
     @Published private(set) var catalog = (try? Strategy.load()) ?? []
@@ -88,7 +100,7 @@ import MayhemCore
         didSet {
             let reset = oldValue.mode != state.mode || oldValue.teams.allies.first != state.teams.allies.first ||
                 (state.seconds ?? 0) < (oldValue.seconds ?? 0) - 5
-            if reset { pin = nil }
+            if reset { pin = nil; targetAH = nil }
             if reset || oldValue.hand.picks != state.hand.picks || oldValue.hand.offers != state.hand.offers ||
                 oldValue.hand.spent != state.hand.spent || oldValue.hand.golden != state.hand.golden ||
                 oldValue.hand.seen != state.hand.seen { recalculate() }
@@ -228,6 +240,7 @@ import MayhemCore
     func changeMode(_ next: Mode) {
         discardScan()
         layout = OverlayLayout()
+        targetAH = nil
         state.switchTo(next)
         pin = nil
         stats = CaptureStats()
@@ -375,6 +388,10 @@ import MayhemCore
                     let requested = request.pending
                     let count = state.hand.picks.count
                     tracker.observe(result.0?.titles, at: ProcessInfo.processInfo.systemUptime, hand: &state.hand)
+                    if state.hand.picks.count > count, state.hand.picks.last == "Shrink Engine",
+                       state.seconds != nil, !reconnecting {
+                        state.combat.stacks = 0
+                    }
                     if let confirmed = tracker.confirmed { learn(confirmed) }
                     request.processed(found: tracker.visible && result.0 != nil)
                     if requested && !request.pending && result.0 == nil {

@@ -7,6 +7,7 @@ public struct Session {
     public var teams = Teams.empty
     public var hand = Round()
     public var shop = Shop()
+    public var combat = Combat()
     public private(set) var seconds: Double?
     public init() {}
 
@@ -15,6 +16,13 @@ public struct Session {
         mode = next
         if next == .demo {
             teams = .demo
+            combat.level = 12
+            combat.haste = 40
+            combat.ranks = ["Q":5,"W":3,"E":2,"R":2]
+            combat.dead = true
+            combat.respawn = 12
+            combat.allyAlive = 3
+            combat.enemyAlive = 4
             shop = Shop(gold: 1125, owned: [1038,1001], enemy: [[1031],[1037],[3802],[1036],[1052]])
             hand = Round(["Critical Rhythm","Magic Missile","Tank Engine"])
         }
@@ -29,6 +37,13 @@ public struct Session {
         if let seconds, game.seconds < seconds - 5 || teams != game.teams {
             hand = Round()
         }
+        var next = game.combat
+        if hand.picks.contains("Shrink Engine"), let stacks = combat.stacks,
+           let old = combat.takedowns, let now = next.takedowns, now >= old,
+           let deaths = combat.deaths, let after = next.deaths, deaths == after {
+            next.stacks = stacks + now - old
+        }
+        combat = next
         seconds = game.seconds
         teams = game.teams
         shop = game.shop

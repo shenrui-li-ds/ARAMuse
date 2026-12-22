@@ -121,3 +121,32 @@ Click **Adaptive** above the cards, or next to Augments when folded. Select a ri
 Use **Show JSON in Finder** to reveal ~/Library/Application Support/Frostline/strategies.json. Edit the local copy, save, then click **Reload catalog**. The app copies the [bundled starter file](Sources/MayhemCore/Resources/strategies.json) only when absent. Invalid changes leave the last valid catalog active.
 
 Each entry needs a unique stable id, name, champion names, groups of interchangeable cards, extras, avoid, items, fallback and source. The optional loop field describes repeated actions. Use exact catalog names and numeric item IDs. Empty items keep the normal planner. A lab- prefix marks experimental entries. The first card per group and all extras must fit four slots. Avoid renaming IDs when tuning builds because history uses them.
+
+## Timing and shopping
+
+Open the timer above the scrollable area. It stays available when Team and Augments fold. It uses the latest four-second poll, so check the wave, bounty, shop and scoreboard yourself. Reconnection pauses timing advice. A reset window is an opportunity to shop on a natural reset, never a command to die. The app does not control League.
+
+- **Power spikes.** Steel Your Heart prioritizes Heartsteel even over the strategy path. The timer credits recipe parts once, respects available slots and shows the remaining cost. After purchase, verify Heartsteel quest stacks in League. Other alerts use the strategy item or next build target.
+- **Cooldowns.** The calculator reads learned ranks and general AH. It applies the corresponding Bread augment, Ultimate Recursion, listed flat ultimate haste on items and the Purist - Caster modifier. The model uses base seconds × 100 / (100 + applicable haste), then subtracts only an explicitly configured refund. Zero or missing base cooldowns are omitted. This is a static estimate, not a live cooldown countdown. Charges, transformations, random Archmage refunds, cast locks, resources and patch-specific overrides can invalidate a loop. Set a general haste goal for the current session or use the strategy target.
+- **Anvils.** Log the best AH offered for each purchased stat anvil, including No AH for a miss, whether you picked haste or not. Undo removes the latest entry. Local samples are stored in Frostline preferences. After ten samples, the calculator convolves their observed distribution for independent rolls and looks for a 75% chance of closing the gap within budget. It will suggest trying rolls at 50% or better when they don't displace a ready haste item. This is a heuristic with small-sample uncertainty. A qualifying affordable build item, part or Glowing Mote takes precedence. General item haste calculations subtract consumed components. Stop rolling as soon as the target is reached.
+- **Reset risk.** An automatically detected Shrink Engine pick starts the estimate at zero. Enter the count after a death or a missed pick, or to correct the estimate. Confirmed takedown changes update that baseline until another death or missing score. Estimated loss rounds up 65% of stacks at 8 haste each. The planner holds when risk is unknown, you have stacks at risk, are above 35% health, enemies return within ten seconds or your remaining team would be outnumbered. It cannot see waves, shutdowns, exact shop access or incoming damage.
+
+### Editable timing conditions
+
+Use Adaptive → Show JSON in Finder. Add an optional timing object to a strategy and click Reload catalog. For example, these are planning assumptions for Miss Fortune, not guaranteed game breakpoints.
+
+```json
+{
+  "timing": {
+    "spell": "E", "targetSeconds": 5,
+    "item": 2503, "warnGold": 250,
+    "minLevel": 6, "startSeconds": 120, "endSeconds": 1500,
+    "anvilLevel": 9, "anvilCost": 750, "reserve": 300,
+    "maxRolls": 4, "minAllies": 2
+  }
+}
+```
+
+The rule is active for pinned or started strategies outside Pivot. Spell can be Q, W, E or R. Optional baseSeconds overrides the rank table and refundSeconds models a fixed refund per cycle. Use targetHaste for a general AH target. When combined, both goals apply. Item is a Data Dragon ID. Times are game seconds. Reserve is gold protected from anvil purchases. maxRolls is capped at 12. minAllies is the required surviving ally count after leaving. stackGoal sets a minimum Shrink Engine count for a reset. Steel Your Heart takes priority over purchase windows. Unspecified fields use the defaults in Timing.swift. The editable file is separate from the bundled starter file.
+
+To refresh the offline table run `node scripts/cooldowns.mjs CHAMPION_DIRECTORY ITEM_JSON` with individual English Data Dragon champion files named by ID and the same version as the catalog.

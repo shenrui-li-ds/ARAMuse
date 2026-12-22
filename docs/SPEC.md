@@ -83,3 +83,9 @@ Keep the last valid roster, inventory, picks, capture selection and scan counter
 - Validate a local editable JSON catalog against the offline snapshot. Reject unknown cards, items, champions and ambiguous groups. Prior-patch trios are exploratory and require an explicit pin in Adaptive.
 - Estimate viable and ideal completion separately using bounded reproducible simulations over four choices. Account for seen cards, held offers, spent and golden rerolls, champion weights and local history. Never report a simulated completion fraction as win rate.
 - Keep anonymous local attempts including picks, offered cards, equipment, progress, abandonment, optional final KDA and result. Only confirmed results affect future scoring, with small samples shrunk toward neutral. Manual and Demo cannot train. Allow correcting previous results when the API misses game end.
+
+## Timing and economy
+- Read optional level, ranks, haste, health, respawn and alive counts. Show a near/ready purchase or a timed window without clearing the session on missing stats. Suppress stale calls.
+- Use rank-specific cooldowns and item/augment haste, model skill-specific haste once, allow interval and haste targets and scripted refunds. Unsupported spells must not become instant casts.
+- Gate anvils by cost, level, reserve and shop opportunity. Compare net haste of the next item against the post-reset gap. Estimate success using observed best haste including zeros, never infer a guaranteed reward.
+- Advise waiting when outnumbered, at risk of losing scaling or lacking information. Never treat death as mandatory. Allow optional validated timing objects in the user's existing JSON without overwriting edits.

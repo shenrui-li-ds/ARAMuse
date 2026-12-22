@@ -79,6 +79,7 @@ public struct Game {
     public let seconds: Double
     public private(set) var shop = Shop()
     public private(set) var outcome: String?
+    public private(set) var combat = Combat()
     public private(set) var kda: String?
     private struct Score: Decodable { let kills, deaths, assists: Int? }
     private struct InventorySlot: Decodable {
@@ -87,6 +88,13 @@ public struct Game {
     }
     private struct Player: Decodable {
         let riotId, summonerName, championName, rawChampionName, team: String?
+        struct Stats: Decodable { let abilityHaste,currentHealth,maxHealth:Double? }
+        struct Skill: Decodable { let abilityLevel:Int? }
+        let level:Int?
+        let isDead:Bool?
+        let respawnTimer:Double?
+        let championStats:Stats?
+        let abilities:[String:Skill]?
         let scores: Score?
         let currentGold: Double?
         let items: [InventorySlot]?
@@ -143,6 +151,24 @@ public struct Game {
         if let score = rows[me].scores, let k = score.kills, let d = score.deaths, let a = score.assists {
             game.kda = "\(k)/\(d)/\(a)"
         }
+        let player = rows[me], active = wire.activePlayer
+        var c = Combat()
+        c.level = active.level ?? player.level
+        c.haste = active.championStats?.abilityHaste
+        c.ranks = active.abilities?.compactMapValues { $0.abilityLevel } ?? [:]
+        c.dead = player.isDead
+        c.respawn = player.respawnTimer
+        if let hp = active.championStats?.currentHealth, let maxHP = active.championStats?.maxHealth, maxHP > 0 {
+            c.health = hp/maxHP
+        }
+        if let score = player.scores, let k = score.kills, let a = score.assists { c.takedowns = k+a }
+        c.deaths = player.scores?.deaths
+        if !other.isEmpty && rows.allSatisfy({ $0.isDead != nil }) {
+            c.allyAlive = own.filter { rows[$0].isDead == false }.count
+            c.enemyAlive = other.filter { rows[$0].isDead == false }.count
+            c.enemyBack = other.compactMap { rows[$0].isDead == true ? rows[$0].respawnTimer : nil }.min()
+        }
+        game.combat = c
         return game
     }
 }

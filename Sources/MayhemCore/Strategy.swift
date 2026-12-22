@@ -13,6 +13,7 @@ public struct Strategy: Codable, Identifiable {
     public let items: [Int]
     public let fallback, source: String
     public let loop: String?
+    public let timing: TimingRule?
     public var experimental: Bool { id.hasPrefix("lab-") }
     public var ideal: [String] { groups.compactMap(\.first) + extras }
     public static var bundled: URL { Catalog.resources.url(forResource:"strategies",withExtension:"json")! }
@@ -22,7 +23,7 @@ public struct Strategy: Codable, Identifiable {
         var ids = Set<String>()
         for s in list {
             let core = s.groups.flatMap { $0 }
-            guard !s.id.isEmpty, ids.insert(s.id).inserted, !s.name.isEmpty,
+            guard s.timing?.valid != false, !s.id.isEmpty, ids.insert(s.id).inserted, !s.name.isEmpty,
                   !s.champions.isEmpty, s.champions.allSatisfy({ Catalog.shared.champion($0)?.name == $0 }),
                   !s.groups.isEmpty, !s.groups.contains(where: \.isEmpty), Set(core).count == core.count,
                   s.ideal.count <= 4, Set(s.ideal).count == s.ideal.count,

@@ -458,6 +458,7 @@ struct Panel: View {
                     Text(session.teams.allies[0]).foregroundStyle(frost)
                 }
             }.foregroundStyle(mint).font(.system(size: 12,weight: .semibold))
+            TimingView(desk:desk,plan:plans.active)
             ScrollView {
             VStack(alignment:.leading,spacing: 12) {
             if !desk.compact {

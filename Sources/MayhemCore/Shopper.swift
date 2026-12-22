@@ -90,6 +90,15 @@ public enum Shopper {
         return credit
     }
 
+    static func purchase(_ id:Int,_ bag:[Int]) -> (cost:Int,used:[Int])? {
+        guard compatible(id,with:bag), ShopItem.get(id)?.buy == true else { return nil }
+        var leftovers = bag, steps = [Step]()
+        _ = recipe(id,owned:&leftovers,steps:&steps)
+        guard leftovers.count < 6, let step = steps.last else { return nil }
+        var used = bag
+        for item in leftovers { if let i = used.firstIndex(of:item) { used.remove(at:i) } }
+        return (step.cost,used)
+    }
     static func remaining(_ id: Int, owned: [Int]) -> Int {
         var bag = owned, steps = [Step]()
         let credit = recipe(id, owned: &bag, steps: &steps)
@@ -266,6 +275,7 @@ public enum Shopper {
                     add(id,245-i*24,p.build.name + " · Strategy target")
                 }
             }
+            if picks.contains("Steel Your Heart") { add(3084,320,"Start Heartsteel stacking") }
             return plan(candidates,shop:s.shop,championID:me.id)
         }
         return Plans(active: make(nil), previews: s.hand.offers.map { $0.isEmpty ? nil : make($0) })
