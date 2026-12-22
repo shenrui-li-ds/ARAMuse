@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import Foundation
 
 public extension String {
@@ -11,9 +13,11 @@ public struct Champion: Decodable {
     let range: Int
     fileprivate let sprite: String
     private let x, y: Int
+#if os(macOS)
     public var portrait: CGImage? {
         Catalog.shared.sheets[sprite]?.cropping(to: CGRect(x: x, y: y, width: 48, height: 48))
     }
+#endif
     var front: Bool { tags.contains("Tank") || (tags.first == "Fighter" && range < 300) }
     var dives: Bool { tags.first == "Assassin" || (tags.contains("Assassin") && range < 300) }
 }
@@ -31,7 +35,9 @@ public final class Catalog {
     public let augments: [Augment]
     private var byKey = [String: Champion]()
     private var titles = [String: Augment]()
+#if os(macOS)
     fileprivate var sheets = [String: CGImage]()
+#endif
     public static var resources: Bundle {
         if Bundle.main.url(forResource: "catalog", withExtension: "json") != nil { return .main }
         return .module
@@ -54,11 +60,13 @@ public final class Catalog {
         for c in champions {
             byKey[c.name.key] = c
             byKey[c.id.key] = c
+#if os(macOS)
             if sheets[c.sprite] == nil,
                let url = Self.resources.url(forResource: c.sprite, withExtension: nil),
                let source = CGImageSourceCreateWithURL(url as CFURL, nil) {
                 sheets[c.sprite] = CGImageSourceCreateImageAtIndex(source, 0, nil)
             }
+#endif
         }
         for a in augments { titles[a.name.key] = a }
     }

@@ -1,4 +1,7 @@
+import Foundation
+#if os(macOS)
 import AppKit
+#endif
 
 public struct Shop: Equatable {
     public var gold: Int?
@@ -26,6 +29,7 @@ public struct ShopItem: Decodable, Identifiable {
               let list = try? JSONDecoder().decode([Self].self, from: data) else { return [:] }
         return Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
     }()
+#if os(macOS)
     private static let pictures: [Int:CGImage] = {
         var sheets = [String:CGImage]()
         var icons = [Int:CGImage]()
@@ -40,6 +44,7 @@ public struct ShopItem: Decodable, Identifiable {
         return icons
     }()
     public var icon: CGImage? { Self.pictures[id] }
+#endif
     public static func get(_ id: Int) -> Self? { items[id] }
     static func canonical(_ id: Int, name: String?) -> Int {
         if id == 223084 { return 3084 }

@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// The public MCP endpoint is stateless. Decode only known data fields and
 /// ignore prose, markup, prompts and server-provided links outside this site.

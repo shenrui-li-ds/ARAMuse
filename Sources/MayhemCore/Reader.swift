@@ -1,12 +1,14 @@
-import Vision
 import Foundation
+#if os(macOS)
+import Vision
 import CoreText
+#endif
 
-struct Word {
+public struct Word {
     let text: String
     let x, y: Double
     let confidence: Float
-    init(_ text: String, _ x: Double, _ y: Double, _ confidence: Float = 1) {
+    public init(_ text: String, _ x: Double, _ y: Double, _ confidence: Float = 1) {
         self.text = text
         self.x = x
         self.y = y
@@ -17,6 +19,7 @@ struct Word {
 public enum Reader {
     private static let keys = Catalog.shared.augments.map { ($0.name.key, $0.name) }
 
+#if os(macOS)
     /// Initialize the OCR model while waiting for a game. No screen access.
     public static func prepare() throws -> Bool {
         guard let context = CGContext(data: nil, width: 1200, height: 640, bitsPerComponent: 8,
@@ -36,6 +39,7 @@ public enum Reader {
         guard let image = context.makeImage() else { return false }
         return try scan(image) == names
     }
+#endif
 
     private static func title(_ word: Word) -> String? {
         guard word.confidence >= 0.55 else { return nil }
@@ -53,9 +57,9 @@ public enum Reader {
         return matches.count == 1 ? matches.first : nil
     }
 
-    static func row(_ words: [Word]) -> [String]? { layout(words)?.titles }
+    public static func row(_ words: [Word]) -> [String]? { layout(words)?.titles }
 
-    private static func layout(_ words: [Word]) -> CardRow? {
+    public static func layout(_ words: [Word]) -> CardRow? {
         var hits = words.compactMap { w in title(w).map { (w, $0) } }
         // Vision reports normalized coordinates from the bottom left. Some titles
         // wrap on narrow cards. Only merge aligned lines with an exact catalog hit.
@@ -81,6 +85,7 @@ public enum Reader {
         return results.count == 1 ? results.values.first : nil
     }
 
+#if os(macOS)
     public static func scan(_ image: CGImage) throws -> [String]? { try detect(image)?.titles }
 
     /// The title line in the Mac HUD is about 41% down the full game surface.
@@ -101,6 +106,7 @@ public enum Reader {
         guard let partial = partialTitles(words, previous: previous) else { return nil }
         return CardRow(titles: partial, centers: [])
     }
+#endif
 
     // Coordinates are relative to the central 64% title strip. Never infer
     // the covered title or reuse a row without a matching positional anchor.
@@ -118,6 +124,7 @@ public enum Reader {
         return slots
     }
 
+#if os(macOS)
     public static func detect(_ image: CGImage) throws -> CardRow? {
         layout(try recognize(image))
     }
@@ -136,6 +143,7 @@ public enum Reader {
         }
         return words
     }
+#endif
 }
 
 public struct CardRow {
