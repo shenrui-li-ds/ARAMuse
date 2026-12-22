@@ -35,7 +35,8 @@ jobs:
       - name: Publish and test the Windows app
         shell: pwsh
         run: |
-          ./Windows/build.ps1
+          powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File ./Windows/build.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $app = Start-Process ./dist/Windows/ARAMuse.exe -ArgumentList '--smoke' -PassThru -Wait
           if ($app.ExitCode) {
             if (Test-Path smoke-error.txt) { Get-Content smoke-error.txt }

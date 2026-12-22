@@ -59,7 +59,7 @@ public enum Reader {
 
     public static func row(_ words: [Word]) -> [String]? { layout(words)?.titles }
 
-    public static func layout(_ words: [Word]) -> CardRow? {
+    private static func layout(_ words: [Word]) -> CardRow? {
         var hits = words.compactMap { w in title(w).map { (w, $0) } }
         // Vision reports normalized coordinates from the bottom left. Some titles
         // wrap on narrow cards. Only merge aligned lines with an exact catalog hit.

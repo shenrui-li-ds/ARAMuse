@@ -4,11 +4,45 @@
 
 **Game Plan** suggests a build style, an augment to favor or watch for, and the next purchase or cooldown breakpoint. Open **Tactics** for matchup advice. **Timing** stays visible when Game Plan folds.
 
-Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a build and timing plan, matchup tactics and three augment comparisons with item previews and a shopping plan. Use **Demo** to simulate rerolls without League or permissions.
+Personal ARAM Mayhem companion for macOS 14+ and Windows x64. Both overlays use the same local Swift recommendation engine and patch data. Try **Demo** to explore a sample match without League.
 
 <img src="docs/demo.png" width="420" alt="The demo ranks Critical Rhythm for Jinx and compares a reroll of Tank Engine.">
 
-## First launch and upgrades
+## Windows setup
+
+To use a prebuilt copy, install the x64 [Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe) and the [Swift toolchain](https://www.swift.org/install/windows/). Sign in to GitHub, open a successful [Windows run](https://github.com/shenrui-li-ds/ARAMuse/actions/workflows/windows.yml), download **ARAMuse-windows-x64** under **Artifacts**, extract the entire ZIP and launch `ARAMuse.exe`. This package includes .NET and English OCR.
+
+### Build from a clone
+
+Use an x64 Windows PC. For a source build, install Git, the Windows SDK and C++ tools, Swift and the .NET 8 SDK. If you have Visual Studio 2022 already, use Visual Studio Installer to add the C++ desktop workload and Windows 11 SDK. The [Swift Windows installation guide](https://www.swift.org/install/windows/) lists the components. For a fresh setup run these commands in PowerShell.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id Microsoft.VisualStudio.2022.Community --source winget --custom "--add Microsoft.VisualStudio.Component.Windows11SDK.22621 --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.Tools.ARM64"
+winget install -e --id Swift.Toolchain --source winget
+winget install -e --id Microsoft.DotNet.SDK.8
+```
+
+Open a fresh PowerShell window. If you already cloned ARAMuse, run the last command from the repo root.
+
+```powershell
+git clone https://github.com/shenrui-li-ds/ARAMuse.git
+cd ARAMuse
+.\Start-Windows.cmd
+```
+
+The first build downloads Tesseract and a checksum-verified English OCR model. Start subsequent sessions with `dist\Windows\ARAMuse.exe`. Keep its directory together. After pulling changes, close the app and rerun `Start-Windows.cmd`.
+
+### Play on Windows
+
+1. Choose **Demo** to check the panel. Click a card for its reasoning and item preview. Choose **Yes** to record it. Use **Teams** for a manual roster, with your champion first.
+2. For a match, choose **Live**, leave **Scan cards** checked, and set League to English and **Borderless**. Drag the title bar away from the center of the screen. The overlay stays on top. Use **Compact** and the opacity selector to reduce obstruction.
+3. Live polls the local Riot client every four seconds. **Online** enables a champion-ID lookup on game detection. While League is in front, the app reads a band of the visible screen containing the card titles. It processes pixels locally in memory. Two matching reads confirm offers. A left click over a confirmed card followed by disappearance can register a pick. Check **Picks** and use **Cards** or **Edit picks** to correct misses.
+4. Use the path and strategy selectors to pin a direction. **Build · Why?** shows the shopping rationale. **Timing** and **Tactics** show cooldown and matchup advice. The Windows panel currently uses text for items and champions. Screenshot import, Mac hotkeys, manual golden reroll marking, history editing and anvil sample entry are Mac-specific controls.
+
+Windows stores editable strategies and patch-specific learning under `%LOCALAPPDATA%\ARAMuse`. To bring existing history over, close both apps and copy `strategies.json`, `offers-*.json` and `builds-*.json` from `~/Library/Application Support/ARAMuse/` before first launch. Back up existing files first. Each computer learns independently.
+
+## macOS first launch and upgrades
 
 Quit the previous build and open `dist/ARAMuse.app` before queuing. ARAMuse uses `local.aramhelper.ARAMuse` for its macOS identity and preferences. If you upgrade from an older installation, the first launch imports missing preferences and the panel position. It copies your edited strategies, backups and learning history to `~/Library/Application Support/ARAMuse/` and leaves the original files in place. ARAMuse verifies the migration and runs it only once.
 
@@ -16,7 +50,7 @@ If a file conflicts or verification fails, startup stops. Back up both folders a
 
 On the first launch with League gameplay closed, ARAMuse requests Screen Recording access if needed. An upgrade from an older installation may require granting access again. Approve **ARAMuse** in **System Settings → Privacy & Security → Screen & System Audio Recording** and quit and reopen if macOS asks. To revisit this later, use **••• → Screen Recording settings…**. Automatic setup runs once. You can also use the display picker without granting system-wide access.
 
-## Use in a match
+## Use in a match on macOS
 
 1. Open `dist/ARAMuse.app` before you queue. The spark icon in the menu bar shows or hides the panel and lets you quit. Drag the header to move the panel. The diagonal arrows collapse Game Plan and Augments together. Click again to expand both. Timing and Next Buy stay visible. On first launch Apple Vision can take tens of seconds to prepare. It uses synthetic text at startup.
 2. Use English game text and preferably borderless windowed mode. **Live** checks Riot’s local game endpoint every four seconds. Check that your portrait comes first in the top row. If the client is unavailable, select **Manual** and click the portraits to search both teams. Press Return to select the first match. Editing a live portrait switches to Manual with a copy of the current lineup. Switching mode with the tabs starts over.
@@ -47,7 +81,7 @@ The gold balance comes from the last live poll, rounded down. The ≈ symbol mar
 - **Build · Why?** shows up to six upcoming purchases subject to slots, owned parts and compatibility. Three stay visible inline. Inventory updates recompute the order. No items are sold automatically.
 - This version estimates cooldowns but cannot see hidden economy or forecast a match outcome. No LLM is used. It offers alternatives and leaves game actions to you. Review [Riot’s game integrity guidance](https://developer.riotgames.com/docs/lol#game-integrity) before use. This personal project is unaffiliated with Riot Games and OP.GG. League of Legends and champion imagery belong to Riot Games.
 
-## Build and verify
+## Build and verify on macOS
 
 Use the Apple command-line tools with Swift Testing (Swift 6 or newer). The app has no third-party package dependencies. The build produces an ad-hoc signed local bundle in the ignored dist directory.
 

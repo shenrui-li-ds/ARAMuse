@@ -33,7 +33,6 @@ final class Advisor {
     var state = Session()
     var monitor = MatchMonitor()
     var tracker = Tracker()
-    var row: CardRow?
     var start = 0.0
     var stale = false
     var risk = Risk.adaptive
@@ -70,7 +69,6 @@ final class Advisor {
 
     func reset() {
         tracker = Tracker()
-        row = nil
         stale = false
         task?.cancel()
         lookup = Lookup()
@@ -132,14 +130,13 @@ final class Advisor {
         if let index = request.choose {
             state.hand.choose(index)
             tracker = Tracker()
-            row = nil
         }
-        if request.pause == true { tracker = Tracker(); row = nil }
+        if request.pause == true { tracker = Tracker() }
         if state.mode == .live, state.seconds != nil, let lines = request.lines {
             let time = ProcessInfo.processInfo.systemUptime
             if let index = request.click, (0..<3).contains(index) { tracker.click(index,at:time) }
-            row = Reader.layout(lines.prefix(60).map { Word($0.text,$0.x,1-$0.y) })
-            tracker.observe(row?.titles,at:time,hand:&state.hand)
+            let words = lines.prefix(60).map { Word($0.text,$0.x,1-$0.y) }
+            tracker.observe(Reader.row(words),at:time,hand:&state.hand)
             if let confirmed = tracker.confirmed, let hero = db.champion(state.teams.allies[0]),
                history.record(confirmed,champion:hero.id,start:start,round:state.hand.picks.count+1),
                let directory {
@@ -165,6 +162,9 @@ final class Advisor {
         let rule = plan.flatMap { $0.active || $0.pinned ? $0.build.timing : nil }
         let guide = GamePlan(state,plan,advice,shop.active,stale:stale,rule:rule,catalog:catalog,fit:paths.first)
         let tempo = Tempo.evaluate(state,shop.active,rule,[],stale)
+        let cooldowns = tempo.spells.map { spell in
+            spell.key + String(format:"   %.2fs · %.0f effective haste",spell.seconds,spell.effective)
+        }
         if state.mode == .live, state.seconds != nil, game != nil || tracker.confirmed != nil {
             let old = try? JSONEncoder().encode(book)
             book.observe(state,start:start,plan:plan,catalog:catalog,snapshot:game,offers:tracker.confirmed ?? [])
@@ -187,7 +187,7 @@ final class Advisor {
             "live":state.seconds != nil,"stale":stale,"warning":warning,"visible":tracker.visible,
             "best":advice.best ?? -1,"roll":advice.rollText,"style":guide.style,
             "action":guide.action,"spike":guide.spike,"why":items(shop.active),"tactics":advice.plan,
-            "timing":([tempo.reset,tempo.anvil]+tempo.details).joined(separator:"\n"),
+            "timing":([tempo.title,tempo.reset,tempo.anvil]+cooldowns+tempo.details).joined(separator:"\n"),
             "online":info?.date ?? "", "route":route ?? "", "pin":pin ?? ""]
         output["buy"] = shop.active.map { ($0.next?.name ?? $0.reason) + " · ≈\($0.price)g" } ?? ""
         output["build"] = shop.active?.path.map(\.name).joined(separator:" → ") ?? ""

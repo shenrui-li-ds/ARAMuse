@@ -164,6 +164,7 @@ sealed class Overlay : Form
         };
         scan.CheckedChanged += async (_,_)=> {
             click=null;
+            if (scan.Checked) error="";
             await Send(new {pause=true});
         };
         risk.SelectedIndexChanged += async (_,_)=>await Send(new {risk=risk.Text});
@@ -293,7 +294,8 @@ sealed class Overlay : Form
         bool pressed=Game.MouseDown;
         if (pressed && !down && data["visible"]!.GetValue<bool>() && !lastGame.IsEmpty && Game.Foreground()==lastGame) {
             var point=Cursor.Position;
-            var x=(point.X-lastGame.Left)/(double)lastGame.Width;
+            var band=Scanner.TitleBand(lastGame);
+            var x=.18+.64*(point.X-band.Left)/band.Width;
             var y=(point.Y-lastGame.Top)/(double)lastGame.Height;
             int slot=(int)Math.Round((x-.5)/.19)+1;
             if (slot is >=0 and <=2 && Math.Abs(x-(.31+slot*.19))<.084 && y>.25 && y<.61) {
@@ -337,6 +339,7 @@ sealed class Overlay : Form
             var lines=await Task.Run(()=>scanner.Value.Read(game));
             if (generation!=token || !scan.Checked || Game.Foreground()!=game || editing) {
                 click=null;
+                if (generation==token && !IsDisposed) await Send(new {pause=true});
                 return;
             }
             frames++;

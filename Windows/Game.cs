@@ -73,8 +73,7 @@ sealed class Scanner : IDisposable
     internal List<Title> Read(Rectangle game)
     {
         // Only the band containing the three titles crosses into the OCR worker.
-        var area = new Rectangle(game.Left + (int)(game.Width * .18), game.Top + (int)(game.Height * .32),
-            (int)(game.Width * .64), (int)(game.Height * .19));
+        var area = TitleBand(game);
         using var band = new Bitmap(area.Width, area.Height);
         using (var g = Graphics.FromImage(band))
         {
@@ -82,6 +81,14 @@ sealed class Scanner : IDisposable
             g.CopyFromScreen(area.Location, System.Drawing.Point.Empty, area.Size);
         }
         return Recognize(band);
+    }
+
+    internal static Rectangle TitleBand(Rectangle game)
+    {
+        // HUD elements stay centered on ultrawide displays.
+        int width = (int)(Math.Min(game.Width, game.Height * 16.0 / 9) * .64);
+        return new Rectangle(game.Left + (game.Width-width)/2, game.Top + (int)(game.Height * .32),
+            width, (int)(game.Height * .19));
     }
 
     internal List<Title> Recognize(Bitmap band)
