@@ -48,7 +48,7 @@ After a confirmed row, two repeated, aligned known titles with one unchanged anc
 - Build one active shopping plan from the player, confirmed or recorded picks, six inventory slots, current gold, enemy champions and observed enemy equipment. Refresh with the existing four-second API poll. A missing gold value must remain unknown.
 - Preview each offer independently by adding only that title to recorded picks. Show the resulting build direction and item path before choosing. An unpicked card never changes the active buy. A changed or recorded pick must immediately recompute the active plan.
 - Use versioned map 12 recipes and prices, credit each owned component once, skip completed or mutually exclusive purchases and respect six slots, including upgrades at full inventory. Show an affordable recipe step or how much to save. Use a fallback role build when no special augment interaction is known.
-- Show the current target, cost, build path, inventory and explanation in the expanded panel. Keep previews and next purchase visible in compact view. Constrain the panel to available screen height. Never buy or sell in League.
+- Show the current target, cost, build path, inventory and explanation in the expanded panel. Keep Next Buy visible in compact view. Show previews when Augments is expanded. Constrain the panel to available screen height. Never buy or sell in League.
 
 ## In-game overlay
 
@@ -100,3 +100,6 @@ All overlay buttons share a minimum 36 × 32 pt rectangular target with hover fe
 
 ## Session display selection
 A display chosen before a game stays in memory across consecutive matches. Stop the stream on focus loss, pause and match end. Clear counters and game state on match end, retaining only the display selection, never a departed window. Resume Live auto-scan on the next foreground game without prompting. An explicit stop or rejected grant must require a new choice even with broader screen access. Do not persist picker grants on disk.
+
+## Compact control and panel edge
+The diagonal arrows collapse both Game Plan and Augments from any expanded or partial layout. When both are folded, the arrows reopen both. Manual changes cancel any queued roster fold. Keep the individual disclosures and new-offer reopening independent. Use a short, soft outer shadow with transparent margins and no system shadow or perimeter stroke.

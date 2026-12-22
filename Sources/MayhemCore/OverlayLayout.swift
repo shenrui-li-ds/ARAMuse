@@ -20,6 +20,15 @@ public struct OverlayLayout: Equatable {
         }
     }
 
+    public var isCompact: Bool { !team && !cards }
+
+    public mutating func toggleCompact() {
+        let expand = isCompact
+        pendingFold = false
+        team = expand
+        cards = expand
+    }
+
     public mutating func toggleTeam() {
         pendingFold = false
         team.toggle()

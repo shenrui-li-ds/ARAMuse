@@ -123,7 +123,6 @@ import MayhemCore
             }
         }
     }
-    var compact: Bool { !layout.team }
     @Published var opacity = UserDefaults.standard.object(forKey: "panelOpacity") as? Int ?? 85 {
         didSet { UserDefaults.standard.set(opacity, forKey: "panelOpacity") }
     }

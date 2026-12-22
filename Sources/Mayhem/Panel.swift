@@ -457,6 +457,9 @@ private struct SettingsMenu: View, Equatable {
 }
 
 struct Panel: View {
+    static let contentWidth: CGFloat = 420
+    static let shadowInset: CGFloat = 10
+    static let windowWidth = contentWidth + 2 * shadowInset
     @ObservedObject var desk: Desk
     @ViewState private var showHelp = false
     @ViewState private var tactics = false
@@ -482,14 +485,14 @@ struct Panel: View {
                         Text(desk.needsAccess ? "Share display" : desk.issue != nil ? "Check capture" : desk.automatic ? "Auto-scan on" : "Scan paused")
                             .foregroundStyle(desk.needsAccess || desk.issue != nil || !desk.automatic ? gold : frost)
                     }
-                } else if desk.compact {
+                } else if !desk.layout.team {
                     Text(session.teams.allies[0]).foregroundStyle(frost)
                 }
             }.foregroundStyle(mint).font(.system(size: 12,weight: .semibold))
             TimingView(desk:desk,plan:plans.active)
             ScrollView {
             VStack(alignment:.leading,spacing: 7) {
-            if !desk.compact {
+            if desk.layout.team {
                 modeBar
                 roster
                 gamePlan(report,plans.active)
@@ -529,14 +532,20 @@ struct Panel: View {
             if desk.layout.cards { actions }
         }.font(.system(size: 12, weight: .medium)).buttonStyle(OverlayButtonStyle())
             .padding(.horizontal, 18).padding(.vertical, 12)
-            .frame(width: 420, height: desk.panelHeight, alignment: .topLeading)
+            .frame(width: Self.contentWidth, height: desk.panelHeight, alignment: .topLeading)
             .background {
                 ZStack {
                     ink
                     RadialGradient(colors: [mint.opacity(0.145), .clear], center: .topLeading, startRadius: 0, endRadius: 300)
                     RadialGradient(colors: [Color.indigo.opacity(0.14), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 330)
-                }.compositingGroup().opacity(Double(desk.opacity) / 100)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
+                .compositingGroup()
+                .shadow(color: .black.opacity(0.24), radius: 3, x: 0, y: 2)
+                .compositingGroup()
+                .opacity(Double(desk.opacity) / 100)
             }
+            .padding(Self.shadowInset)
             .foregroundStyle(.white).preferredColorScheme(.dark).tint(mint)
     }
 
@@ -549,7 +558,7 @@ struct Panel: View {
             HStack(spacing: 8) {
                 Image(nsImage: Branding.logo).resizable().frame(width:32,height:32)
                 (Text("ARA") + Text("Muse").foregroundColor(mint)).font(.system(size: 20, weight: .heavy, design: .rounded))
-                Text(desk.compact ? desk.state.mode.rawValue.uppercased() : "MAYHEM")
+                Text(desk.layout.team ? "MAYHEM" : desk.state.mode.rawValue.uppercased())
                     .font(.system(size: 9, weight: .bold)).tracking(1.2).foregroundStyle(mint)
                 Spacer(minLength: 0)
                 Image(systemName: "arrow.up.and.down.and.arrow.left.and.right")
@@ -560,10 +569,12 @@ struct Panel: View {
                 .accessibilityLabel("Help")
                 .popover(isPresented: $showHelp, arrowEdge: .bottom) { helpView }
             Button {
-                desk.layout.toggleTeam()
+                desk.layout.toggleCompact()
             } label: {
-                Image(systemName: desk.compact ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left")
-            }.help("Toggle compact view")
+                Image(systemName: desk.layout.isCompact ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left")
+            }
+            .accessibilityLabel(desk.layout.isCompact ? "Expand both sections" : "Collapse both sections")
+            .help(desk.layout.isCompact ? "Expand Game Plan and Augments" : "Collapse Game Plan and Augments")
             Button { desk.hide() } label: {
                 Image(systemName: "minus")
             }

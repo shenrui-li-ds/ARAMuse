@@ -22,7 +22,7 @@ private final class FloatingPanel: NSPanel {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        panel = FloatingPanel(contentRect: NSRect(x: 0,y: 0,width: 420,height: 944),
+        panel = FloatingPanel(contentRect: NSRect(x: 0,y: 0,width: Panel.windowWidth,height: 944),
                               styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.title = "ARAMuse"
         panel.level = .floating
@@ -33,11 +33,11 @@ private final class FloatingPanel: NSPanel {
         panel.isMovableByWindowBackground = false
         panel.isOpaque = false
         panel.backgroundColor = .clear
-        panel.hasShadow = true
-        let host = NSHostingView(rootView: Panel(desk: desk).clipShape(RoundedRectangle(cornerRadius: 19)))
+        panel.hasShadow = false
+        let host = NSHostingView(rootView: Panel(desk: desk))
         host.sizingOptions = []
         panel.contentView = host
-        panel.setContentSize(NSSize(width: 420, height: 944))
+        panel.setContentSize(NSSize(width: Panel.windowWidth, height: 944))
         panel.center()
         panel.setFrameAutosaveName("FrostlinePanel")
         desk.resize = { [weak self] in self?.resize() }
@@ -46,7 +46,7 @@ private final class FloatingPanel: NSPanel {
         if let index = CommandLine.arguments.firstIndex(of: "--preview"), CommandLine.arguments.count > index+1 {
             let path = CommandLine.arguments[index+1]
             if !CommandLine.arguments.contains("--empty") { desk.changeMode(.demo) }
-            if CommandLine.arguments.contains("--compact") { desk.layout.toggleTeam() }
+            if CommandLine.arguments.contains("--compact") { desk.layout.toggleCompact() }
             if CommandLine.arguments.contains("--picked") { desk.state.hand.choose(0) }
             resize()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -106,11 +106,11 @@ private final class FloatingPanel: NSPanel {
     func resize() {
         let frame = panel.frame
         let limit = (panel.screen ?? NSScreen.main)?.visibleFrame.height ?? 944
-        let height: CGFloat = min(desk.layout.height, limit)
-        desk.panelHeight = height
-        var rect = NSRect(x: frame.minX, y: frame.maxY-height, width: 420, height: height)
+        let height: CGFloat = min(desk.layout.height + 2 * Panel.shadowInset, limit)
+        desk.panelHeight = height - 2 * Panel.shadowInset
+        var rect = NSRect(x: frame.minX, y: frame.maxY-height, width: Panel.windowWidth, height: height)
         if let screen = (panel.screen ?? NSScreen.main)?.visibleFrame {
-            rect.origin.x = min(max(rect.minX, screen.minX), screen.maxX-420)
+            rect.origin.x = min(max(rect.minX, screen.minX), screen.maxX-rect.width)
             rect.origin.y = min(max(rect.minY, screen.minY), screen.maxY-height)
         }
         panel.setFrame(rect, display: true)
