@@ -77,3 +77,9 @@ All four opacity options must be directly selectable in the main menu with the c
 
 ## Live match continuity
 Keep the last valid roster, inventory, picks, capture selection and scan counters across failed reads while League is running. Mark stale data. Require two polls with League absent before ending a disconnected session. Ignore transient roster changes, ordering and a single clock rollback. Confirm a new match with a second advancing lower clock.
+
+## Build strategies
+- Adaptive is the default. High Roll can chase speculative offers. Allow one champion-specific pin, independent of risk mode. Never force purchases or clicks. Show conflicts, progress, mandatory groups, substitutes, item direction and fallback.
+- Validate a local editable JSON catalog against the offline snapshot. Reject unknown cards, items, champions and ambiguous groups. Prior-patch trios are exploratory and require an explicit pin in Adaptive.
+- Estimate viable and ideal completion separately using bounded reproducible simulations over four choices. Account for seen cards, held offers, spent and golden rerolls, champion weights and local history. Never report a simulated completion fraction as win rate.
+- Keep anonymous local attempts including picks, offered cards, equipment, progress, abandonment, optional final KDA and result. Only confirmed results affect future scoring, with small samples shrunk toward neutral. Manual and Demo cannot train. Allow correcting previous results when the API misses game end.

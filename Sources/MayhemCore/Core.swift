@@ -78,12 +78,16 @@ public struct Game {
     public private(set) var teams: Teams
     public let seconds: Double
     public private(set) var shop = Shop()
+    public private(set) var outcome: String?
+    public private(set) var kda: String?
+    private struct Score: Decodable { let kills, deaths, assists: Int? }
     private struct InventorySlot: Decodable {
         let itemID, slot: Int
         let displayName: String?
     }
     private struct Player: Decodable {
         let riotId, summonerName, championName, rawChampionName, team: String?
+        let scores: Score?
         let currentGold: Double?
         let items: [InventorySlot]?
         var equipment: [Int] {
@@ -95,6 +99,11 @@ public struct Game {
     private struct Payload: Decodable {
         let activePlayer: Player
         let allPlayers: [Player]
+        struct Events: Decodable {
+            struct Event: Decodable { let EventName, Result: String? }
+            let Events: [Event]?
+        }
+        let events: Events?
         let gameData: Clock
         struct Clock: Decodable { let gameTime: Double; let gameMode: String? }
     }
@@ -127,6 +136,13 @@ public struct Game {
         var game = try Game(teams: Teams(allies: padded(own), enemies: padded(other)), seconds: wire.gameData.gameTime)
         game.shop = Shop(gold: wire.activePlayer.currentGold.flatMap { (0..<10_000_000).contains($0) ? Int($0) : nil },
                          owned: rows[me].equipment, enemy: other.map { rows[$0].equipment })
+        if let e = wire.events?.Events?.last(where: { $0.EventName == "GameEnd" }), let result = e.Result {
+            if result == "Win" { game.outcome = "Win" }
+            if ["Lose","Loss"].contains(result) { game.outcome = "Loss" }
+        }
+        if let score = rows[me].scores, let k = score.kills, let d = score.deaths, let a = score.assists {
+            game.kda = "\(k)/\(d)/\(a)"
+        }
         return game
     }
 }

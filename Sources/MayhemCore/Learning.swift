@@ -80,3 +80,17 @@ public struct OfferHistory: Codable {
         try JSONEncoder().encode(self).write(to:url,options:.atomic)
     }
 }
+
+extension OfferHistory {
+    func opening(_ rarity:String,round:Int) -> Int {
+        events.filter { !$0.replacement && $0.round == round && $0.rarity == rarity }.count
+    }
+}
+
+extension Samples {
+    func prior(_ c: Champion,_ title:String) -> Double {
+        if weights[title] != nil || AugmentStats.table[c.id]?[title] != nil { return 1 }
+        if Shopper.manaless.contains(c.name) && ["Mind to Matter","Overflow","Blue Barrier"].contains(title) { return 0.10 }
+        return 0.8
+    }
+}

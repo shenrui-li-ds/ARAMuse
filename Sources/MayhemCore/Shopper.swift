@@ -150,7 +150,7 @@ public enum Shopper {
         }
     }
 
-    public static func plans(_ s: Session) -> Plans {
+    public static func plans(_ s: Session, strategy: StrategyPlan? = nil) -> Plans {
         guard let me = Catalog.shared.champion(s.teams.allies[0]) else {
             return Plans(active: nil, previews: [nil,nil,nil])
         }
@@ -258,6 +258,12 @@ public enum Shopper {
                     case "shred": boost(ap ? 6653 : 3153,"Anti-frontline")
                     default: break
                     }
+                }
+            }
+            if let p = strategy, p.build.possible(picks), p.status != "Pivot",
+               p.active || p.build.viable(picks) || ((p.pinned || p.risk == .highRoll) && p.build.missing(picks).count < p.build.groups.count) {
+                for (i,id) in p.build.items.enumerated() {
+                    add(id,245-i*24,p.build.name + " · Strategy target")
                 }
             }
             return plan(candidates,shop:s.shop,championID:me.id)

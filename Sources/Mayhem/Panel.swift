@@ -434,8 +434,8 @@ struct Panel: View {
     @ViewState private var showHelp = false
     var body: some View {
         let session = desk.state
-        let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory())
-        let plans = Shopper.plans(session)
+        let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory(),strategy:desk.strategy)
+        let plans = Shopper.plans(session,strategy:desk.strategy)
         VStack(alignment: .leading, spacing: 13) {
             header
             HStack(spacing: 16) {
@@ -446,6 +446,7 @@ struct Panel: View {
                     Label("Augments", systemImage: desk.layout.cards ? "chevron.down" : "chevron.right")
                 }
                 Spacer()
+                if !desk.layout.cards { StrategyView(desk:desk) }
                 if !desk.layout.cards && session.mode == .live {
                     Button {
                         desk.layout.cards = true
@@ -465,6 +466,7 @@ struct Panel: View {
                 strategy(report)
             }
             if desk.layout.cards {
+            StrategyView(desk:desk)
             HStack {
                 eyebrow("AUGMENTS")
                 if session.mode == .live {

@@ -39,12 +39,7 @@ struct OfferPool {
         sample = local
         let seen = hand.seen
         let pool = Catalog.shared.augments.filter { $0.rarity == rarity && !seen.contains($0.name) }
-        let prior = pool.map { a -> Double in
-            // A listing is weak evidence of eligibility. Grades and popularity are not drop rates.
-            if local.weights[a.name] != nil || AugmentStats.table[context.me.id]?[a.name] != nil { return 1 }
-            if Shopper.manaless.contains(context.me.name) && ["Mind to Matter","Overflow","Blue Barrier"].contains(a.name) { return 0.10 }
-            return 0.8
-        }
+        let prior = pool.map { local.prior(context.me,$0.name) }
         let mass = max(1,prior.reduce(0,+))
         entries = zip(pool,prior).map { a, weight in
             (context.rate(a).score, 50 * weight / mass + (local.weights[a.name] ?? 0))

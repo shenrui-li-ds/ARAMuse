@@ -21,6 +21,7 @@ public struct Comparison {
 }
 
 struct Matchup {
+    var strategy: StrategyPlan?
     let me: Champion
     let dive, poke, thick, noFront: Bool
     let plan, alternative: String
@@ -155,15 +156,20 @@ struct Matchup {
         if let pick = picks.first(where: { p in p != a.name && pairs.contains { $0.contains(p) && $0.contains(a.name) } }) {
             add(10,"Combines with " + pick)
         }
+        if let p = strategy {
+            let points = p.bonus(a.name)
+            if points != 0 { add(points,p.build.name + " · " + p.risk.rawValue) }
+        }
         if reasons.isEmpty { reasons.append("Overall tier only") }
         return Option(stats:stats, score: score, reasons: reasons)
     }
 }
 
 public enum Coach {
-    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop(), history: OfferHistory = OfferHistory()) -> Comparison {
+    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop(), history: OfferHistory = OfferHistory(), strategy: StrategyPlan? = nil) -> Comparison {
         let db = Catalog.shared
-        let context = Matchup(teams, picks: hand.picks, shop:shop)
+        var context = Matchup(teams, picks: hand.picks, shop:shop)
+        context?.strategy = strategy
         let options = hand.offers.map { title -> Option in
             guard let a = db.augment(title), let context else { return Option(stats:nil, score: 0, reasons: []) }
             return context.rate(a)

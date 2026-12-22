@@ -3,6 +3,72 @@ import SwiftUI
 import MayhemCore
 
 @MainActor final class Desk: ObservableObject {
+    private let strategyFile = URL.applicationSupportDirectory.appending(path:"Frostline/strategies.json")
+    private let logFile = URL.applicationSupportDirectory.appending(path:"Frostline/builds-" + Catalog.shared.version + ".json")
+    @Published private(set) var catalog = (try? Strategy.load()) ?? []
+    @Published private(set) var book = StrategyBook()
+    @Published private(set) var strategy: StrategyPlan?
+    @Published var risk = Risk.defaultMode { didSet { recalculate() } }
+    @Published var pin: String? { didSet { recalculate() } }
+    @Published var buildWarning: String?
+    private var writable = true
+    private var previousData: Data?
+    private var revisionBuild = 0
+
+    func openCatalog() {
+        NSWorkspace.shared.activateFileViewerSelecting([strategyFile])
+    }
+    func reloadCatalog() {
+        do {
+            try FileManager.default.createDirectory(at:strategyFile.deletingLastPathComponent(),withIntermediateDirectories:true)
+            if !FileManager.default.fileExists(atPath:strategyFile.path) {
+                try FileManager.default.copyItem(at:Strategy.bundled,to:strategyFile)
+            }
+            catalog = try Strategy.load(strategyFile)
+            buildWarning = nil
+            if let pin, !catalog.contains(where:{$0.id == pin}) { self.pin = nil }
+            recalculate()
+        } catch { buildWarning = error.localizedDescription }
+    }
+    func recalculate() {
+        revisionBuild += 1
+        let token = revisionBuild, s = state, list = catalog, mode = risk, selected = pin
+        let observations = s.mode == .live ? history : OfferHistory()
+        let results = s.mode == .live ? book : StrategyBook()
+        strategy = nil
+        guard !s.teams.allies[0].isEmpty else { return }
+        Task {
+            let result = await Task.detached(priority:.userInitiated) {
+                StrategyPlan.make(s,list,mode,selected,history:observations,book:results)
+            }.value
+            guard token == revisionBuild else { return }
+            strategy = result
+            recordGame()
+        }
+    }
+    func setResult(_ id: UUID, _ result:String?) {
+        guard let i = book.games.firstIndex(where:{$0.id == id}) else { return }
+        book.games[i].result = result
+        saveBook()
+        recalculate()
+    }
+    private func recordGame(_ snapshot:Game? = nil, offers:[String] = []) {
+        guard state.mode == .live, state.seconds != nil, let start = lastGameStart else { return }
+        var updated = book
+        updated.observe(state,start:start,plan:strategy,catalog:catalog,snapshot:snapshot,offers:offers)
+        book = updated
+        saveBook()
+    }
+    private func saveBook() {
+        guard writable else { return }
+        do {
+            let bytes = try JSONEncoder().encode(book)
+            if bytes != previousData {
+                try bytes.write(to:logFile,options:.atomic)
+                previousData = bytes
+            }
+        } catch { buildWarning = "Could not save build history" }
+    }
     private let historyURL = URL.applicationSupportDirectory.appending(path:"Frostline/offers-" + Catalog.shared.version + ".json")
     private(set) var history = OfferHistory()
     private var canSaveHistory = true
@@ -12,6 +78,7 @@ import MayhemCore
               let me = Catalog.shared.champion(state.teams.allies[0]),
               history.record(row,champion:me.id,start:lastGameStart ?? (Date().timeIntervalSince1970-seconds),
                              round:state.hand.picks.count+1), canSaveHistory else { return }
+        recordGame(offers:row)
         do { try history.save(historyURL); historyWarning = nil }
         catch { historyWarning = "Offer history could not be saved" }
     }
@@ -19,6 +86,12 @@ import MayhemCore
     private var foldTimer: Task<Void, Never>?
     @Published var state = Session() {
         didSet {
+            let reset = oldValue.mode != state.mode || oldValue.teams.allies.first != state.teams.allies.first ||
+                (state.seconds ?? 0) < (oldValue.seconds ?? 0) - 5
+            if reset { pin = nil }
+            if reset || oldValue.hand.picks != state.hand.picks || oldValue.hand.offers != state.hand.offers ||
+                oldValue.hand.spent != state.hand.spent || oldValue.hand.golden != state.hand.golden ||
+                oldValue.hand.seen != state.hand.seen { recalculate() }
             var next = layout
             next.update(from: oldValue, to: state)
             if next != layout { layout = next }
@@ -78,6 +151,11 @@ import MayhemCore
 
     private enum PollIssue: Error { case clockJump }
     func start() {
+        reloadCatalog()
+        if FileManager.default.fileExists(atPath:logFile.path) {
+            do { book = try JSONDecoder().decode(StrategyBook.self,from:Data(contentsOf:logFile)) }
+            catch { writable = false; buildWarning = "Build history unreadable · Keeping original file" }
+        }
         do { history = try OfferHistory.load(historyURL) }
         catch {
             canSaveHistory = false
@@ -104,6 +182,7 @@ import MayhemCore
                             }
                             lastGameStart = Date().timeIntervalSince1970 - game.seconds
                             state.update(game)
+                            recordGame(game)
                             status = "Connected"
                             reconnecting = false
                         }
@@ -150,6 +229,7 @@ import MayhemCore
         discardScan()
         layout = OverlayLayout()
         state.switchTo(next)
+        pin = nil
         stats = CaptureStats()
         foregroundChanged()
         status = "Looking for League…"
