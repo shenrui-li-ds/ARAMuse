@@ -58,7 +58,7 @@ After a confirmed row, two repeated, aligned known titles with one unchanged anc
 
 ## Stable settings menu
 
-All four opacity options must be directly selectable in the main menu with the current value marked. Live scan, gold and roster updates must not rebuild the menu.
+All five opacity options (40%, 55%, 70%, 85%, Off for fully opaque) must be directly selectable in the main menu with the current value marked. Live scan, gold and roster updates must not rebuild the menu.
 
 ## Hybrid item recommendations
 - Use patch-matched OP.GG ARAM Mayhem individual item and boot tables only. Preserve published pick rate, win rate and games for each champion and item. Never assign a combination or completed item rate to a component.

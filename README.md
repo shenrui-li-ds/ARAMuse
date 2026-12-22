@@ -22,7 +22,7 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 
 ## During a fight
 
-The Game Plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Game Plan** or **Augments** to toggle either section. Scanning continues while folded. Open **•••** and click a percentage directly under **Background opacity**. Choose from 55%, 70%, 85% (default), or 100%. Only the background changes.
+The Game Plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Game Plan** or **Augments** to toggle either section. Scanning continues while folded. Open **•••** and click an option directly under **Background opacity**. Choose from 40%, 55%, 70%, 85% (default), or **Off** (fully opaque). Only the background changes.
 
 <img src="docs/picked.png" width="420" alt="After a pick, ARAMuse shows the next purchase, build, inventory and recorded picks.">
 

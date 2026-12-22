@@ -440,8 +440,8 @@ private struct SettingsMenu: View, Equatable {
     var body: some View {
         Menu {
             Section("Background opacity") {
-                ForEach([55,70,85,100], id: \.self) { value in
-                    Button((opacity == value ? "✓ " : "") + String(value) + "%") { desk.opacity = value }
+                ForEach([40,55,70,85,100], id: \.self) { value in
+                    Button((opacity == value ? "✓ " : "") + (value == 100 ? "Off" : String(value) + "%")) { desk.opacity = value }
                 }
             }
             Divider()
