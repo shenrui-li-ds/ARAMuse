@@ -123,7 +123,10 @@ import MayhemCore
             }
         }
     }
-    @Published var opacity = UserDefaults.standard.object(forKey: "panelOpacity") as? Int ?? 85 {
+    @Published var opacity: Int = {
+        let value = UserDefaults.standard.integer(forKey: "panelOpacity")
+        return [40,55,70,85,100].contains(value) ? value : 85
+    }() {
         didSet { UserDefaults.standard.set(opacity, forKey: "panelOpacity") }
     }
     @Published var panelHeight: CGFloat = 944

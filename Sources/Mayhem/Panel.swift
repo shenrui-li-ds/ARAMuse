@@ -534,16 +534,23 @@ struct Panel: View {
             .padding(.horizontal, 18).padding(.vertical, 12)
             .frame(width: Self.contentWidth, height: desk.panelHeight, alignment: .topLeading)
             .background {
+                let shape = RoundedRectangle(cornerRadius: 19, style: .continuous)
                 ZStack {
                     ink
                     RadialGradient(colors: [mint.opacity(0.145), .clear], center: .topLeading, startRadius: 0, endRadius: 300)
                     RadialGradient(colors: [Color.indigo.opacity(0.14), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 330)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
-                .compositingGroup()
-                .shadow(color: .black.opacity(0.34), radius: 3, x: 0, y: 0)
+                .clipShape(shape)
                 .compositingGroup()
                 .opacity(Double(desk.opacity) / 100)
+                .background {
+                    // Cut out the caster so only the exterior shadow remains.
+                    shape.fill(.black)
+                        .shadow(color: .black.opacity(0.34), radius: 3)
+                        .overlay { shape.fill(.black).blendMode(.destinationOut) }
+                        .compositingGroup()
+                        .allowsHitTesting(false)
+                }
             }
             .padding(Self.shadowInset)
             .foregroundStyle(.white).preferredColorScheme(.dark).tint(mint)
