@@ -3,8 +3,32 @@ import SwiftUI
 import MayhemCore
 
 @MainActor final class Desk: ObservableObject {
-    @Published var state = Session()
-    @Published var compact = false
+    private var foldTimer: Task<Void, Never>?
+    @Published var state = Session() {
+        didSet {
+            var next = layout
+            next.update(from: oldValue, to: state)
+            if next != layout { layout = next }
+        }
+    }
+    @Published var layout = OverlayLayout() {
+        didSet {
+            if layout.height != oldValue.height { resize() }
+            if layout.pendingFold != oldValue.pendingFold {
+                foldTimer?.cancel()
+                if layout.pendingFold {
+                    foldTimer = Task { [weak self] in
+                        do { try await Task.sleep(for: .seconds(8)) } catch { return }
+                        self?.layout.finishReading()
+                    }
+                }
+            }
+        }
+    }
+    var compact: Bool { !layout.team }
+    @Published var opacity = UserDefaults.standard.object(forKey: "panelOpacity") as? Int ?? 85 {
+        didSet { UserDefaults.standard.set(opacity, forKey: "panelOpacity") }
+    }
     @Published var panelHeight: CGFloat = 944
     @Published var scanning = false
     @Published var request = ScanRequest()
@@ -90,6 +114,7 @@ import MayhemCore
     }
     func changeMode(_ next: Mode) {
         discardScan()
+        layout = OverlayLayout()
         state.switchTo(next)
         stats = CaptureStats()
         foregroundChanged()
@@ -108,6 +133,7 @@ import MayhemCore
     }
 
     func scan(file: URL? = nil) {
+        layout.cards = true
         if file == nil && needsAccess { grant(); return }
         guard !scanning else { return }
         guard state.mode != .demo else { issue = "Switch to Live or Manual to scan your cards."; return }

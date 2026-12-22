@@ -101,7 +101,7 @@ private struct ItemPreview: View {
                 ForEach(plan.path) { item in ItemIcon(item: item,size: 18) }
                 Text(first.name).lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 2)
-                Text("\(plan.remaining)g").monospacedDigit().foregroundStyle(gold)
+                Text("≈\(plan.remaining)g").monospacedDigit().foregroundStyle(gold)
             } else {
                 Text(plan.reason).lineLimit(1)
                 Spacer()
@@ -133,7 +133,7 @@ private struct BuildView: View {
                         HStack(spacing: 5) {
                             Text(next.name).font(.system(size: 15,weight: .bold)).lineLimit(1).minimumScaleFactor(0.76)
                             Spacer(minLength: 3)
-                            Text("\(plan.price)g").foregroundStyle(gold).monospacedDigit()
+                            Text("≈\(plan.price)g").foregroundStyle(gold).monospacedDigit()
                         }
                         let gap = plan.price - (shop.gold ?? 0)
                         HStack(spacing: 6) {
@@ -307,6 +307,25 @@ struct Panel: View {
         let plans = Shopper.plans(session)
         VStack(alignment: .leading, spacing: 13) {
             header
+            HStack(spacing: 16) {
+                Button { desk.layout.toggleTeam() } label: {
+                    Label("Team", systemImage: desk.layout.team ? "chevron.down" : "chevron.right")
+                }
+                Button { desk.layout.cards.toggle() } label: {
+                    Label("Augments", systemImage: desk.layout.cards ? "chevron.down" : "chevron.right")
+                }
+                Spacer()
+                if !desk.layout.cards && session.mode == .live {
+                    Button {
+                        desk.layout.cards = true
+                    } label: {
+                        Text(desk.needsAccess ? "Share display" : desk.issue != nil ? "Check capture" : desk.automatic ? "Auto-scan on" : "Scan paused")
+                            .foregroundStyle(desk.needsAccess || desk.issue != nil || !desk.automatic ? gold : frost)
+                    }
+                } else if desk.compact {
+                    Text(session.teams.allies[0]).foregroundStyle(frost)
+                }
+            }.foregroundStyle(mint).font(.system(size: 12,weight: .semibold))
             ScrollView {
             VStack(alignment:.leading,spacing: 12) {
             if !desk.compact {
@@ -314,6 +333,7 @@ struct Panel: View {
                 roster
                 strategy(report)
             }
+            if desk.layout.cards {
             HStack {
                 eyebrow("AUGMENTS")
                 if session.mode == .live {
@@ -340,10 +360,11 @@ struct Panel: View {
                     .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
                 .frame(height: 30)
+            }
             BuildView(desk: desk,plan:plans.active)
             }.padding(1)
             }.scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
-            actions
+            if desk.layout.cards { actions }
         }.font(.system(size: 12, weight: .medium)).buttonStyle(.plain)
             .padding(18)
             .frame(width: 420, height: desk.panelHeight, alignment: .topLeading)
@@ -352,7 +373,7 @@ struct Panel: View {
                     ink
                     RadialGradient(colors: [mint.opacity(0.145), .clear], center: .topLeading, startRadius: 0, endRadius: 300)
                     RadialGradient(colors: [Color.indigo.opacity(0.14), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 330)
-                }
+                }.compositingGroup().opacity(Double(desk.opacity) / 100)
             }
             .foregroundStyle(.white).preferredColorScheme(.dark).tint(mint)
     }
@@ -376,13 +397,17 @@ struct Panel: View {
             Button { showHelp.toggle() } label: { Image(systemName: "questionmark.circle") }
                 .popover(isPresented: $showHelp, arrowEdge: .bottom) { helpView }
             Button {
-                desk.compact.toggle()
-                desk.resize()
+                desk.layout.toggleTeam()
             } label: {
                 Image(systemName: desk.compact ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left")
             }.help("Toggle compact view")
             Button { desk.hide() } label: { Image(systemName: "minus") }.help("Hide panel  ⌃⌥F")
             Menu {
+                Menu("Background opacity") {
+                    ForEach([55,70,85,100], id: \.self) { value in
+                        Button((desk.opacity == value ? "✓ " : "") + String(value) + "%") { desk.opacity = value }
+                    }
+                }
                 Button(desk.automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
                 Button("Share game display") { desk.grant() }
                 Button("Choose League window") { desk.grant(display: false) }
@@ -496,7 +521,7 @@ struct Panel: View {
             Text("Live reads teams from the local game. Editing a portrait switches to Manual. Changing modes starts over.")
             Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
             Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
-            Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. Prices are estimates from Data Dragon.")
+            Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. ≈ uses Data Dragon recipes and owned components. Live gold comes from League.")
             Text("Fit blends OP.GG tier and pairings with role, matchup and past picks. Rerolls compare the slot to the remaining tier’s median fit. Actual eligibility and odds vary.")
             Text("Data Dragon \(db.version) · OP.GG Mayhem").foregroundStyle(frost)
             if desk.shortcutWarning { Text("A shortcut is busy. Use the menu bar or buttons.").foregroundStyle(gold) }

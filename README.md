@@ -14,6 +14,14 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 6. Each card previews up to three build targets if you pick it. The gold amount is the remaining cost of the first target after component credit. Hover for item names. **Next Buy** uses only recorded picks and shows a component or finished item, the price, and any gold still needed. In Demo, use a card’s **••• → Record pick & clear cards** to see the plan change.
 7. The header **•••** resets the session. In Live, a match clock reset, roster change or two consecutive failed refreshes also clear a previously connected game. Quit to stop background team refresh and release shortcuts.
 
+## During a fight
+
+The team plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Team** or **Augments** to toggle either section. Scanning continues while folded. Use **••• → Background opacity** for 55%, 70%, 85% (default), or 100%. Only the background changes.
+
+<img src="docs/picked.png" width="420" alt="After a pick, Frostline shows the next purchase, build, inventory and recorded picks.">
+
+The gold balance comes from the last live poll, rounded down. The ≈ symbol marks a calculated purchase price. Riot’s player items endpoint lists owned items. It does not quote the current checkout cost of a new purchase. Augment scores consider allied frontline, enemy dives, poke and durability. Item rules also account for a missing allied frontline on a full roster when suggesting protection for marksmen and mages.
+
 ## Data and limits
 
 - Live refreshes your gold, inventory and enemy equipment with the team data. Manual mode freezes any copied equipment. The bag shows occupied slots together, counting a stack once and ignoring trinkets. Unknown items take space but give no recipe credit.

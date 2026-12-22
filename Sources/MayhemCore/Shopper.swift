@@ -149,6 +149,8 @@ public enum Shopper {
             return Plans(active: nil, previews: [nil,nil,nil])
         }
         let style = Style.resolve(me)
+        let allies = s.teams.allies.compactMap(Catalog.shared.champion)
+        let noFront = allies.count == 5 && !allies.contains(where: \.front)
         let enemies = s.teams.enemies.compactMap(Catalog.shared.champion)
         let builds = s.shop.enemy.map { $0.compactMap(ShopItem.get) }
         func stacks(_ tag: String) -> Bool {
@@ -196,6 +198,9 @@ public enum Shopper {
             if healing { add(ap ? 3165 : style == .tank ? 3075 : style == .marksman ? 3033 : 6609,138,"Reduce enemy healing") }
             if health && style == .mage { add(6653,130,"Burn high-health enemies") }
             if health && style == .marksman { add(3153,130,"On-hit damage against high HP") }
+            if noFront && (style == .marksman || style == .mage) {
+                add(style == .marksman ? 6673 : 3157,126,"No allied frontline · Protect yourself")
+            }
             if dive && style == .mage { add(3157,129,"Stasis against divers") }
             if dive && style == .marksman { add(6673,129,"Shield against burst") }
             if magic && !physical { add(style == .tank ? 2504 : ap ? 3102 : 3156,121,"Enemy magic damage items") }

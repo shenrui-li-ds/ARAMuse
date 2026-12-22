@@ -49,3 +49,9 @@ After a confirmed row, two repeated, aligned known titles with one unchanged anc
 - Preview each offer independently by adding only that title to recorded picks. Show the resulting build direction and item path before choosing. An unpicked card never changes the active buy. A changed or recorded pick must immediately recompute the active plan.
 - Use versioned map 12 recipes and prices, credit each owned component once, skip completed or mutually exclusive purchases and respect six slots, including upgrades at full inventory. Show an affordable recipe step or how much to save. Use a fallback role build when no special augment interaction is known.
 - Show the current target, cost, build path, inventory and explanation in the expanded panel. Keep previews and next purchase visible in compact view. Constrain the panel to available screen height. Never buy or sell in League.
+
+## In-game overlay
+
+- Give a new live roster eight seconds to read before folding the team and strategy section. Respect manual reopening through subsequent polls. A recorded pick with no offers folds both sections. Reopen offers on a new row or manual scan, without disturbing the team section. Reset on mode or match changes.
+- Resize the actual window to match visible content. Leave both disclosure controls, purchase guidance and pick corrections accessible. Keep capture failures visible. Persist background opacity separately from text and icons.
+- Distinguish live gold from recipe costs. Without a frontline on a known five-player lineup, prefer a defensive option for fragile carries. Do not infer missing protection from an incomplete roster.

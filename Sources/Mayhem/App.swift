@@ -46,7 +46,8 @@ private final class FloatingPanel: NSPanel {
         if let index = CommandLine.arguments.firstIndex(of: "--preview"), CommandLine.arguments.count > index+1 {
             let path = CommandLine.arguments[index+1]
             if !CommandLine.arguments.contains("--empty") { desk.changeMode(.demo) }
-            desk.compact = CommandLine.arguments.contains("--compact")
+            if CommandLine.arguments.contains("--compact") { desk.layout.toggleTeam() }
+            if CommandLine.arguments.contains("--picked") { desk.state.hand.choose(0) }
             resize()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 host.layoutSubtreeIfNeeded()
@@ -101,7 +102,7 @@ private final class FloatingPanel: NSPanel {
     func resize() {
         let frame = panel.frame
         let limit = (panel.screen ?? NSScreen.main)?.visibleFrame.height ?? 944
-        let height: CGFloat = min(desk.compact ? 664 : 944, limit)
+        let height: CGFloat = min(desk.layout.height, limit)
         desk.panelHeight = height
         var rect = NSRect(x: frame.minX, y: frame.maxY-height, width: 420, height: height)
         if let screen = (panel.screen ?? NSScreen.main)?.visibleFrame {
