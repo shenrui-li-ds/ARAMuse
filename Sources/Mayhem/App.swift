@@ -30,7 +30,7 @@ private final class FloatingPanel: NSPanel {
         panel.isFloatingPanel = true
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
-        panel.isMovableByWindowBackground = true
+        panel.isMovableByWindowBackground = false
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true

@@ -158,6 +158,24 @@ private struct Offer: View {
     }
 }
 
+// SwiftUI's hosting view consumes clicks before background dragging can begin.
+// Give only the title area to AppKit, leaving the header buttons interactive.
+private struct TitleHandle: NSViewRepresentable {
+    final class Handle: NSView {
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+        override func resetCursorRects() { addCursorRect(bounds, cursor: .openHand) }
+        override func mouseDown(with event: NSEvent) {
+            window?.performDrag(with: event)
+        }
+    }
+    func makeNSView(context: Context) -> Handle {
+        let handle = Handle()
+        handle.toolTip = "Drag to move Frostline"
+        return handle
+    }
+    func updateNSView(_ view: Handle, context: Context) {}
+}
+
 struct Panel: View {
     @ObservedObject var desk: Desk
     @ViewState private var showHelp = false
@@ -214,11 +232,16 @@ struct Panel: View {
 
     var header: some View {
         HStack(spacing: 10) {
-            Image(systemName: "mountain.2.fill").font(.system(size: 23)).foregroundStyle(mint)
-            Text("Frostline").font(.system(size: 19, weight: .bold, design: .rounded))
-            Text(desk.compact ? desk.state.mode.rawValue.uppercased() : "MAYHEM")
-                .font(.system(size: 9, weight: .bold)).tracking(1.2).foregroundStyle(mint)
-            Spacer()
+            HStack(spacing: 10) {
+                Image(systemName: "mountain.2.fill").font(.system(size: 23)).foregroundStyle(mint)
+                Text("Frostline").font(.system(size: 19, weight: .bold, design: .rounded))
+                Text(desk.compact ? desk.state.mode.rawValue.uppercased() : "MAYHEM")
+                    .font(.system(size: 9, weight: .bold)).tracking(1.2).foregroundStyle(mint)
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.and.down.and.arrow.left.and.right")
+                    .font(.system(size: 11)).foregroundStyle(frost)
+            }
+            .overlay { TitleHandle().padding(.vertical, -10) }
             Button { showHelp.toggle() } label: { Image(systemName: "questionmark.circle") }
                 .popover(isPresented: $showHelp, arrowEdge: .bottom) { helpView }
             Button {
