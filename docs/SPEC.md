@@ -91,7 +91,7 @@ Keep the last valid roster, inventory, picks, capture selection and scan counter
 - Advise waiting when outnumbered, at risk of losing scaling or lacking information. Never treat death as mandatory. Allow optional validated timing objects in the user's existing JSON without overwriting edits.
 
 ## ARAMuse identity and Game Plan
-Use ARAMuse for the app, product, menus and help. Share one original mark across the app icon, overlay and monochrome status item. Keep the shipped preferences domain, panel autosave key and Application Support paths unchanged.
+Use ARAMuse for the app, product, menus and help. Share one original mark across the app icon, overlay and monochrome status item. Migrate the original preferences, panel position and support files once as described below.
 Game Plan should identify a build direction, an augment to take or seek, and the next spike using current rank, timer or net purchase cost. Distinguish offers from recorded picks, honor a pinned build and show a fallback if the plan becomes impossible. Stale game data must not produce a live buy call.
 
 ## Header controls
@@ -103,3 +103,6 @@ A display chosen before a game stays in memory across consecutive matches. Stop 
 
 ## Compact control and panel edge
 The diagonal arrows collapse both Game Plan and Augments from any expanded or partial layout. When both are folded, the arrows reopen both. Manual changes cancel any queued roster fold. Keep the individual disclosures and new-offer reopening independent. Use a short, soft outer shadow centered on all four sides with transparent margins and no system shadow or perimeter stroke. Shadow strength must stay fixed across all background opacity settings without affecting interior opacity.
+
+## ARAMuse migration and first launch
+Before initializing the live app, copy and verify all legacy support files and import missing preferences into local.aramhelper.ARAMuse, mapping the window frame to ARAMusePanel. Keep the originals intact. Never replace conflicting files or rerun a completed migration. Stop startup on verification failure. Request missing Screen Recording access once before gameplay, never during a running match or preview. Keep the display picker available independently.

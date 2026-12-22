@@ -449,6 +449,11 @@ private struct SettingsMenu: View, Equatable {
             if !needsAccess { Button("Stop sharing") { desk.stopSharing() } }
             Button("Share game display") { desk.grant() }
             Button("Choose League window") { desk.grant(display: false) }
+            Button("Screen Recording settings…") {
+                if let url = URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
             Button("Restart ARAMuse") { desk.restart() }
             Button("Reset session") { desk.changeMode(desk.state.mode) }
             Button("Quit ARAMuse") { NSApp.terminate(nil) }

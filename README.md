@@ -4,11 +4,17 @@
 
 **Game Plan** suggests a build style, an augment to favor or watch for, and the next purchase or cooldown breakpoint. Open **Tactics** for matchup advice. **Timing** stays visible when Game Plan folds.
 
-Upgrading from Frostline keeps the same macOS preferences, panel position key and data directory (`~/Library/Application Support/Frostline/`). Your strategy edits and patch-specific learning files stay in place.
-
 Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a build and timing plan, matchup tactics and three augment comparisons with item previews and a shopping plan. Use **Demo** to simulate rerolls without League or permissions.
 
 <img src="docs/demo.png" width="420" alt="The demo ranks Critical Rhythm for Jinx and compares a reroll of Tank Engine.">
+
+## First launch and upgrades
+
+Quit the previous build and open `dist/ARAMuse.app` before queuing. ARAMuse uses `local.aramhelper.ARAMuse` for its macOS identity and preferences. On the first normal launch it imports missing preferences, maps the panel position to `ARAMusePanel`, and copies the contents of `~/Library/Application Support/Frostline/` to `~/Library/Application Support/ARAMuse/`. This includes edited strategies, backups and learning history for every patch. The originals remain as backups. After verification, a completion flag prevents later launches from restoring old data over new changes.
+
+If a file conflicts or verification fails, startup stops. Back up both folders and move the conflicting destination file aside before retrying. After migration, edit only the ARAMuse copy.
+
+On the first launch with League gameplay closed, ARAMuse requests Screen Recording access if needed. Approve **ARAMuse** in **System Settings → Privacy & Security → Screen & System Audio Recording** and quit and reopen if macOS asks. The old Frostline permission does not transfer. To revisit this later, use **••• → Screen Recording settings…**. Automatic setup runs once. You can also use the display picker without granting system-wide access.
 
 ## Use in a match
 
@@ -120,7 +126,7 @@ Riot's exact draw weights are unknown. The starting model uses presence in OP.GG
 
 Confidence describes evidence volume, not prediction accuracy. Low means fewer than 30 recorded replacement cards for that champion, rarity and round. Medium starts at 30 and High at 200. Round is inferred from recorded picks. Missed scans, missed picks and OCR errors can affect learning.
 
-Live mode saves one observation per distinct confirmed title per match, including rejected cards. The patch-specific file in `~/Library/Application Support/Frostline/` contains champion IDs, augment titles, rarity, round, replacement flags and the latest estimated match start for deduplication. It contains no player names or screenshots. Manual entries, imports and Demo do not train it. Quit ARAMuse and remove the relevant offers file to clear history.
+Live mode saves one observation per distinct confirmed title per match, including rejected cards. The patch-specific file in `~/Library/Application Support/ARAMuse/` contains champion IDs, augment titles, rarity, round, replacement flags and the latest estimated match start for deduplication. It contains no player names or screenshots. Manual entries, imports and Demo do not train it. Quit ARAMuse and remove the relevant offers file to clear history.
 
 ## Build strategies
 
@@ -130,11 +136,11 @@ Click **Adaptive** above the cards, or next to Augments when folded. Select a ri
 - For a quick trial, choose Manual, set Miss Fortune first, pin Make It Rain, then enter Vulnerability and Magic Missile in successive rounds. Record each through its card menu. The E path favors Blackfire Torch. Taking Back To Basics disables R.
 - The 23 curated templates include local adaptations of [ARAM Pick combos](https://arampick.com/en/guides/augment-combos/), [Miss Fortune E poke](https://talk.op.gg/s/lol/champion-builds/7243510), [Marksmage](https://arammayhem.com/augments/marksmage/), [Bread And Butter](https://arammayhem.com/augments/bread-and-butter/), [Locke](https://arammayhem.com/build/locke/) and the supplied Ashe and Karthus examples. They cover 173 champions. Another 142 experimental trios use [26.23 champion pairings](https://www.arammayhem.net/augment-combos/) mapped to current catalog names. No historical highlight win rates enter the planner. These trios require a pin outside High Roll.
 - Simulation uses four ordinary selections. It holds one useful visible card, tries remaining eligible rerolls, then takes one card. It excludes seen cards, respects spent and marked golden rolls, and samples three future offers per round with one reroll per slot. The future rarity mix uses local opening counts for each round with 12 starting observations per rarity. Champion weights follow the reroll model. The simulator runs 800 reproducible trials pursuing the selected strategy. Ideal means the first choice in each group and all optional cards. Results are approximate, including 0 observed. Special extra choices, transmutations, future golden rolls, unobserved game restrictions and fight execution are outside the model.
-- **History** stores live attempts, risk, observed offers, picks, inventory changes, viability time, pivots, last KDA and available end results in a patch-specific builds file under ~/Library/Application Support/Frostline. No summoner IDs or images are included. If League closes before GameEnd arrives, leave Unknown or choose Win or Loss. Only labeled games contribute to a bounded adjustment per champion and strategy. Each attempt with a win contributes +1 and each loss −1 to a sum scaled by 8 divided by labeled attempts plus 12 and rounded. Several attempts may share one match outcome. This is a preference adjustment, not causal evidence. Demo and Manual are excluded.
+- **History** stores live attempts, risk, observed offers, picks, inventory changes, viability time, pivots, last KDA and available end results in a patch-specific builds file under ~/Library/Application Support/ARAMuse. No summoner IDs or images are included. If League closes before GameEnd arrives, leave Unknown or choose Win or Loss. Only labeled games contribute to a bounded adjustment per champion and strategy. Each attempt with a win contributes +1 and each loss −1 to a sum scaled by 8 divided by labeled attempts plus 12 and rounded. Several attempts may share one match outcome. This is a preference adjustment, not causal evidence. Demo and Manual are excluded.
 
 ### Editing builds
 
-Use **Show JSON in Finder** to reveal ~/Library/Application Support/Frostline/strategies.json. Edit the local copy, save, then click **Reload catalog**. The app copies the [bundled starter file](Sources/MayhemCore/Resources/strategies.json) only when absent. Invalid changes leave the last valid catalog active.
+Use **Show JSON in Finder** to reveal ~/Library/Application Support/ARAMuse/strategies.json. Edit the local copy, save, then click **Reload catalog**. The app copies the [bundled starter file](Sources/MayhemCore/Resources/strategies.json) only when absent. Invalid changes leave the last valid catalog active.
 
 Each entry needs a unique stable id, name, champion names, groups of interchangeable cards, extras, avoid, items, fallback and source. The optional loop field describes repeated actions. Use exact catalog names and numeric item IDs. Empty items keep the normal planner. A lab- prefix marks experimental entries. The first card per group and all extras must fit four slots. Avoid renaming IDs when tuning builds because history uses them.
 

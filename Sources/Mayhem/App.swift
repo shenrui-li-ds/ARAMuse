@@ -15,6 +15,17 @@ private final class FloatingPanel: NSPanel {
 
     static func main() {
         let app = NSApplication.shared
+        if !CommandLine.arguments.contains("--preview") {
+            let defaults = UserDefaults.standard
+            do {
+                try Migration.run(root: .applicationSupportDirectory,
+                    legacy: defaults.persistentDomain(forName:"local.aramhelper.Frostline") ?? [:],
+                    defaults: defaults)
+            } catch {
+                NSAlert(error:error).runModal()
+                return
+            }
+        }
         let delegate = Application()
         app.delegate = delegate
         app.setActivationPolicy(.accessory)
@@ -39,7 +50,9 @@ private final class FloatingPanel: NSPanel {
         panel.contentView = host
         panel.setContentSize(NSSize(width: Panel.windowWidth, height: 944))
         panel.center()
-        panel.setFrameAutosaveName("FrostlinePanel")
+        if !CommandLine.arguments.contains("--preview") {
+            panel.setFrameAutosaveName("ARAMusePanel")
+        }
         desk.resize = { [weak self] in self?.resize() }
         desk.hide = { [weak self] in self?.panel.orderOut(nil) }
         desk.restart = { [weak self] in self?.restart() }
@@ -85,6 +98,14 @@ private final class FloatingPanel: NSPanel {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(500))
                 self?.updatePanelLevel()
+            }
+        }
+        let defaults = UserDefaults.standard
+        if !defaults.bool(forKey:"screenRecordingSetupV1"),
+           NSRunningApplication.runningApplications(withBundleIdentifier: Capture.gameID).isEmpty {
+            defaults.set(true,forKey:"screenRecordingSetupV1")
+            if !CGPreflightScreenCaptureAccess() {
+                _ = CGRequestScreenCaptureAccess()
             }
         }
         desk.start()

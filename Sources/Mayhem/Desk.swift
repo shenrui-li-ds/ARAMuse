@@ -15,8 +15,8 @@ import MayhemCore
         if let targetAH { rule.targetHaste = targetAH; rule.targetSeconds = nil }
         return rule
     }
-    private let strategyFile = URL.applicationSupportDirectory.appending(path:"Frostline/strategies.json")
-    private let logFile = URL.applicationSupportDirectory.appending(path:"Frostline/builds-" + Catalog.shared.version + ".json")
+    private let strategyFile = URL.applicationSupportDirectory.appending(path:"ARAMuse/strategies.json")
+    private let logFile = URL.applicationSupportDirectory.appending(path:"ARAMuse/builds-" + Catalog.shared.version + ".json")
     @Published private(set) var catalog = (try? Strategy.load()) ?? []
     @Published private(set) var book = StrategyBook()
     @Published private(set) var strategy: StrategyPlan?
@@ -81,7 +81,7 @@ import MayhemCore
             }
         } catch { buildWarning = "Could not save build history" }
     }
-    private let historyURL = URL.applicationSupportDirectory.appending(path:"Frostline/offers-" + Catalog.shared.version + ".json")
+    private let historyURL = URL.applicationSupportDirectory.appending(path:"ARAMuse/offers-" + Catalog.shared.version + ".json")
     private(set) var history = OfferHistory()
     private var canSaveHistory = true
     @Published var historyWarning: String?

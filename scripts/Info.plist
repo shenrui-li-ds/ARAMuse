@@ -3,7 +3,7 @@
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>ARAMuse</string>
 <key>CFBundleDisplayName</key><string>ARAMuse</string>
-<key>CFBundleIdentifier</key><string>local.aramhelper.Frostline</string>
+<key>CFBundleIdentifier</key><string>local.aramhelper.ARAMuse</string>
 <key>CFBundleExecutable</key><string>ARAMuse</string>
 <key>CFBundleIconFile</key><string>ARAMuse.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
@@ -12,5 +12,5 @@
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
-<key>NSScreenCaptureUsageDescription</key><string>Read the three visible augment cards in the League game window when you request a scan.</string>
+<key>NSScreenCaptureUsageDescription</key><string>Recognize visible League augment cards locally during automatic or requested scans.</string>
 </dict></plist>
