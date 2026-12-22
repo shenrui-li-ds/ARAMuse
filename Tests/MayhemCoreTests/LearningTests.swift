@@ -7,8 +7,9 @@ import Testing
     teams.allies[0] = "Soraka"
     let advice = Coach.compare(teams,Round(["First-Aid Kit","Spirit Bomb","Steel Your Heart"]))
     let why = advice.options[0].reasons.joined()
-    #expect(why.contains("METAsrc"))
-    #expect(why.contains("Mobalytics"))
+    let grades = Rankings.grades["Soraka"]
+    #expect(why.contains("METAsrc") == (grades?["meta"]?["First-Aid Kit"] != nil))
+    #expect(why.contains("Mobalytics") == (grades?["mob"]?["First-Aid Kit"] != nil))
     #expect(advice.options[1].score > advice.options[2].score)
 }
 

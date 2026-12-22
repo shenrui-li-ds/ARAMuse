@@ -41,12 +41,11 @@ The gold balance comes from the last live poll, rounded down. The ≈ symbol mar
 
 - **Live** uses [Riot’s Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api) at `https://127.0.0.1:2999/liveclientdata/allgamedata`. The app pins [Riot’s local CA](https://static.developer.riotgames.com/docs/lol/riotgames.pem) for this connection, refuses redirects and keeps team data in memory. No keys, login or external model server are needed. Use this mode only for Mayhem. Custom KIWI games may have empty team slots, including solo practice. Other five-versus-five modes may also return valid rosters.
 - Display sharing grants access to the chosen display. ARAMuse requests its central 58% by height while League is foreground and matches the full display bounds. Other overlays in that band may be visible. The display path discards a frame if focus changes during capture. The separate window path targets League windows. Vision processes text locally. The app does not store frames or clicks or transmit screen data. While a card row is visible, left clicks are compared to its three regions. Quit to stop capture.
-- The bundled snapshot contains 173 champions and 259 named augments. [Data Dragon 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json) supplies roles, range and portraits. [OP.GG Mayhem](https://op.gg/lol/modes/aram-mayhem) supplies tiers and featured champion pairings. Unnamed entries were omitted. Patches may change names, pool eligibility and balance. The offline catalog does not auto-update.
-- **Card Why?** explains the fit score. Overall tier sets the base. OP.GG champion tier and popularity, role fit, featured pairings, teams, gear, and recorded picks adjust it. Champion evidence is available for 24,144 pairings in the patch 16.24 [Mayhem augment snapshot](https://op.gg/lol/modes/aram-mayhem/trundle/augments). Popularity is the source's raw score. Missing or zero-popularity entries fall back to general rules. See [Coach.swift](Sources/MayhemCore/Coach.swift) for the weights and supported synergies.
-- Reroll percentages model weighted draws among unseen entries of the target rarity. Golden rolls advance one rarity. The inline percentage estimates a strict improvement to that slot. Why? also shows the chance to beat the current best. Advice keeps the best offer and suggests a roll only above 55% modeled improvement with a possible winner.
+- The bundled snapshot contains 173 champions and 259 named augments. [Data Dragon 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json) supplies roles, range and portraits. [OP.GG Mayhem](https://op.gg/lol/modes/aram-mayhem) supplies tiers and featured champion pairings. Unnamed entries were omitted. Patches may change names, pool eligibility and balance. The [patch updater](docs/GUIDES.md) checks Riot and stages new snapshots separately from the running app.
+- **Card Why?** explains the fit score. Overall tier sets the base. OP.GG champion tier and popularity, role fit, featured pairings, teams, gear, and recorded picks adjust it. Champion evidence is available for 23,936 pairings in the patch 16.24 [Mayhem augment snapshot](https://op.gg/lol/modes/aram-mayhem/trundle/augments). Popularity is the source's raw score. Missing entries fall back to the other signals. See [Coach.swift](Sources/MayhemCore/Coach.swift) for the weights and supported synergies.
+- Reroll percentages model weighted draws among unseen entries of the target rarity. Golden rolls advance one rarity. The inline percentage estimates a strict improvement to that slot. Why? also shows the chance to beat your best offer and the expected gain in fit points. Hold the best card. The suggested slot maximizes the average improvement over that card across possible replacements. Zero expected gain means hold.
 - **Build · Why?** shows up to six upcoming purchases subject to slots, owned parts and compatibility. Three stay visible inline. Inventory updates recompute the order. No items are sold automatically.
-- To refresh champion scores save each English OP.GG /lol/modes/aram-mayhem/<lowercase champion ID>/augments page as <lowercase champion ID>.html, then run `node scripts/augment-stats.mjs DIRECTORY` before testing and rebuilding.
-- This version does not estimate hidden economy, win odds or cooldowns. No LLM is used. It offers alternatives and leaves game actions to you. Review [Riot’s game integrity guidance](https://developer.riotgames.com/docs/lol#game-integrity) before use. This personal project is unaffiliated with Riot Games and OP.GG. League of Legends and champion imagery belong to Riot Games.
+- This version estimates cooldowns but cannot see hidden economy or forecast a match outcome. No LLM is used. It offers alternatives and leaves game actions to you. Review [Riot’s game integrity guidance](https://developer.riotgames.com/docs/lol#game-integrity) before use. This personal project is unaffiliated with Riot Games and OP.GG. League of Legends and champion imagery belong to Riot Games.
 
 ## Build and verify
 
@@ -71,22 +70,16 @@ The [spec](docs/SPEC.md) describes acceptance criteria. Tests cover team orderin
 
 ## Refresh the offline catalog
 
-Node.js is only used by the maintainer import script. Verify the OP.GG page and Data Dragon cover the same patch. Inspect the diff and run tests after import. If either source changes format, update the importer before rebuilding.
+Run from the repo root with Node.js, curl and Swift installed. These are maintainer commands. The installed app works without Node.js.
 
 ```sh
-work="$(mktemp -d)"
-version=16.24.1
-curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/data/en_US/champion.json" -o "$work/may-champs.json"
-curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/img/sprite/champion[0-5].png" -o "$work/may-sprite#1.png"
-curl -fsSL https://op.gg/lol/modes/aram-mayhem -o "$work/may-op.html"
-node scripts/catalog.mjs "$work"
-curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/data/en_US/item.json" -o "$work/may-items.json"
-curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/img/sprite/item[0-8].png" -o "$work/may-item#1.png"
-node scripts/items.mjs "$work"
-git diff --stat
-swift test
+node scripts/update.mjs                  # Compare bundled and Riot versions
+node scripts/update.mjs --refresh        # Stage and test, leaving the bundle alone
+node scripts/update.mjs --refresh --apply  # Revalidate, back up and replace source resources
 ./scripts/build.sh
 ```
+
+See [source coverage and update instructions](docs/GUIDES.md) for rejection reports, optional scheduling, grade imports and attribution. Restart ARAMuse between matches after rebuilding.
 
 ## One display selection across games
 
@@ -116,7 +109,7 @@ Click **Why?** under a preview or Next Buy for each target’s reasoning, pick r
 
 Ranking starts with role and champion rules and includes commonly observed items (10+ games and at least 10% pick rate for eligible additional candidates). It adjusts for augment interactions, team threats and inventory. The statistical score adds up to 20 points for popularity and ±10 for win rate relative to 50%, weighted by games divided by games plus 40. These weights are heuristics. Missing entries contribute zero. Explicit compatibility and inventory checks take precedence.
 
-To refresh, save each English OP.GG page from /lol/modes/aram-mayhem/<lowercase champion ID>/items as <lowercase champion ID>.items in one directory. Run `node scripts/mayhem-stats.mjs DIRECTORY` after refreshing the catalog. Inspect coverage and update snapshot-specific checks when the patch changes. The importer ignores starter bundles and build combinations. Run Swift tests and rebuild. The app never fetches public stats during a match.
+The updater imports individual items and boots separately. Optional online core builds display their own set-level figures in Adaptive.
 
 ## Champion rankings and learned offers
 
@@ -130,13 +123,15 @@ Live mode saves one observation per distinct confirmed title per match, includin
 
 ## Build strategies
 
-Click **Adaptive** above the cards, or next to Augments when folded. Select a risk setting and optionally pin a build. Consistent mostly rewards completed combinations. Adaptive follows your recorded picks and visible opportunities. High Roll adds more weight to missing pieces and considers experimental trios. A pin locks the strategy being evaluated for that champion. Switches of champion, mode or match clear it. Unpin to resume detection. The app starts in Adaptive.
+Click **Adaptive** above the cards, or next to Augments when folded. Select a risk setting and optionally pin a build. Consistent mostly rewards completed combinations. Adaptive follows your recorded picks and visible opportunities. High Roll gives missing pieces and longer combos more weight. A pin locks the strategy being evaluated for that champion. Switches of champion, mode or match clear it. Unpin to resume detection. The app starts in Adaptive.
 
+- **Build paths** shows 347 paths for 173 champions across ten build types. Pin one to prioritize its shopping list and warnings, independently of a card strategy. For example, switch Aatrox between Drain and Tanky and open **Why?** on Glass Cannon. The penalty follows the path. Adaptive compares up to three card strategies and shows alternatives in the same popover.
+- **Check online** is optional. Select a champion, click **Adaptive → Check online** and wait for the returned date. Only the champion ID is sent as game data to [ARAMMayhem’s read-only service](https://arammayhem.com/use-with-ai/). The planner can use validated combos for this session. Core win and pick rates describe a whole item set. No key, bridge, LLM or connection is needed for offline play.
 - **Watch** means a build is available but the shopping plan stays flexible. **Pursue** favors the build. **Ready** means one card from every required group is recorded. **Pivot** indicates a conflict, too few remaining slots or no successful simulations. A pivot removes the strategy bonus. None of these states establishes an infinite loop. Mana, cooldowns, stacks and access to targets still matter.
 - For a quick trial, choose Manual, set Miss Fortune first, pin Make It Rain, then enter Vulnerability and Magic Missile in successive rounds. Record each through its card menu. The E path favors Blackfire Torch. Taking Back To Basics disables R.
-- The 23 curated templates include local adaptations of [ARAM Pick combos](https://arampick.com/en/guides/augment-combos/), [Miss Fortune E poke](https://talk.op.gg/s/lol/champion-builds/7243510), [Marksmage](https://arammayhem.com/augments/marksmage/), [Bread And Butter](https://arammayhem.com/augments/bread-and-butter/), [Locke](https://arammayhem.com/build/locke/) and the supplied Ashe and Karthus examples. They cover 173 champions. Another 142 experimental trios use [26.23 champion pairings](https://www.arammayhem.net/augment-combos/) mapped to current catalog names. No historical highlight win rates enter the planner. These trios require a pin outside High Roll.
+- The 23 curated templates include local adaptations of [ARAM Pick combos](https://arampick.com/en/guides/augment-combos/), [Miss Fortune E poke](https://talk.op.gg/s/lol/champion-builds/7243510), [Marksmage](https://arammayhem.com/augments/marksmage/), [Bread And Butter](https://arammayhem.com/augments/bread-and-butter/), [Locke](https://arammayhem.com/build/locke/) and the supplied Ashe and Karthus examples. They cover 173 champions. The 26.24 snapshot adds 155 validated multi-card community templates across 91 champions and 260 single-card signals. The previous 26.23 trial rows are retired. [Data: arammayhem.com](https://arammayhem.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered and mapped to local IDs.
 - Simulation uses four ordinary selections. It holds one useful visible card, tries remaining eligible rerolls, then takes one card. It excludes seen cards, respects spent and marked golden rolls, and samples three future offers per round with one reroll per slot. The future rarity mix uses local opening counts for each round with 12 starting observations per rarity. Champion weights follow the reroll model. The simulator runs 800 reproducible trials pursuing the selected strategy. Ideal means the first choice in each group and all optional cards. Results are approximate, including 0 observed. Special extra choices, transmutations, future golden rolls, unobserved game restrictions and fight execution are outside the model.
-- **History** stores live attempts, risk, observed offers, picks, inventory changes, viability time, pivots, last KDA and available end results in a patch-specific builds file under ~/Library/Application Support/ARAMuse. No summoner IDs or images are included. If League closes before GameEnd arrives, leave Unknown or choose Win or Loss. Only labeled games contribute to a bounded adjustment per champion and strategy. Each attempt with a win contributes +1 and each loss −1 to a sum scaled by 8 divided by labeled attempts plus 12 and rounded. Several attempts may share one match outcome. This is a preference adjustment, not causal evidence. Demo and Manual are excluded.
+- **History** stores live attempts, risk, observed offers, picks, inventory changes, viability time, pivots, last KDA and available end results in a patch-specific builds file under ~/Library/Application Support/ARAMuse. No summoner IDs or images are included. If League closes before GameEnd arrives, leave Unknown or choose Win or Loss. Only labeled games contribute to a bounded adjustment per champion and strategy. The planner separately weighs completed and incomplete results according to simulated completion odds. Pair estimates additionally compare both cards against each card alone and neither. See [learning safeguards](docs/GUIDES.md). Several attempts may share one match outcome. This is a preference adjustment, not causal evidence. Demo and Manual are excluded.
 
 ### Editing builds
 

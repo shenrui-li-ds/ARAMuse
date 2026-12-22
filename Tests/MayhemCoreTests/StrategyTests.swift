@@ -4,7 +4,7 @@ import Testing
 
 @Test func catalogAndRisk() throws {
     let all = try Strategy.load()
-    #expect(all.count >= 150)
+    #expect(GuideData.merged(all).count >= 150)
     #expect(Risk.defaultMode == .adaptive)
     let rain = try #require(all.first { $0.id == "rain" })
     #expect(rain.champions.contains("Miss Fortune"))

@@ -303,6 +303,7 @@ private struct CardEvidence: View {
                     Text(odds.rarity + " reroll · " + String(odds.total) + " unseen cards").bold()
                     Text("Improve this slot  ≈" + odds.percent(odds.improveRate))
                     Text("Beat the best offer  ≈" + odds.percent(odds.bestRate))
+                    Text(String(format:"Expected gain over best · +%.2f fit points",odds.expectedGain))
                     Text("Confidence · " + odds.confidence).foregroundStyle(odds.confidence == "Low" ? gold : mint)
                     Text("\(odds.samples) local offers for this champion and rarity · \(odds.matching) rerolls in this round")
                     Text("Champion listings and local offers weight unseen cards. Confidence reflects matching reroll volume. Actual eligibility and draw weights are unknown.")
@@ -366,7 +367,7 @@ private struct Offer: View {
             if let item {
                 VStack(alignment: .trailing, spacing: 3) {
                     if ranking {
-                        Text(best ? "Top fit" : roll ? "Reroll?" : option.fit)
+                        Text(option.reasons.contains(where:{ $0.contains(" trap · ") }) ? "⚠ Trap" : best ? "Top fit" : roll ? "Reroll?" : option.fit)
                             .font(.system(size: 11, weight: .bold)).foregroundStyle(accent)
                     }
                     if ranking {
@@ -470,8 +471,8 @@ struct Panel: View {
     @ViewState private var tactics = false
     var body: some View {
         let session = desk.state
-        let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory(),strategy:desk.strategy)
-        let plans = Shopper.plans(session,strategy:desk.strategy)
+        let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory(),strategy:desk.strategy,route:desk.route,level:session.combat.level,learned:desk.learned)
+        let plans = Shopper.plans(session,strategy:desk.strategy,route:desk.route)
         VStack(alignment: .leading, spacing: 5) {
             header
             HStack(spacing: 6) {
@@ -635,7 +636,7 @@ struct Panel: View {
     }
 
     func gamePlan(_ report: Comparison,_ shopping:ShoppingPlan?) -> some View {
-        let guide = GamePlan(desk.state,desk.strategy,report,shopping,stale:desk.reconnecting, rule:desk.timingRule,catalog:desk.catalog)
+        let guide = GamePlan(desk.state,desk.strategy,report,shopping,stale:desk.reconnecting, rule:desk.timingRule,catalog:desk.catalog,fit:desk.directions.first)
         return VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "scope").foregroundStyle(mint)
@@ -654,7 +655,7 @@ struct Panel: View {
                         }
                 }
             }
-            Text(guide.style).font(.system(size:15,weight:.bold))
+            Text(guide.style).font(.system(size:15,weight:.bold)).lineLimit(1).minimumScaleFactor(0.8)
             Text(guide.action).foregroundStyle(frost).lineLimit(2).help(guide.action)
             Label(guide.spike,systemImage:"bolt.fill").foregroundStyle(gold).lineLimit(2).help(guide.spike)
         }.padding(13).frame(maxWidth: .infinity, minHeight: 111, alignment: .topLeading)

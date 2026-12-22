@@ -90,8 +90,8 @@ public enum Shopper {
         return credit
     }
 
-    static func purchase(_ id:Int,_ bag:[Int]) -> (cost:Int,used:[Int])? {
-        guard compatible(id,with:bag), ShopItem.get(id)?.buy == true else { return nil }
+    static func purchase(_ id:Int,_ bag:[Int], hydra:Bool = false) -> (cost:Int,used:[Int])? {
+        guard compatible(id,with:bag,hydra:hydra), ShopItem.get(id)?.buy == true else { return nil }
         var leftovers = bag, steps = [Step]()
         _ = recipe(id,owned:&leftovers,steps:&steps)
         guard leftovers.count < 6, let step = steps.last else { return nil }
@@ -111,10 +111,12 @@ public enum Shopper {
         [3078,3100,6662,2510], [3006,3008,3009,3020,3047,3111,3158],
         [3084,223084], [3089,228002], [3157,228002], [3074,226668]
     ]
-    private static func compatible(_ id: Int, with bag: [Int]) -> Bool {
+    private static func compatible(_ id: Int, with bag: [Int], hydra:Bool = false) -> Bool {
         if bag.contains(id) { return false }
         if ShopItem.get(id)?.tags.contains("Boots") == true &&
             bag.contains(where: { $0 != 1001 && ShopItem.get($0)?.tags.contains("Boots") == true }) { return false }
+        for q in Quest.recipes.values where bag.contains(q.reward) && q.parts.contains(id) { return false }
+        if hydra && [3074,6698,3748].contains(id) && !bag.contains(6631) { return true }
         return !groups.contains { $0.contains(id) && !$0.isDisjoint(with: bag) }
     }
 
@@ -159,7 +161,7 @@ public enum Shopper {
         }
     }
 
-    public static func plans(_ s: Session, strategy: StrategyPlan? = nil) -> Plans {
+    public static func plans(_ s: Session, strategy: StrategyPlan? = nil, route:String? = nil) -> Plans {
         guard let me = Catalog.shared.champion(s.teams.allies[0]) else {
             return Plans(active: nil, previews: [nil,nil,nil])
         }
@@ -179,11 +181,15 @@ public enum Shopper {
         let ap = style == .mage || style == .support
         let noMana = Self.manaless.contains(me.name)
         func make(_ extra: String?) -> ShoppingPlan {
+            let picks = s.hand.picks + (extra.map { [$0] } ?? [])
+            let hydra = picks.contains("Ultra Hydra")
+            let fit = RouteFit.rank(s.teams,picks,s.shop,pin:route,strategy:strategy).first
             var candidates = [Int:(Int,String)]()
             func add(_ id: Int,_ score: Int,_ reason: String) {
                 guard let item = ShopItem.get(id), item.buy, item.cost > 0,
-                      compatible(id,with:s.shop.owned), score > (candidates[id]?.0 ?? 0) else { return }
+                      compatible(id,with:s.shop.owned,hydra:hydra), score > (candidates[id]?.0 ?? 0) else { return }
                 if id == 6673 && style != .marksman { return }
+                if id == 123430 && !picks.contains(where: { ["Jeweled Gauntlet","Vulnerability","Jeweled Bracelet"].contains($0) }) { return }
                 if noMana && item.tags.contains("Mana") { return }
                 if item.tags.contains("Boots") && me.name == "Cassiopeia" { return }
                 if id == 3085 && me.range < 300 { return }
@@ -232,7 +238,6 @@ public enum Shopper {
             if magic && !physical { add(style == .tank ? 2504 : ap ? 3102 : 3156,121,"Enemy magic damage items") }
             if physical && !magic { add(style == .tank ? 3143 : ap ? 3157 : 3047,121,"Enemy physical damage items") }
 
-            let picks = s.hand.picks + (extra.map { [$0] } ?? [])
             for (index,pick) in picks.enumerated() {
                 let priority = 165 + index
                 func boost(_ id: Int, _ why: String) { add(id, priority, "\(pick) · \(why)") }
@@ -275,13 +280,26 @@ public enum Shopper {
                     add(id,245-i*24,p.build.name + " · Strategy target")
                 }
             }
+            if let fit, fit.pinned || (!picks.isEmpty && fit.score > 0) {
+                let strength = fit.pinned ? 203 : fit.score >= 11 ? 145 : 108
+                for (i,id) in fit.route.items.enumerated() {
+                    let boots = ShopItem.get(id)?.tags.contains("Boots") == true
+                    add(id,strength-i*8-(boots ? 22 : 0),fit.route.name + " · " + fit.reasons.prefix(2).joined(separator:" + "))
+                }
+            }
+            for card in picks {
+                guard let quest = Quest.recipes[card], !s.shop.owned.contains(quest.reward) else { continue }
+                for (i,id) in quest.parts.enumerated() {
+                    add(id,480-i*50,card + " · Complete " + (ShopItem.get(quest.reward)?.name ?? "quest"))
+                }
+            }
             if picks.contains("Steel Your Heart") { add(3084,320,"Start Heartsteel stacking") }
-            return plan(candidates,shop:s.shop,championID:me.id)
+            return plan(candidates,shop:s.shop,championID:me.id,hydra:hydra)
         }
         return Plans(active: make(nil), previews: s.hand.offers.map { $0.isEmpty ? nil : make($0) })
     }
 
-    private static func plan(_ candidates: [Int:(Int,String)], shop: Shop, championID: String) -> ShoppingPlan {
+    private static func plan(_ candidates: [Int:(Int,String)], shop: Shop, championID: String, hydra:Bool) -> ShoppingPlan {
         var ranked = [(item:ShopItem, score:Int, reason:String, steps:[Step])]()
         for (id,entry) in candidates {
             guard let item = ShopItem.get(id) else { continue }
@@ -297,7 +315,7 @@ public enum Shopper {
         var path = [ShopItem]()
         var projected = shop.owned
         for candidate in ranked where path.count < 6 {
-            guard compatible(candidate.item.id, with:path.map(\.id)) else { continue }
+            guard compatible(candidate.item.id, with:path.map(\.id),hydra:hydra) else { continue }
             var remaining = projected, steps = [Step]()
             _ = recipe(candidate.item.id, owned: &remaining, steps: &steps)
             guard remaining.count < 6 else { continue }

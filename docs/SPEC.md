@@ -15,7 +15,7 @@ During an English-language Mayhem match on macOS 14+, compare three visible offe
 
 ## Scope and tradeoffs
 
-Use native Swift, SwiftUI/AppKit, ScreenCaptureKit and Vision. A deterministic strategy engine gives immediate comparisons with no LLM dependency. Estimated game odds, gold graphs, automated decisions, input injection, opponent tracking and patch auto-downloads are out of scope for this build. The game client supplies teams because the scoreboard usually shows portraits, not champion names. The game window must be visible for a scan. No Riot endorsement or policy approval assumed.
+Use native Swift, SwiftUI/AppKit, ScreenCaptureKit and Vision. A deterministic strategy engine gives immediate comparisons with no LLM dependency. Estimated game odds, gold graphs, automated decisions, input injection, opponent tracking and unreviewed patch installation are out of scope for this build. The game client supplies teams because the scoreboard usually shows portraits, not champion names. The game window must be visible for a scan. No Riot endorsement or policy approval assumed.
 
 ## References
 
@@ -67,7 +67,7 @@ All five opacity options (40%, 55%, 70%, 85%, Off for fully opaque) must be dire
 
 ## Augment evidence and rolling builds
 - Retain champion-specific OP.GG tiers and popularity when available. Never label a performance score as win rate. Explain score contributions from champion fit, equipment, enemies and previous augments.
-- For each available roll report the share of unseen same-rarity catalog entries that strictly beat the slot and the best offer. Model an equal draw, handle golden rarity and spent slots, and state limitations.
+- For each available roll report the share of unseen same-rarity catalog entries that strictly beat the slot and the best offer. Model a weighted draw, handle golden rarity and spent slots, and state limitations.
 - Keep three upcoming items inline. Show up to six compatible future purchases in details. Purchases advance the plan and six finished slots end it.
 
 ## Source consensus and local offer learning
@@ -80,7 +80,7 @@ Keep the last valid roster, inventory, picks, capture selection and scan counter
 
 ## Build strategies
 - Adaptive is the default. High Roll can chase speculative offers. Allow one champion-specific pin, independent of risk mode. Never force purchases or clicks. Show conflicts, progress, mandatory groups, substitutes, item direction and fallback.
-- Validate a local editable JSON catalog against the offline snapshot. Reject unknown cards, items, champions and ambiguous groups. Prior-patch trios are exploratory and require an explicit pin in Adaptive.
+- Validate a local editable JSON catalog against the offline snapshot. Reject unknown cards, items, champions and ambiguous groups. Exclude the historical 26.23 lab trios without rewriting edited files.
 - Estimate viable and ideal completion separately using bounded reproducible simulations over four choices. Account for seen cards, held offers, spent and golden rerolls, champion weights and local history. Never report a simulated completion fraction as win rate.
 - Keep anonymous local attempts including picks, offered cards, equipment, progress, abandonment, optional final KDA and result. Only confirmed results affect future scoring, with small samples shrunk toward neutral. Manual and Demo cannot train. Allow correcting previous results when the API misses game end.
 
@@ -106,3 +106,11 @@ The diagonal arrows collapse both Game Plan and Augments from any expanded or pa
 
 ## ARAMuse migration and first launch
 Before initializing the live app, copy and verify all legacy support files and import missing preferences into local.aramhelper.ARAMuse, mapping the window frame to ARAMusePanel. Keep the originals intact. Never replace conflicting files or rerun a completed migration. Stop startup on verification failure. Request missing Screen Recording access once before gameplay, never during a running match or preview. Keep the display picker available independently.
+
+## Patch-backed decision support
+1. Keep community data separate from editable strategies. Accept only matching patch pages with known champions, augments and items. Preserve source links and distinguish actual combinations from single-card evidence, alternatives and unverifiable sets. Quarantine stale lab entries.
+2. Explain trigger, payoff and conflict rules including item-dependent effects. Provide empower and quest advice. Rank multiple champion build directions using both teams, owned gear and actual picks. Respect pins and display competing completion estimates.
+3. Plan quest components in order, account for merged rewards, and avoid early scaling advice in the last round. Compare rerolls against the best retained card by weighted expected score gain. Respect per-slot availability and golden upgrades.
+4. Learn from completed and partial attempts separately and compare previously untemplated pairs against same-champion single-card and baseline results. Use sample thresholds and shrinkage, keep unknown outcomes and demos out of outcome estimates.
+5. Provide a reproducible Riot version check and staged META, guide and combo refresh with validation, failed-update protection, opt-in scheduling and no changes to user history.
+6. Check online is explicit and asynchronous. Send only the champion ID as game context. Accept compatible core or combo results independently. Validate patch, date, item IDs and card identities, retain attribution, and keep remote data in memory only.

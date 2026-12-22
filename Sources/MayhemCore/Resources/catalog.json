@@ -2041,11 +2041,11 @@
    "rarity": "Gold",
    "tier": 0,
    "featured": [
-    "Miss Fortune",
     "Ezreal",
+    "Miss Fortune",
     "Caitlyn",
-    "Jhin",
-    "Teemo"
+    "Teemo",
+    "Morgana"
    ]
   },
   {
@@ -2055,9 +2055,9 @@
    "featured": [
     "Ezreal",
     "Jhin",
-    "Vayne",
+    "Lucian",
     "Sylas",
-    "Yone"
+    "Ekko"
    ]
   },
   {
@@ -2068,19 +2068,7 @@
     "Teemo",
     "Karthus",
     "Morgana",
-    "Brand",
-    "Blitzcrank"
-   ]
-  },
-  {
-   "name": "Transmute: Prismatic",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Jhin",
-    "Karthus",
-    "Aurelion Sol",
-    "Teemo",
+    "Jayce",
     "Brand"
    ]
   },
@@ -2089,11 +2077,35 @@
    "rarity": "Prismatic",
    "tier": 1,
    "featured": [
-    "Xerath",
     "Jayce",
+    "Xerath",
     "Ezreal",
-    "Miss Fortune",
-    "Lucian"
+    "Lucian",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "Transmute: Prismatic",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Jhin",
+    "Aurelion Sol",
+    "Teemo",
+    "Jayce"
+   ]
+  },
+  {
+   "name": "Weapon of Destiny",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Vayne",
+    "Jhin",
+    "Jinx",
+    "Karthus",
+    "Aurelion Sol"
    ]
   },
   {
@@ -2102,22 +2114,10 @@
    "tier": 1,
    "featured": [
     "Teemo",
-    "Brand",
     "Morgana",
+    "Brand",
     "Kai'Sa",
     "Miss Fortune"
-   ]
-  },
-  {
-   "name": "Weapon of Destiny",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Jhin",
-    "Vayne",
-    "Aurelion Sol",
-    "Karthus",
-    "Jinx"
    ]
   },
   {
@@ -2125,11 +2125,11 @@
    "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Ezreal",
-    "Caitlyn",
+    "Tahm Kench",
     "Senna",
-    "Xerath",
-    "Smolder"
+    "Jayce",
+    "Smolder",
+    "Teemo"
    ]
   },
   {
@@ -2139,21 +2139,9 @@
    "featured": [
     "Teemo",
     "Morgana",
-    "Pyke",
     "Miss Fortune",
+    "Pyke",
     "Lillia"
-   ]
-  },
-  {
-   "name": "Warlock Juicebox",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Aurelion Sol",
-    "Ryze",
-    "Lillia",
-    "Sylas",
-    "Swain"
    ]
   },
   {
@@ -2165,7 +2153,31 @@
     "Teemo",
     "Xerath",
     "Lux",
-    "Seraphine"
+    "Vel'Koz"
+   ]
+  },
+  {
+   "name": "Warlock Juicebox",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Aurelion Sol",
+    "Ryze",
+    "Sylas",
+    "Swain",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Upgrade Stormsurge",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Karthus",
+    "Lux",
+    "Ahri",
+    "Nidalee",
+    "Xerath"
    ]
   },
   {
@@ -2175,9 +2187,9 @@
    "featured": [
     "Yone",
     "Vayne",
-    "Yasuo",
     "Jinx",
-    "Graves"
+    "Yasuo",
+    "Yunara"
    ]
   },
   {
@@ -2189,7 +2201,7 @@
     "Caitlyn",
     "Jinx",
     "Vayne",
-    "Senna"
+    "Kayle"
    ]
   },
   {
@@ -2199,21 +2211,9 @@
    "featured": [
     "Jhin",
     "Caitlyn",
-    "Graves",
     "Jayce",
-    "Ezreal"
-   ]
-  },
-  {
-   "name": "Upgrade Stormsurge",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Karthus",
-    "Lux",
-    "Nidalee",
-    "Ahri",
-    "Xerath"
+    "Lucian",
+    "Varus"
    ]
   },
   {
@@ -2222,10 +2222,10 @@
    "tier": 1,
    "featured": [
     "Brand",
-    "Xerath",
     "Morgana",
-    "Teemo",
-    "Vel'Koz"
+    "Xerath",
+    "Vel'Koz",
+    "Teemo"
    ]
   },
   {
@@ -2245,11 +2245,35 @@
    "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Yone",
     "Jhin",
-    "Graves",
     "Caitlyn",
-    "Jinx"
+    "Yone",
+    "Jinx",
+    "Graves"
+   ]
+  },
+  {
+   "name": "Tank Engine",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Tahm Kench",
+    "Dr. Mundo",
+    "Swain",
+    "Sett",
+    "Nautilus"
+   ]
+  },
+  {
+   "name": "Archmage",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Teemo",
+    "Zilean",
+    "Jayce",
+    "Miss Fortune",
+    "Seraphine"
    ]
   },
   {
@@ -2265,18 +2289,6 @@
    ]
   },
   {
-   "name": "Take'em Down Down Down",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Ryze",
-    "Hecarim",
-    "Aurelion Sol",
-    "Katarina",
-    "Lillia"
-   ]
-  },
-  {
    "name": "Upgrade Infinity Edge",
    "rarity": "Gold",
    "tier": 1,
@@ -2284,20 +2296,8 @@
     "Jhin",
     "Caitlyn",
     "Jinx",
-    "Graves",
-    "Lucian"
-   ]
-  },
-  {
-   "name": "Archmage",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Teemo",
-    "Zilean",
-    "Jayce",
-    "Seraphine",
-    "Ahri"
+    "Lucian",
+    "Graves"
    ]
   },
   {
@@ -2306,10 +2306,22 @@
    "tier": 1,
    "featured": [
     "Brand",
-    "Miss Fortune",
     "Ezreal",
+    "Miss Fortune",
     "Xerath",
     "Smolder"
+   ]
+  },
+  {
+   "name": "Take'em Down Down Down",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Hecarim",
+    "Ryze",
+    "Kayle",
+    "Aurelion Sol",
+    "Katarina"
    ]
   },
   {
@@ -2321,19 +2333,43 @@
     "Brand",
     "Karthus",
     "Morgana",
-    "Veigar"
+    "Xerath"
    ]
   },
   {
-   "name": "Tank Engine",
+   "name": "Tooth Fairy",
    "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Dr. Mundo",
+    "Zed",
+    "Jayce",
+    "Gangplank",
+    "Graves",
+    "Pyke"
+   ]
+  },
+  {
+   "name": "Witchful Thinking",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Xerath",
+    "Lux",
+    "Nidalee",
+    "Karthus",
+    "Ahri"
+   ]
+  },
+  {
+   "name": "Goliath",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
     "Tahm Kench",
+    "Dr. Mundo",
     "Sett",
-    "Swain",
-    "Thresh"
+    "Thresh",
+    "Nautilus"
    ]
   },
   {
@@ -2343,21 +2379,9 @@
    "featured": [
     "Kai'Sa",
     "Ezreal",
-    "Jhin",
-    "Brand",
-    "Caitlyn"
-   ]
-  },
-  {
-   "name": "Witchful Thinking",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Xerath",
-    "Nidalee",
-    "Lux",
-    "Ahri",
-    "Karthus"
+    "Caitlyn",
+    "Lucian",
+    "Shaco"
    ]
   },
   {
@@ -2378,34 +2402,22 @@
    "tier": 1,
    "featured": [
     "Karthus",
-    "Teemo",
     "Jayce",
-    "Seraphine",
-    "Morgana"
+    "Teemo",
+    "Morgana",
+    "Seraphine"
    ]
   },
   {
-   "name": "Goliath",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Tahm Kench",
-    "Dr. Mundo",
-    "Sett",
-    "Thresh",
-    "Cho'Gath"
-   ]
-  },
-  {
-   "name": "Escape Plan",
+   "name": "Purist - Caster",
    "rarity": "Silver",
    "tier": 1,
    "featured": [
-    "Dr. Mundo",
-    "Sylas",
-    "Tahm Kench",
-    "Yone",
-    "Sett"
+    "Teemo",
+    "Jayce",
+    "Karthus",
+    "Zilean",
+    "Morgana"
    ]
   },
   {
@@ -2415,21 +2427,21 @@
    "featured": [
     "Jayce",
     "Zed",
-    "Pyke",
     "Kha'Zix",
-    "Kayn"
+    "Pyke",
+    "Talon"
    ]
   },
   {
-   "name": "CRIMSON COBALT",
-   "rarity": "Gold",
+   "name": "Escape Plan",
+   "rarity": "Silver",
    "tier": 1,
    "featured": [
+    "Dr. Mundo",
     "Sylas",
-    "Ekko",
-    "Ryze",
-    "Tahm Kench",
-    "Pantheon"
+    "Singed",
+    "Sett",
+    "Yone"
    ]
   },
   {
@@ -2440,20 +2452,32 @@
     "Jayce",
     "Miss Fortune",
     "Morgana",
-    "Xerath",
-    "Varus"
+    "Varus",
+    "Xerath"
    ]
   },
   {
-   "name": "Purist - Caster",
-   "rarity": "Silver",
+   "name": "Steadfaster Presence",
+   "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Teemo",
-    "Karthus",
+    "Dr. Mundo",
+    "Thresh",
+    "Nautilus",
+    "Galio",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "One Hit Wonder",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
     "Jayce",
-    "Zilean",
-    "Morgana"
+    "Varus",
+    "Zed",
+    "Zoe",
+    "Ahri"
    ]
   },
   {
@@ -2464,8 +2488,20 @@
     "Swain",
     "Sylas",
     "Graves",
-    "Ryze",
-    "Katarina"
+    "Vladimir",
+    "Ryze"
+   ]
+  },
+  {
+   "name": "Jeweled Bracelet",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Lucian",
+    "Caitlyn",
+    "Jhin",
+    "Ezreal",
+    "Gangplank"
    ]
   },
   {
@@ -2476,8 +2512,32 @@
     "Vayne",
     "Jinx",
     "Caitlyn",
-    "Senna",
-    "Ashe"
+    "Yunara",
+    "Twitch"
+   ]
+  },
+  {
+   "name": "CRIMSON COBALT",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Sylas",
+    "Tahm Kench",
+    "Ekko",
+    "Pantheon",
+    "Viktor"
+   ]
+  },
+  {
+   "name": "Mad Scientist",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Tahm Kench",
+    "Dr. Mundo",
+    "Sett",
+    "Singed",
+    "Sion"
    ]
   },
   {
@@ -2488,7 +2548,7 @@
     "Hecarim",
     "Twisted Fate",
     "Master Yi",
-    "Zilean",
+    "Fiora",
     "Kayn"
    ]
   },
@@ -2500,44 +2560,8 @@
     "Jhin",
     "Caitlyn",
     "Jinx",
-    "Senna",
-    "Vayne"
-   ]
-  },
-  {
-   "name": "Get Jinxed",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Pyke",
-    "Pantheon",
-    "Sett",
-    "Ambessa",
-    "Singed"
-   ]
-  },
-  {
-   "name": "Giant Slayer",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Jhin",
-    "Caitlyn",
     "Vayne",
-    "Lillia",
-    "Kog'Maw"
-   ]
-  },
-  {
-   "name": "Mad Scientist",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Tahm Kench",
-    "Sett",
-    "Dr. Mundo",
-    "Sion",
-    "Singed"
+    "Senna"
    ]
   },
   {
@@ -2546,10 +2570,58 @@
    "tier": 1,
    "featured": [
     "Swain",
-    "Trundle",
-    "Maokai",
     "Alistar",
-    "Thresh"
+    "Maokai",
+    "Thresh",
+    "Trundle"
+   ]
+  },
+  {
+   "name": "Giant Slayer",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Jhin",
+    "Vayne",
+    "Singed",
+    "Lillia",
+    "Corki"
+   ]
+  },
+  {
+   "name": "Vulnerability",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Lucian",
+    "Miss Fortune",
+    "Gangplank",
+    "Smolder",
+    "Corki"
+   ]
+  },
+  {
+   "name": "Biggest Snowball Ever",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Zoe",
+    "Poppy",
+    "Vex",
+    "Blitzcrank",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "Mystic Punch",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Master Yi",
+    "Hecarim",
+    "Yasuo",
+    "Yone",
+    "Fiora"
    ]
   },
   {
@@ -2560,56 +2632,32 @@
     "Jinx",
     "Caitlyn",
     "Ashe",
+    "Twitch",
+    "Yunara"
+   ]
+  },
+  {
+   "name": "ADAPt",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Twisted Fate",
+    "Veigar",
+    "Ekko",
+    "Viktor",
+    "Syndra"
+   ]
+  },
+  {
+   "name": "Deft",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Jinx",
     "Vayne",
-    "Tristana"
-   ]
-  },
-  {
-   "name": "Biggest Snowball Ever",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Zoe",
-    "Poppy",
-    "Blitzcrank",
-    "Thresh",
-    "Tahm Kench"
-   ]
-  },
-  {
-   "name": "Mystic Punch",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Master Yi",
-    "Yasuo",
-    "Hecarim",
-    "Yone",
-    "Trundle"
-   ]
-  },
-  {
-   "name": "Vulnerability",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Lucian",
-    "Miss Fortune",
-    "Smolder",
-    "Gangplank",
-    "Twitch"
-   ]
-  },
-  {
-   "name": "Jeweled Bracelet",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Lucian",
-    "Jhin",
     "Caitlyn",
-    "Graves",
-    "Ezreal"
+    "Twitch",
+    "Tristana"
    ]
   },
   {
@@ -2621,43 +2669,19 @@
     "Tahm Kench",
     "Xerath",
     "Jhin",
-    "Miss Fortune"
+    "Karthus"
    ]
   },
   {
-   "name": "Armored Impact",
+   "name": "Steel Your Heart",
    "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Thresh",
-    "Leona",
     "Dr. Mundo",
-    "Malphite",
-    "Nautilus"
-   ]
-  },
-  {
-   "name": "Deft",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Jinx",
-    "Vayne",
-    "Ashe",
-    "Caitlyn",
-    "Yone"
-   ]
-  },
-  {
-   "name": "ADAPt",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Twisted Fate",
-    "Veigar",
-    "Viktor",
-    "Ekko",
-    "Akali"
+    "Tahm Kench",
+    "Thresh",
+    "Nautilus",
+    "Sett"
    ]
   },
   {
@@ -2667,9 +2691,33 @@
    "featured": [
     "Jhin",
     "Caitlyn",
-    "Lucian",
     "Gangplank",
-    "Graves"
+    "Lucian",
+    "Smolder"
+   ]
+  },
+  {
+   "name": "Zealot",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Kai'Sa",
+    "Kayle",
+    "Yunara",
+    "Twitch",
+    "Master Yi"
+   ]
+  },
+  {
+   "name": "Back To Basics",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Ryze",
+    "Twisted Fate",
+    "Kai'Sa",
+    "Gangplank",
+    "Taliyah"
    ]
   },
   {
@@ -2680,32 +2728,32 @@
     "Shaco",
     "Zed",
     "Lee Sin",
-    "Pyke",
-    "Talon"
+    "Talon",
+    "Pyke"
    ]
   },
   {
-   "name": "Zealot",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Kai'Sa",
-    "Kayle",
-    "Jinx",
-    "Twitch",
-    "Yone"
-   ]
-  },
-  {
-   "name": "Steel Your Heart",
+   "name": "Armored Impact",
    "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Dr. Mundo",
-    "Tahm Kench",
-    "Sett",
     "Thresh",
-    "Leona"
+    "Leona",
+    "Nautilus",
+    "Dr. Mundo",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "Forged By The Master",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Brand",
+    "Morgana",
+    "Teemo",
+    "Miss Fortune",
+    "Ezreal"
    ]
   },
   {
@@ -2713,23 +2761,11 @@
    "rarity": "Silver",
    "tier": 1,
    "featured": [
+    "Tahm Kench",
     "Dr. Mundo",
     "Sett",
-    "Tahm Kench",
     "Thresh",
     "Leona"
-   ]
-  },
-  {
-   "name": "Tooth Fairy",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Zed",
-    "Gangplank",
-    "Kha'Zix",
-    "Talon",
-    "Rengar"
    ]
   },
   {
@@ -2749,35 +2785,23 @@
    "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Jayce",
     "Zed",
     "Kha'Zix",
-    "Talon",
-    "Evelynn"
+    "Jayce",
+    "Shaco",
+    "Karthus"
    ]
   },
   {
-   "name": "Final Form",
-   "rarity": "Prismatic",
+   "name": "Celestial Body",
+   "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Viego",
-    "Kassadin",
-    "Zed",
-    "Katarina",
-    "Samira"
-   ]
-  },
-  {
-   "name": "Back To Basics",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Ryze",
-    "Twisted Fate",
-    "Kai'Sa",
-    "Gangplank",
-    "Pantheon"
+    "Tahm Kench",
+    "Dr. Mundo",
+    "Nautilus",
+    "Thresh",
+    "Sett"
    ]
   },
   {
@@ -2789,19 +2813,19 @@
     "Morgana",
     "Malzahar",
     "Aurelion Sol",
-    "Lillia"
+    "Teemo"
    ]
   },
   {
-   "name": "Celestial Body",
-   "rarity": "Gold",
+   "name": "Final Form",
+   "rarity": "Prismatic",
    "tier": 1,
    "featured": [
-    "Dr. Mundo",
-    "Tahm Kench",
-    "Sett",
-    "Thresh",
-    "Nautilus"
+    "Samira",
+    "Viego",
+    "Zed",
+    "Katarina",
+    "Kassadin"
    ]
   },
   {
@@ -2811,9 +2835,9 @@
    "featured": [
     "Singed",
     "Lillia",
-    "Sett",
     "Darius",
-    "Poppy"
+    "Jhin",
+    "Blitzcrank"
    ]
   },
   {
@@ -2848,8 +2872,8 @@
     "Dr. Mundo",
     "Tahm Kench",
     "Thresh",
-    "Aatrox",
-    "Leona"
+    "Sett",
+    "Galio"
    ]
   },
   {
@@ -2859,69 +2883,9 @@
    "featured": [
     "Viktor",
     "Ahri",
+    "Syndra",
     "Twisted Fate",
-    "Orianna",
-    "Syndra"
-   ]
-  },
-  {
-   "name": "Forged By The Master",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Brand",
-    "Morgana",
-    "Teemo",
-    "Malzahar",
-    "Miss Fortune"
-   ]
-  },
-  {
-   "name": "No Mana, No Problem",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Karthus",
-    "Veigar",
-    "Xerath",
-    "Kai'Sa",
-    "Nidalee"
-   ]
-  },
-  {
-   "name": "Ultra Hydra",
-   "rarity": "Prismatic",
-   "tier": 1,
-   "featured": [
-    "Lee Sin",
-    "Zed",
-    "Pantheon",
-    "Trundle",
-    "Jarvan IV"
-   ]
-  },
-  {
-   "name": "Donation",
-   "rarity": "Gold",
-   "tier": 1,
-   "featured": [
-    "Karthus",
-    "Caitlyn",
-    "Jayce",
-    "Aurelion Sol",
-    "Teemo"
-   ]
-  },
-  {
-   "name": "Lich Brain",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Swain",
-    "Tahm Kench",
-    "Ryze",
-    "Vladimir",
-    "Galio"
+    "Aurora"
    ]
   },
   {
@@ -2931,9 +2895,21 @@
    "featured": [
     "Tahm Kench",
     "Dr. Mundo",
-    "Sion",
-    "Leona",
-    "Nautilus"
+    "Nautilus",
+    "Galio",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Lich Brain",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Tahm Kench",
+    "Swain",
+    "Vladimir",
+    "Galio",
+    "Ryze"
    ]
   },
   {
@@ -2943,9 +2919,21 @@
    "featured": [
     "Jinx",
     "Vayne",
-    "Senna",
     "Yunara",
+    "Senna",
     "Tristana"
+   ]
+  },
+  {
+   "name": "Ultra Hydra",
+   "rarity": "Prismatic",
+   "tier": 1,
+   "featured": [
+    "Pantheon",
+    "Trundle",
+    "Talon",
+    "Rengar",
+    "Master Yi"
    ]
   },
   {
@@ -2954,9 +2942,9 @@
    "tier": 1,
    "featured": [
     "Dr. Mundo",
-    "Sett",
     "Nautilus",
     "Galio",
+    "Sett",
     "Singed"
    ]
   },
@@ -2967,8 +2955,8 @@
    "featured": [
     "Dr. Mundo",
     "Tahm Kench",
-    "Galio",
     "Nautilus",
+    "Galio",
     "Alistar"
    ]
   },
@@ -2981,43 +2969,19 @@
     "Kassadin",
     "Anivia",
     "Sona",
-    "Viktor"
+    "Zilean"
    ]
   },
   {
-   "name": "Flow of Spirit",
-   "rarity": "Silver",
+   "name": "Salvation",
+   "rarity": "Gold",
    "tier": 1,
    "featured": [
-    "Vayne",
-    "Sivir",
-    "Trundle",
-    "Kayle",
-    "Azir"
-   ]
-  },
-  {
-   "name": "Swift and Safe",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Sylas",
-    "Fizz",
-    "Ambessa",
-    "Kassadin",
-    "Irelia"
-   ]
-  },
-  {
-   "name": "Mind to Matter",
-   "rarity": "Silver",
-   "tier": 1,
-   "featured": [
-    "Ryze",
-    "Kassadin",
-    "Soraka",
-    "Blitzcrank",
-    "Anivia"
+    "Sona",
+    "Lulu",
+    "Janna",
+    "Renata Glasc",
+    "Ivern"
    ]
   },
   {
@@ -3029,7 +2993,7 @@
     "Sona",
     "Soraka",
     "Seraphine",
-    "Milio"
+    "Lulu"
    ]
   },
   {
@@ -3037,11 +3001,47 @@
    "rarity": "Silver",
    "tier": 1,
    "featured": [
+    "Rengar",
     "Fiora",
-    "Ezreal",
-    "Jhin",
     "Jayce",
-    "Varus"
+    "Jhin",
+    "Ezreal"
+   ]
+  },
+  {
+   "name": "Flow of Spirit",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Vayne",
+    "Sivir",
+    "Kayle",
+    "Trundle",
+    "Xin Zhao"
+   ]
+  },
+  {
+   "name": "Swift and Safe",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Sylas",
+    "Fizz",
+    "Ambessa",
+    "Fiora",
+    "Kassadin"
+   ]
+  },
+  {
+   "name": "Mind to Matter",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Ryze",
+    "Soraka",
+    "Kassadin",
+    "Anivia",
+    "Blitzcrank"
    ]
   },
   {
@@ -3054,6 +3054,30 @@
     "Yasuo",
     "Master Yi",
     "Viego"
+   ]
+  },
+  {
+   "name": "Slime Time",
+   "rarity": "Silver",
+   "tier": 1,
+   "featured": [
+    "Dr. Mundo",
+    "Galio",
+    "Alistar",
+    "Zac",
+    "Shen"
+   ]
+  },
+  {
+   "name": "Soul Eater",
+   "rarity": "Gold",
+   "tier": 1,
+   "featured": [
+    "Nautilus",
+    "Thresh",
+    "Alistar",
+    "Leona",
+    "Maokai"
    ]
   },
   {
@@ -3076,20 +3100,20 @@
     "Karthus",
     "Teemo",
     "Zed",
-    "Katarina",
-    "Fiddlesticks"
+    "Fiddlesticks",
+    "Katarina"
    ]
   },
   {
-   "name": "Pursuit of Power",
+   "name": "Arcane Axiom",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Nidalee",
-    "Aurelion Sol",
-    "Taliyah",
-    "Ezreal",
-    "Varus"
+    "Karthus",
+    "Malphite",
+    "Rumble",
+    "Talon",
+    "Fiddlesticks"
    ]
   },
   {
@@ -3099,9 +3123,33 @@
    "featured": [
     "Karthus",
     "Malphite",
-    "Amumu",
     "Rumble",
+    "Amumu",
     "Renata Glasc"
+   ]
+  },
+  {
+   "name": "Get Jinxed",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Pyke",
+    "Pantheon",
+    "Talon",
+    "Ambessa",
+    "Kayn"
+   ]
+  },
+  {
+   "name": "Pursuit of Power",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Nidalee",
+    "Aurelion Sol",
+    "Ezreal",
+    "Varus",
+    "Malzahar"
    ]
   },
   {
@@ -3111,9 +3159,9 @@
    "featured": [
     "Teemo",
     "Hecarim",
-    "Karma",
     "Master Yi",
-    "Alistar"
+    "Shyvana",
+    "Karthus"
    ]
   },
   {
@@ -3129,39 +3177,15 @@
    ]
   },
   {
-   "name": "Arcane Axiom",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Karthus",
-    "Rumble",
-    "Talon",
-    "Ashe",
-    "Malphite"
-   ]
-  },
-  {
-   "name": "One Hit Wonder",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Jayce",
-    "Qiyana",
-    "Rumble",
-    "Zilean",
-    "Zoe"
-   ]
-  },
-  {
    "name": "Scoped Weapons",
    "rarity": "Silver",
    "tier": 2,
    "featured": [
     "Caitlyn",
     "Jinx",
+    "Jhin",
     "Senna",
-    "Vayne",
-    "Tristana"
+    "Vayne"
    ]
   },
   {
@@ -3172,20 +3196,8 @@
     "Jhin",
     "Caitlyn",
     "Graves",
-    "Zed",
-    "Gangplank"
-   ]
-  },
-  {
-   "name": "Steadfaster Presence",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Dr. Mundo",
-    "Thresh",
-    "Galio",
-    "Nautilus",
-    "Leona"
+    "Gangplank",
+    "Zed"
    ]
   },
   {
@@ -3195,21 +3207,9 @@
    "featured": [
     "Aurelion Sol",
     "Fizz",
-    "Lillia",
     "Yuumi",
-    "Ivern"
-   ]
-  },
-  {
-   "name": "Lil' Extra Help",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Ashe",
-    "Tristana",
-    "Vayne",
-    "Twitch",
-    "Kog'Maw"
+    "Ivern",
+    "Miss Fortune"
    ]
   },
   {
@@ -3225,51 +3225,15 @@
    ]
   },
   {
-   "name": "Overloaded",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Ryze",
-    "Qiyana",
-    "Viktor",
-    "Seraphine",
-    "Twisted Fate"
-   ]
-  },
-  {
-   "name": "Nightstalking",
+   "name": "Lil' Extra Help",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Pyke",
-    "Shaco",
-    "Zed",
-    "Kha'Zix",
-    "Talon"
-   ]
-  },
-  {
-   "name": "With Haste",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Lillia",
-    "Zilean",
-    "Vladimir",
-    "Hecarim",
-    "Pyke"
-   ]
-  },
-  {
-   "name": "Double Tap",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Vayne",
+    "Ashe",
     "Tristana",
-    "Yunara",
-    "Yone",
-    "Yasuo"
+    "Twitch",
+    "Vayne",
+    "Kog'Maw"
    ]
   },
   {
@@ -3285,27 +3249,99 @@
    ]
   },
   {
-   "name": "From Downtown",
-   "rarity": "Gold",
+   "name": "Fortified",
+   "rarity": "Silver",
    "tier": 2,
    "featured": [
-    "Xerath",
-    "Miss Fortune",
-    "Seraphine",
-    "Morgana",
-    "Lux"
+    "Thresh",
+    "Dr. Mundo",
+    "Leona",
+    "Galio",
+    "Nautilus"
    ]
   },
   {
-   "name": "Get Excited!",
+   "name": "With Haste",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Jinx",
-    "Aphelios",
-    "Kalista",
+    "Lillia",
+    "Zilean",
+    "Hecarim",
+    "Pyke",
+    "Vladimir"
+   ]
+  },
+  {
+   "name": "Endless Decimation",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Darius",
+    "Zaahen",
+    "Ambessa",
+    "Poppy",
+    "Rek'Sai"
+   ]
+  },
+  {
+   "name": "Overloaded",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Ryze",
+    "Viktor",
+    "Qiyana",
+    "Twisted Fate",
+    "Morgana"
+   ]
+  },
+  {
+   "name": "Nightstalking",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Shaco",
+    "Pyke",
+    "Kha'Zix",
+    "Zed",
+    "Talon"
+   ]
+  },
+  {
+   "name": "Double Tap",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Vayne",
+    "Yunara",
+    "Master Yi",
+    "Yasuo",
+    "Akshan"
+   ]
+  },
+  {
+   "name": "No Mana, No Problem",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Rumble",
+    "Karthus",
+    "Kai'Sa",
+    "Malphite",
+    "Xerath"
+   ]
+  },
+  {
+   "name": "Donation",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Karthus",
+    "Jhin",
     "Caitlyn",
-    "Jhin"
+    "Teemo",
+    "Aurelion Sol"
    ]
   },
   {
@@ -3315,33 +3351,45 @@
    "featured": [
     "Jinx",
     "Senna",
-    "Tristana",
     "Yunara",
+    "Tristana",
     "Kayle"
    ]
   },
   {
-   "name": "POWER",
+   "name": "From Downtown",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Sylas",
-    "Sett",
-    "Sona",
-    "Nami",
-    "Kled"
+    "Xerath",
+    "Morgana",
+    "Seraphine",
+    "Vel'Koz",
+    "Ziggs"
    ]
   },
   {
-   "name": "THRASH",
+   "name": "Get Excited!",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Viktor",
-    "Kayle",
-    "Yuumi",
-    "Kassadin",
-    "Bel'Veth"
+    "Jinx",
+    "Caitlyn",
+    "Jhin",
+    "Vayne",
+    "Ashe"
+   ]
+  },
+  {
+   "name": "Upgrade Zhonya's",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Morgana",
+    "Fiddlesticks",
+    "Lissandra",
+    "Neeko",
+    "Rumble"
    ]
   },
   {
@@ -3349,11 +3397,23 @@
    "rarity": "Prismatic",
    "tier": 2,
    "featured": [
-    "Zed",
-    "Sett",
-    "Singed",
+    "Yasuo",
     "Master Yi",
-    "Viego"
+    "Talon",
+    "Xin Zhao",
+    "Fiora"
+   ]
+  },
+  {
+   "name": "Ice Cold",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Aurelion Sol",
+    "Morgana",
+    "Anivia",
+    "Zyra",
+    "Singed"
    ]
   },
   {
@@ -3369,63 +3429,27 @@
    ]
   },
   {
-   "name": "Upgrade Zhonya's",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Morgana",
-    "Fiddlesticks",
-    "Rumble",
-    "Lissandra",
-    "Neeko"
-   ]
-  },
-  {
-   "name": "Ice Cold",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Aurelion Sol",
-    "Morgana",
-    "Anivia",
-    "Zyra",
-    "Malzahar"
-   ]
-  },
-  {
    "name": "Can't Touch This",
    "rarity": "Prismatic",
    "tier": 2,
    "featured": [
     "Katarina",
-    "Kassadin",
     "Samira",
+    "Kassadin",
     "Viego",
     "Jayce"
    ]
   },
   {
-   "name": "Dashing",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Sylas",
-    "Fizz",
-    "Pyke",
-    "Master Yi",
-    "Kayn"
-   ]
-  },
-  {
-   "name": "It's Critical",
+   "name": "POWER",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Yone",
-    "Yasuo",
-    "Master Yi",
-    "Viego",
-    "Rengar"
+    "Sett",
+    "Sona",
+    "Kai'Sa",
+    "Ashe",
+    "Sylas"
    ]
   },
   {
@@ -3441,15 +3465,39 @@
    ]
   },
   {
-   "name": "Upgrade Sheen",
+   "name": "It's Critical",
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Ezreal",
-    "Smolder",
-    "Corki",
-    "Xin Zhao",
-    "Ekko"
+    "Yasuo",
+    "Master Yi",
+    "Rengar",
+    "Viego",
+    "Bel'Veth"
+   ]
+  },
+  {
+   "name": "THRASH",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Kayle",
+    "Viktor",
+    "Yuumi",
+    "Ivern",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "Dashing",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Sylas",
+    "Fizz",
+    "Pyke",
+    "Master Yi",
+    "Fiora"
    ]
   },
   {
@@ -3461,7 +3509,55 @@
     "Samira",
     "Kassadin",
     "Fiddlesticks",
-    "Kennen"
+    "Master Yi"
+   ]
+  },
+  {
+   "name": "Mystic Guard",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Thresh",
+    "Galio",
+    "Leona",
+    "Ornn",
+    "Rell"
+   ]
+  },
+  {
+   "name": "Lonely Warrior",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Xin Zhao",
+    "Poppy",
+    "Kled",
+    "Thresh",
+    "Tahm Kench"
+   ]
+  },
+  {
+   "name": "Flashy",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Blitzcrank",
+    "Lee Sin",
+    "Neeko",
+    "Pyke",
+    "Sett"
+   ]
+  },
+  {
+   "name": "Upgrade Sheen",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Ezreal",
+    "Smolder",
+    "Corki",
+    "Xin Zhao",
+    "Camille"
    ]
   },
   {
@@ -3470,10 +3566,10 @@
    "tier": 2,
    "featured": [
     "Yone",
-    "Lee Sin",
     "Pantheon",
     "Aatrox",
-    "Yasuo"
+    "Yasuo",
+    "Fiora"
    ]
   },
   {
@@ -3489,27 +3585,27 @@
    ]
   },
   {
+   "name": "Courage of the Colossus",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Nautilus",
+    "Leona",
+    "Thresh",
+    "Alistar",
+    "Maokai"
+   ]
+  },
+  {
    "name": "Symphony of War",
    "rarity": "Prismatic",
    "tier": 2,
    "featured": [
-    "Yasuo",
     "Kayle",
     "Bel'Veth",
     "Jinx",
-    "Yone"
-   ]
-  },
-  {
-   "name": "Lonely Warrior",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Xin Zhao",
-    "Rell",
-    "Poppy",
-    "Zaahen",
-    "Kled"
+    "Yone",
+    "Vayne"
    ]
   },
   {
@@ -3518,82 +3614,10 @@
    "tier": 2,
    "featured": [
     "Ambessa",
-    "Hecarim",
     "Zaahen",
     "Lee Sin",
+    "Hecarim",
     "Samira"
-   ]
-  },
-  {
-   "name": "Flashy",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Blitzcrank",
-    "Lee Sin",
-    "Pyke",
-    "Malphite",
-    "Sett"
-   ]
-  },
-  {
-   "name": "Pinball",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Zoe",
-    "Blitzcrank",
-    "Pyke",
-    "Thresh",
-    "Neeko"
-   ]
-  },
-  {
-   "name": "Courage of the Colossus",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Leona",
-    "Thresh",
-    "Nautilus",
-    "Maokai",
-    "Alistar"
-   ]
-  },
-  {
-   "name": "Fortified",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Thresh",
-    "Leona",
-    "Ornn",
-    "Shen",
-    "Rell"
-   ]
-  },
-  {
-   "name": "Stats on Stats!",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Teemo",
-    "Aurelion Sol",
-    "Caitlyn",
-    "Pyke",
-    "Zed"
-   ]
-  },
-  {
-   "name": "Endless Decimation",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Darius",
-    "Ambessa",
-    "Dr. Mundo",
-    "Sett",
-    "Pantheon"
    ]
   },
   {
@@ -3609,39 +3633,51 @@
    ]
   },
   {
-   "name": "Dive Bomber",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Sion",
-    "Karthus",
-    "Malphite",
-    "Blitzcrank",
-    "Shaco"
-   ]
-  },
-  {
-   "name": "Urf's Champion",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Kai'Sa",
-    "Ezreal",
-    "Jhin",
-    "Miss Fortune",
-    "Varus"
-   ]
-  },
-  {
    "name": "Cruelty",
    "rarity": "Prismatic",
    "tier": 2,
    "featured": [
     "Alistar",
-    "Maokai",
-    "Leona",
     "Nautilus",
-    "Galio"
+    "Maokai",
+    "Galio",
+    "Leona"
+   ]
+  },
+  {
+   "name": "Dive Bomber",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Sion",
+    "Nocturne",
+    "Karthus",
+    "Malphite",
+    "Blitzcrank"
+   ]
+  },
+  {
+   "name": "Pinball",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Zoe",
+    "Pyke",
+    "Alistar",
+    "Thresh",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Stats on Stats!",
+   "rarity": "Gold",
+   "tier": 2,
+   "featured": [
+    "Teemo",
+    "Caitlyn",
+    "Aurelion Sol",
+    "Jinx",
+    "Zed"
    ]
   },
   {
@@ -3649,11 +3685,11 @@
    "rarity": "Silver",
    "tier": 2,
    "featured": [
-    "Kassadin",
     "Ezreal",
-    "Senna",
     "Corki",
-    "Smolder"
+    "Senna",
+    "Smolder",
+    "Kog'Maw"
    ]
   },
   {
@@ -3662,10 +3698,10 @@
    "tier": 2,
    "featured": [
     "Veigar",
-    "Ryze",
     "Aurelion Sol",
-    "Ahri",
-    "Brand"
+    "Ryze",
+    "Brand",
+    "Ahri"
    ]
   },
   {
@@ -3673,35 +3709,23 @@
    "rarity": "Gold",
    "tier": 2,
    "featured": [
-    "Leona",
-    "Nautilus",
     "Alistar",
-    "Galio",
-    "Sion"
+    "Leona",
+    "Sion",
+    "Rell",
+    "Poppy"
    ]
   },
   {
-   "name": "Infernal Soul",
-   "rarity": "Silver",
+   "name": "Urf's Champion",
+   "rarity": "Prismatic",
    "tier": 2,
    "featured": [
-    "Xerath",
-    "Nidalee",
-    "Morgana",
-    "Teemo",
-    "Twisted Fate"
-   ]
-  },
-  {
-   "name": "Spin To Win",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Katarina",
-    "Hecarim",
-    "Lillia",
-    "Zed",
-    "Kayn"
+    "Varus",
+    "Miss Fortune",
+    "Jhin",
+    "Jinx",
+    "Gangplank"
    ]
   },
   {
@@ -3713,7 +3737,31 @@
     "Fiora",
     "Garen",
     "Zed",
-    "Yone"
+    "Samira"
+   ]
+  },
+  {
+   "name": "Spin To Win",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Hecarim",
+    "Katarina",
+    "Zed",
+    "Lillia",
+    "Samira"
+   ]
+  },
+  {
+   "name": "Infernal Soul",
+   "rarity": "Silver",
+   "tier": 2,
+   "featured": [
+    "Xerath",
+    "Nidalee",
+    "Jayce",
+    "Teemo",
+    "Morgana"
    ]
   },
   {
@@ -3722,10 +3770,22 @@
    "tier": 2,
    "featured": [
     "Alistar",
-    "Leona",
     "Rell",
     "Maokai",
+    "Morgana",
     "Thresh"
+   ]
+  },
+  {
+   "name": "Spell Split",
+   "rarity": "Prismatic",
+   "tier": 2,
+   "featured": [
+    "Morgana",
+    "Blitzcrank",
+    "Nidalee",
+    "Veigar",
+    "Ahri"
    ]
   },
   {
@@ -3741,111 +3801,15 @@
    ]
   },
   {
-   "name": "Spell Split",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Blitzcrank",
-    "Morgana",
-    "Nidalee",
-    "Veigar",
-    "Ahri"
-   ]
-  },
-  {
    "name": "Ocean Soul",
    "rarity": "Silver",
    "tier": 2,
    "featured": [
+    "Xerath",
     "Swain",
+    "Tahm Kench",
     "Morgana",
-    "Tahm Kench",
-    "Soraka",
-    "Dr. Mundo"
-   ]
-  },
-  {
-   "name": "Soul Eater",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Thresh",
-    "Leona",
-    "Nautilus",
-    "Alistar",
-    "Maokai"
-   ]
-  },
-  {
-   "name": "Double Time",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Ryze",
-    "Kassadin",
-    "Brand",
-    "Orianna",
-    "Ahri"
-   ]
-  },
-  {
-   "name": "Salvation",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Sona",
-    "Ivern",
-    "Soraka",
-    "Lulu",
-    "Seraphine"
-   ]
-  },
-  {
-   "name": "Rite of Ascension",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Pyke",
-    "Zed",
-    "Pantheon",
-    "Talon",
-    "Naafiri"
-   ]
-  },
-  {
-   "name": "Mystic Guard",
-   "rarity": "Silver",
-   "tier": 2,
-   "featured": [
-    "Thresh",
-    "Dr. Mundo",
-    "Galio",
-    "Tahm Kench",
-    "Leona"
-   ]
-  },
-  {
-   "name": "Heavy Is The Crown",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Katarina",
-    "Kai'Sa",
-    "Jhin",
-    "Caitlyn",
-    "Aurelion Sol"
-   ]
-  },
-  {
-   "name": "Outlaw's Grit",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Ambessa",
-    "Kalista",
-    "Irelia",
-    "Yasuo",
-    "Kassadin"
+    "Soraka"
    ]
   },
   {
@@ -3855,45 +3819,21 @@
    "featured": [
     "Dr. Mundo",
     "Swain",
-    "Soraka",
-    "Yuumi",
-    "Vladimir"
+    "Vladimir",
+    "Zac",
+    "Yuumi"
    ]
   },
   {
-   "name": "Echo Cast",
+   "name": "Master of Duality",
    "rarity": "Prismatic",
    "tier": 2,
    "featured": [
-    "Twisted Fate",
-    "Neeko",
-    "Amumu",
-    "Lux",
-    "Blitzcrank"
-   ]
-  },
-  {
-   "name": "BONK!",
-   "rarity": "Gold",
-   "tier": 2,
-   "featured": [
-    "Vayne",
-    "Trundle",
-    "Jax",
-    "Nasus",
-    "Wukong"
-   ]
-  },
-  {
-   "name": "Icathia's Fall",
-   "rarity": "Prismatic",
-   "tier": 2,
-   "featured": [
-    "Leona",
-    "Nautilus",
-    "Galio",
-    "Sion",
-    "Ornn"
+    "Kayle",
+    "Xin Zhao",
+    "Volibear",
+    "Yunara",
+    "Azir"
    ]
   },
   {
@@ -3905,31 +3845,31 @@
     "Yasuo",
     "Yone",
     "Draven",
-    "Irelia"
+    "Gangplank"
    ]
   },
   {
-   "name": "Divine Intervention",
-   "rarity": "Gold",
-   "tier": 3,
+   "name": "Icathia's Fall",
+   "rarity": "Prismatic",
+   "tier": 2,
    "featured": [
-    "Yuumi",
-    "Taric",
-    "Lulu",
-    "Thresh",
-    "Renata Glasc"
+    "Nautilus",
+    "Galio",
+    "Leona",
+    "Sion",
+    "Ornn"
    ]
   },
   {
-   "name": "Shrink Ray",
-   "rarity": "Gold",
-   "tier": 3,
+   "name": "Echo Cast",
+   "rarity": "Prismatic",
+   "tier": 2,
    "featured": [
-    "Senna",
-    "Jinx",
-    "Tristana",
-    "Sivir",
-    "Kalista"
+    "Twisted Fate",
+    "Neeko",
+    "Lux",
+    "Blitzcrank",
+    "Hecarim"
    ]
   },
   {
@@ -3940,8 +3880,80 @@
     "Cho'Gath",
     "Evelynn",
     "Lux",
-    "Aurelion Sol",
+    "Caitlyn",
     "Lee Sin"
+   ]
+  },
+  {
+   "name": "Divine Intervention",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Yuumi",
+    "Thresh",
+    "Lulu",
+    "Morgana",
+    "Sona"
+   ]
+  },
+  {
+   "name": "Shrink Ray",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Jinx",
+    "Senna",
+    "Tristana",
+    "Sivir",
+    "Yunara"
+   ]
+  },
+  {
+   "name": "Heavy Is The Crown",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Karthus",
+    "Kai'Sa",
+    "Katarina",
+    "Jhin",
+    "Caitlyn"
+   ]
+  },
+  {
+   "name": "Double Time",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Ryze",
+    "Kassadin",
+    "Brand",
+    "Orianna",
+    "Anivia"
+   ]
+  },
+  {
+   "name": "Rite of Ascension",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Zed",
+    "Pyke",
+    "Pantheon",
+    "Talon",
+    "Kha'Zix"
+   ]
+  },
+  {
+   "name": "Brass Blast",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Morgana",
+    "Zilean",
+    "Lulu",
+    "Twisted Fate",
+    "Bard"
    ]
   },
   {
@@ -3951,81 +3963,33 @@
    "featured": [
     "Zoe",
     "Neeko",
-    "Thresh",
     "Alistar",
-    "Maokai"
+    "Sett",
+    "Pyke"
    ]
   },
   {
-   "name": "Quickstep",
+   "name": "BONK!",
    "rarity": "Gold",
    "tier": 3,
    "featured": [
-    "Darius",
-    "Blitzcrank",
-    "Ahri",
-    "Hecarim",
-    "Sett"
+    "Vayne",
+    "Wukong",
+    "Jax",
+    "Trundle",
+    "Nasus"
    ]
   },
   {
-   "name": "Master of Duality",
+   "name": "Tripleshot",
    "rarity": "Prismatic",
    "tier": 3,
    "featured": [
-    "Kayle",
-    "Xin Zhao",
-    "Yunara",
-    "Gwen",
-    "Kai'Sa"
-   ]
-  },
-  {
-   "name": "Brass Blast",
-   "rarity": "Gold",
-   "tier": 3,
-   "featured": [
-    "Morgana",
-    "Renata Glasc",
-    "Lulu",
-    "Zilean",
-    "Milio"
-   ]
-  },
-  {
-   "name": "Porcupine",
-   "rarity": "Gold",
-   "tier": 3,
-   "featured": [
-    "Leona",
-    "Rammus",
-    "Sion",
-    "Rell",
-    "Poppy"
-   ]
-  },
-  {
-   "name": "Omni Soul",
-   "rarity": "Prismatic",
-   "tier": 3,
-   "featured": [
-    "Xerath",
-    "Jayce",
-    "Miss Fortune",
-    "Aurelion Sol",
-    "Jhin"
-   ]
-  },
-  {
-   "name": "FireFox",
-   "rarity": "Silver",
-   "tier": 3,
-   "featured": [
-    "Ahri",
-    "Twisted Fate",
-    "Orianna",
-    "Mel",
-    "Syndra"
+    "Brand",
+    "Jhin",
+    "Teemo",
+    "Ryze",
+    "LeBlanc"
    ]
   },
   {
@@ -4037,19 +4001,19 @@
     "Gragas",
     "Syndra",
     "Alistar",
-    "Qiyana"
+    "Gnar"
    ]
   },
   {
-   "name": "Holy Snowball",
-   "rarity": "Prismatic",
+   "name": "Apex Inventor",
+   "rarity": "Gold",
    "tier": 3,
    "featured": [
-    "Zoe",
-    "Poppy",
-    "Singed",
-    "Rek'Sai",
-    "Lee Sin"
+    "Tahm Kench",
+    "Dr. Mundo",
+    "Nautilus",
+    "Sion",
+    "Alistar"
    ]
   },
   {
@@ -4061,19 +4025,7 @@
     "Heimerdinger",
     "Malzahar",
     "Shaco",
-    "Azir"
-   ]
-  },
-  {
-   "name": "Slime Time",
-   "rarity": "Silver",
-   "tier": 3,
-   "featured": [
-    "Dr. Mundo",
-    "Tahm Kench",
-    "Maokai",
-    "Thresh",
-    "Swain"
+    "Annie"
    ]
   },
   {
@@ -4085,19 +4037,91 @@
     "Kayle",
     "Jinx",
     "Ashe",
-    "Tristana"
+    "Kog'Maw"
    ]
   },
   {
-   "name": "Apex Inventor",
+   "name": "Porcupine",
    "rarity": "Gold",
    "tier": 3,
    "featured": [
-    "Dr. Mundo",
-    "Tahm Kench",
-    "Thresh",
+    "Rammus",
+    "Leona",
     "Sion",
-    "Maokai"
+    "Rell",
+    "Poppy"
+   ]
+  },
+  {
+   "name": "Outlaw's Grit",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Ambessa",
+    "Kalista",
+    "Yasuo",
+    "Irelia",
+    "Fiora"
+   ]
+  },
+  {
+   "name": "Upgrade Immolate",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Galio",
+    "Leona",
+    "Alistar",
+    "Shen",
+    "Sion"
+   ]
+  },
+  {
+   "name": "Omni Soul",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Jayce",
+    "Miss Fortune",
+    "Tahm Kench",
+    "Xerath",
+    "Aurelion Sol"
+   ]
+  },
+  {
+   "name": "FireFox",
+   "rarity": "Silver",
+   "tier": 3,
+   "featured": [
+    "Ahri",
+    "Twisted Fate",
+    "Orianna",
+    "Syndra",
+    "Singed"
+   ]
+  },
+  {
+   "name": "Quickstep",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Blitzcrank",
+    "Hecarim",
+    "Ahri",
+    "Sett",
+    "Lillia"
+   ]
+  },
+  {
+   "name": "Holy Snowball",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Zoe",
+    "Poppy",
+    "Evelynn",
+    "Lee Sin",
+    "Tahm Kench"
    ]
   },
   {
@@ -4108,68 +4132,8 @@
     "Sett",
     "Yuumi",
     "Lulu",
-    "Milio",
-    "Janna"
-   ]
-  },
-  {
-   "name": "Tripleshot",
-   "rarity": "Prismatic",
-   "tier": 3,
-   "featured": [
-    "Jhin",
-    "Ryze",
-    "Teemo",
-    "LeBlanc",
-    "Cassiopeia"
-   ]
-  },
-  {
-   "name": "Ominous Pact",
-   "rarity": "Prismatic",
-   "tier": 3,
-   "featured": [
-    "Singed",
-    "Vladimir",
-    "Gwen",
-    "Sylas",
-    "Lillia"
-   ]
-  },
-  {
-   "name": "Upgrade Immolate",
-   "rarity": "Silver",
-   "tier": 3,
-   "featured": [
-    "Leona",
-    "Galio",
-    "Shen",
-    "Alistar",
-    "Sion"
-   ]
-  },
-  {
-   "name": "Trusty Weapon",
-   "rarity": "Silver",
-   "tier": 3,
-   "featured": [
-    "Ezreal",
-    "Twisted Fate",
-    "Cassiopeia",
-    "Veigar",
-    "Ziggs"
-   ]
-  },
-  {
-   "name": "Stuck In Here With Me",
-   "rarity": "Prismatic",
-   "tier": 3,
-   "featured": [
-    "Malphite",
-    "Blitzcrank",
-    "Swain",
-    "Dr. Mundo",
-    "Fiddlesticks"
+    "Janna",
+    "Milio"
    ]
   },
   {
@@ -4180,32 +4144,20 @@
     "Soraka",
     "Sona",
     "Yuumi",
-    "Milio",
+    "Nami",
     "Lulu"
    ]
   },
   {
-   "name": "Kill Secured",
-   "rarity": "Silver",
+   "name": "Ominous Pact",
+   "rarity": "Prismatic",
    "tier": 3,
    "featured": [
-    "Pyke",
     "Singed",
-    "Darius",
-    "Pantheon",
-    "Sett"
-   ]
-  },
-  {
-   "name": "Sonata",
-   "rarity": "Gold",
-   "tier": 3,
-   "featured": [
-    "Yuumi",
-    "Sona",
-    "Lulu",
-    "Soraka",
-    "Janna"
+    "Gwen",
+    "Vladimir",
+    "Lillia",
+    "Ryze"
    ]
   },
   {
@@ -4217,7 +4169,79 @@
     "Soraka",
     "Sona",
     "Lulu",
-    "Milio"
+    "Nami"
+   ]
+  },
+  {
+   "name": "Sonata",
+   "rarity": "Gold",
+   "tier": 3,
+   "featured": [
+    "Yuumi",
+    "Sona",
+    "Lulu",
+    "Soraka",
+    "Nami"
+   ]
+  },
+  {
+   "name": "Spirit Bomb",
+   "rarity": "Prismatic",
+   "tier": 3,
+   "featured": [
+    "Sona",
+    "Soraka",
+    "Yuumi",
+    "Milio",
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Tickle Monster",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Vayne",
+    "Kayle",
+    "Bel'Veth",
+    "Kog'Maw",
+    "Kalista"
+   ]
+  },
+  {
+   "name": "Trusty Weapon",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Twisted Fate",
+    "Cassiopeia",
+    "Ezreal",
+    "Ziggs",
+    "Hecarim"
+   ]
+  },
+  {
+   "name": "Stuck In Here With Me",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Malphite",
+    "Swain",
+    "Dr. Mundo",
+    "Nunu & Willump",
+    "Fiddlesticks"
+   ]
+  },
+  {
+   "name": "Kill Secured",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Pyke",
+    "Singed",
+    "Darius",
+    "Pantheon",
+    "Sett"
    ]
   },
   {
@@ -4228,8 +4252,20 @@
     "Vel'Koz",
     "Ekko",
     "Blitzcrank",
-    "Nidalee",
-    "Lux"
+    "Lux",
+    "Nidalee"
+   ]
+  },
+  {
+   "name": "Nature is Healing",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Dr. Mundo",
+    "Singed",
+    "Soraka",
+    "Alistar",
+    "Galio"
    ]
   },
   {
@@ -4237,11 +4273,23 @@
    "rarity": "Gold",
    "tier": 4,
    "featured": [
-    "Thresh",
     "Nautilus",
+    "Thresh",
     "Alistar",
-    "Maokai",
-    "Galio"
+    "Galio",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Stay Resolute",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Alistar",
+    "Hecarim",
+    "Leona",
+    "Nautilus",
+    "Amumu"
    ]
   },
   {
@@ -4250,10 +4298,34 @@
    "tier": 4,
    "featured": [
     "Jayce",
-    "Zed",
     "Pantheon",
-    "Jhin",
-    "Graves"
+    "Varus",
+    "Zed",
+    "Jhin"
+   ]
+  },
+  {
+   "name": "Goldrend",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Miss Fortune",
+    "Mel",
+    "Xerath",
+    "Aurelion Sol",
+    "Malzahar"
+   ]
+  },
+  {
+   "name": "Third Times the Harm",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Katarina",
+    "Bel'Veth",
+    "Vayne",
+    "Twitch",
+    "Kayle"
    ]
   },
   {
@@ -4269,99 +4341,15 @@
    ]
   },
   {
-   "name": "Goldrend",
+   "name": "Squishy Slappy Grab",
    "rarity": "Prismatic",
    "tier": 4,
    "featured": [
-    "Miss Fortune",
-    "Xerath",
-    "Aurelion Sol",
-    "Mel",
-    "Malzahar"
-   ]
-  },
-  {
-   "name": "Fruitify",
-   "rarity": "Silver",
-   "tier": 4,
-   "featured": [
-    "Soraka",
-    "Yuumi",
+    "Tahm Kench",
     "Thresh",
-    "Blitzcrank",
-    "Lulu"
-   ]
-  },
-  {
-   "name": "Stay Resolute",
-   "rarity": "Silver",
-   "tier": 4,
-   "featured": [
-    "Alistar",
-    "Leona",
-    "Hecarim",
     "Nautilus",
-    "Amumu"
-   ]
-  },
-  {
-   "name": "Third Times the Harm",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Bel'Veth",
-    "Katarina",
-    "Vayne",
-    "Yunara",
-    "Kayle"
-   ]
-  },
-  {
-   "name": "Upgrade Ravenous Hydra",
-   "rarity": "Gold",
-   "tier": 4,
-   "featured": [
-    "Ambessa",
-    "Fiora",
-    "Zaahen",
-    "Lee Sin",
-    "Hecarim"
-   ]
-  },
-  {
-   "name": "En Passant",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Fiora",
-    "Singed",
-    "Hecarim",
-    "Yasuo",
-    "Yone"
-   ]
-  },
-  {
-   "name": "Glass Cannon",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Karthus",
-    "Xerath",
-    "Kai'Sa",
-    "Jayce",
-    "Miss Fortune"
-   ]
-  },
-  {
-   "name": "Tickle Monster",
-   "rarity": "Gold",
-   "tier": 4,
-   "featured": [
-    "Kayle",
-    "Vayne",
-    "Kog'Maw",
-    "Bel'Veth",
-    "Kalista"
+    "Sion",
+    "Galio"
    ]
   },
   {
@@ -4372,7 +4360,7 @@
     "Soraka",
     "Sona",
     "Yuumi",
-    "Milio",
+    "Nami",
     "Lulu"
    ]
   },
@@ -4385,7 +4373,55 @@
     "Sona",
     "Soraka",
     "Lulu",
-    "Milio"
+    "Nami"
+   ]
+  },
+  {
+   "name": "Glass Cannon",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Xerath",
+    "Karthus",
+    "Kai'Sa",
+    "Jayce",
+    "Miss Fortune"
+   ]
+  },
+  {
+   "name": "Upgrade Ravenous Hydra",
+   "rarity": "Gold",
+   "tier": 4,
+   "featured": [
+    "Fiora",
+    "Ambessa",
+    "Zaahen",
+    "Lee Sin",
+    "Hecarim"
+   ]
+  },
+  {
+   "name": "En Passant",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Fiora",
+    "Hecarim",
+    "Singed",
+    "Yasuo",
+    "Swain"
+   ]
+  },
+  {
+   "name": "Hellbent",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Bel'Veth",
+    "Yone",
+    "Yasuo",
+    "Swain",
+    "Samira"
    ]
   },
   {
@@ -4396,32 +4432,8 @@
     "Lillia",
     "Jhin",
     "Miss Fortune",
-    "Pyke",
-    "Hecarim"
-   ]
-  },
-  {
-   "name": "Stats on Stats on Stats!",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Jayce",
-    "Tahm Kench",
-    "Gangplank",
-    "Rammus",
-    "Kai'Sa"
-   ]
-  },
-  {
-   "name": "Empowered By The Faithful",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Sona",
-    "Soraka",
-    "Yuumi",
-    "Milio",
-    "Lulu"
+    "Singed",
+    "Pyke"
    ]
   },
   {
@@ -4433,19 +4445,43 @@
     "Sona",
     "Lulu",
     "Yuumi",
-    "Milio"
+    "Nami"
    ]
   },
   {
-   "name": "Nature is Healing",
-   "rarity": "Gold",
+   "name": "Fruitify",
+   "rarity": "Silver",
    "tier": 4,
    "featured": [
-    "Dr. Mundo",
-    "Singed",
     "Soraka",
+    "Yuumi",
+    "Nami",
     "Thresh",
-    "Galio"
+    "Lulu"
+   ]
+  },
+  {
+   "name": "Empowered By The Faithful",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Sona",
+    "Soraka",
+    "Yuumi",
+    "Milio",
+    "Nami"
+   ]
+  },
+  {
+   "name": "Stats on Stats on Stats!",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Jayce",
+    "Kai'Sa",
+    "Tahm Kench",
+    "Gangplank",
+    "Xerath"
    ]
   },
   {
@@ -4454,10 +4490,10 @@
    "tier": 4,
    "featured": [
     "Ashe",
-    "Tristana",
     "Twitch",
-    "Kog'Maw",
-    "Xayah"
+    "Tristana",
+    "Yunara",
+    "Kog'Maw"
    ]
   },
   {
@@ -4468,20 +4504,20 @@
     "Karthus",
     "Ashe",
     "Shaco",
-    "Nidalee",
-    "Malphite"
+    "Gangplank",
+    "Nidalee"
    ]
   },
   {
-   "name": "Hands off the Talent",
-   "rarity": "Silver",
+   "name": "Rejuvenation",
+   "rarity": "Gold",
    "tier": 4,
    "featured": [
-    "Caitlyn",
-    "Jhin",
-    "Senna",
-    "Jinx",
-    "Yunara"
+    "Soraka",
+    "Lee Sin",
+    "Taric",
+    "Tahm Kench",
+    "Zyra"
    ]
   },
   {
@@ -4497,6 +4533,18 @@
    ]
   },
   {
+   "name": "Hands off the Talent",
+   "rarity": "Silver",
+   "tier": 4,
+   "featured": [
+    "Caitlyn",
+    "Jhin",
+    "Senna",
+    "Jinx",
+    "Yunara"
+   ]
+  },
+  {
    "name": "Veil of Warding",
    "rarity": "Silver",
    "tier": 4,
@@ -4504,44 +4552,20 @@
     "Zed",
     "Zoe",
     "Pantheon",
-    "Graves",
-    "Talon"
+    "Twitch",
+    "Katarina"
    ]
   },
   {
-   "name": "Rejuvenation",
-   "rarity": "Gold",
+   "name": "Protein Shake",
+   "rarity": "Prismatic",
    "tier": 4,
    "featured": [
     "Soraka",
-    "Lee Sin",
-    "Rammus",
+    "Sona",
+    "Milio",
     "Taric",
-    "Tahm Kench"
-   ]
-  },
-  {
-   "name": "Totentanz",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Zed",
-    "Viego",
-    "Master Yi",
-    "Rengar",
-    "Talon"
-   ]
-  },
-  {
-   "name": "Hellbent",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Yasuo",
-    "Ambessa",
-    "Zaahen",
-    "Viego",
-    "Irelia"
+    "Janna"
    ]
   },
   {
@@ -4552,32 +4576,20 @@
     "Senna",
     "Sona",
     "Bard",
-    "Renata Glasc",
-    "Nami"
+    "Nami",
+    "Renata Glasc"
    ]
   },
   {
-   "name": "Protein Shake",
+   "name": "Hand of Baron",
    "rarity": "Prismatic",
    "tier": 4,
    "featured": [
-    "Soraka",
-    "Sona",
-    "Janna",
-    "Taric",
-    "Ivern"
-   ]
-  },
-  {
-   "name": "Squishy Slappy Grab",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Thresh",
-    "Nautilus",
-    "Sion",
-    "Galio",
-    "Leona"
+    "Heimerdinger",
+    "Taliyah",
+    "Xerath",
+    "Aurelion Sol",
+    "Malzahar"
    ]
   },
   {
@@ -4587,21 +4599,21 @@
    "featured": [
     "Morgana",
     "Aurelion Sol",
-    "Seraphine",
-    "Zyra",
-    "Twisted Fate"
+    "Hwei",
+    "Twisted Fate",
+    "Singed"
    ]
   },
   {
-   "name": "Spirit Bomb",
+   "name": "Totentanz",
    "rarity": "Prismatic",
    "tier": 4,
    "featured": [
-    "Soraka",
-    "Sona",
-    "Yuumi",
-    "Milio",
-    "Lulu"
+    "Viego",
+    "Rengar",
+    "Nocturne",
+    "Yone",
+    "Zed"
    ]
   },
   {
@@ -4611,21 +4623,21 @@
    "featured": [
     "Smolder",
     "Aurelion Sol",
-    "Senna",
     "Veigar",
+    "Senna",
     "Nasus"
    ]
   },
   {
-   "name": "Hand of Baron",
-   "rarity": "Prismatic",
+   "name": "Shark Bait",
+   "rarity": "Gold",
    "tier": 4,
    "featured": [
-    "Heimerdinger",
-    "Xerath",
-    "Malzahar",
-    "Viktor",
-    "Taliyah"
+    "Nunu & Willump",
+    "Udyr",
+    "Singed",
+    "Galio",
+    "Lissandra"
    ]
   },
   {
@@ -4637,7 +4649,7 @@
     "Anivia",
     "Jarvan IV",
     "Ornn",
-    "Azir"
+    "Taliyah"
    ]
   },
   {
@@ -4661,7 +4673,7 @@
     "Sona",
     "Yuumi",
     "Lulu",
-    "Milio"
+    "Nami"
    ]
   },
   {
@@ -4672,8 +4684,20 @@
     "Singed",
     "Galio",
     "Alistar",
-    "Rakan",
-    "Poppy"
+    "Poppy",
+    "Rell"
+   ]
+  },
+  {
+   "name": "Group Hug",
+   "rarity": "Prismatic",
+   "tier": 4,
+   "featured": [
+    "Yuumi",
+    "Lulu",
+    "Karma",
+    "Janna",
+    "Ivern"
    ]
   },
   {
@@ -4685,19 +4709,19 @@
     "Pyke",
     "Yasuo",
     "Irelia",
-    "Kassadin"
+    "Zed"
    ]
   },
   {
-   "name": "Adaptive Ward",
+   "name": "Sound Barrier",
    "rarity": "Silver",
    "tier": 4,
    "featured": [
-    "Hecarim",
-    "Dr. Mundo",
-    "K'Sante",
-    "Aatrox",
-    "Lillia"
+    "Sona",
+    "Yuumi",
+    "Milio",
+    "Janna",
+    "Ivern"
    ]
   },
   {
@@ -4707,45 +4731,21 @@
    "featured": [
     "Singed",
     "Pyke",
-    "Alistar",
     "Sion",
-    "Udyr"
-   ]
-  },
-  {
-   "name": "Shark Bait",
-   "rarity": "Gold",
-   "tier": 4,
-   "featured": [
     "Udyr",
-    "Singed",
-    "Malphite",
-    "Blitzcrank",
-    "Pyke"
+    "Blitzcrank"
    ]
   },
   {
-   "name": "Group Hug",
-   "rarity": "Prismatic",
+   "name": "Adaptive Ward",
+   "rarity": "Silver",
    "tier": 4,
    "featured": [
-    "Yuumi",
-    "Lulu",
-    "Janna",
-    "Karma",
-    "Ivern"
-   ]
-  },
-  {
-   "name": "King Me",
-   "rarity": "Prismatic",
-   "tier": 4,
-   "featured": [
-    "Kai'Sa",
-    "Jhin",
-    "Aurelion Sol",
-    "Shaco",
-    "Ashe"
+    "Hecarim",
+    "Aatrox",
+    "Illaoi",
+    "Zac",
+    "Lillia"
    ]
   },
   {
@@ -4753,11 +4753,11 @@
    "rarity": "Gold",
    "tier": 4,
    "featured": [
-    "Nidalee",
     "Sivir",
     "Yuumi",
-    "Vel'Koz",
-    "Malzahar"
+    "Nidalee",
+    "Malzahar",
+    "Gnar"
    ]
   },
   {
@@ -4766,9 +4766,9 @@
    "tier": 4,
    "featured": [
     "Sona",
-    "Ivern",
     "Soraka",
     "Lulu",
+    "Nami",
     "Milio"
    ]
   },
@@ -4778,8 +4778,8 @@
    "tier": 4,
    "featured": [
     "Blitzcrank",
-    "Tahm Kench",
     "Urgot",
+    "Tahm Kench",
     "Thresh",
     "Volibear"
    ]
@@ -4790,22 +4790,10 @@
    "tier": 4,
    "featured": [
     "Ornn",
-    "Thresh",
     "Braum",
-    "Poppy",
-    "Sejuani"
-   ]
-  },
-  {
-   "name": "Sound Barrier",
-   "rarity": "Silver",
-   "tier": 4,
-   "featured": [
-    "Sona",
-    "Ivern",
-    "Yuumi",
-    "Lulu",
-    "Milio"
+    "Thresh",
+    "Tahm Kench",
+    "Blitzcrank"
    ]
   },
   {
@@ -4828,8 +4816,8 @@
     "Dr. Mundo",
     "Singed",
     "Fiddlesticks",
-    "Aatrox",
-    "Alistar"
+    "Alistar",
+    "Aatrox"
    ]
   },
   {
@@ -4841,18 +4829,30 @@
     "Zeri",
     "Aatrox",
     "Jax",
-    "Renekton"
+    "Olaf"
+   ]
+  },
+  {
+   "name": "King Me",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Kai'Sa",
+    "Jayce",
+    "Gangplank",
+    "Ezreal",
+    "Tahm Kench"
    ]
   },
   {
    "name": "Mighty Shield",
    "rarity": "Silver",
-   "tier": 4,
+   "tier": 5,
    "featured": [
-    "Shen",
-    "Diana",
     "Rumble",
-    "Sion",
+    "Diana",
+    "Shen",
+    "Annie",
     "Ambessa"
    ]
   },
@@ -4862,10 +4862,10 @@
    "tier": 5,
    "featured": [
     "Senna",
-    "Lulu",
     "Bard",
+    "Lulu",
     "Sona",
-    "Renata Glasc"
+    "Ivern"
    ]
   },
   {
@@ -4905,27 +4905,27 @@
    ]
   },
   {
+   "name": "Spiritual Purification",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Malphite",
+    "Brand",
+    "Pyke",
+    "Karthus",
+    "Lissandra"
+   ]
+  },
+  {
    "name": "Critical Missile",
    "rarity": "Gold",
    "tier": 5,
    "featured": [
     "Jinx",
     "Caitlyn",
-    "Jhin",
     "Ashe",
-    "Yunara"
-   ]
-  },
-  {
-   "name": "Spiritual Purification",
-   "rarity": "Gold",
-   "tier": 5,
-   "featured": [
-    "Pyke",
-    "Malphite",
-    "Karthus",
-    "Brand",
-    "Jayce"
+    "Lucian",
+    "Jhin"
    ]
   },
   {
@@ -4935,7 +4935,7 @@
    "featured": [
     "Dr. Mundo",
     "Sett",
-    "Cho'Gath",
+    "Sion",
     "Leona",
     "Maokai"
    ]
@@ -4947,9 +4947,21 @@
    "featured": [
     "Vayne",
     "Caitlyn",
-    "Jhin",
     "Jinx",
-    "Tristana"
+    "Jhin",
+    "Twitch"
+   ]
+  },
+  {
+   "name": "Surge Field",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Jayce",
+    "Xerath",
+    "Miss Fortune",
+    "Karthus",
+    "Ashe"
    ]
   },
   {
@@ -4958,10 +4970,10 @@
    "tier": 5,
    "featured": [
     "Brand",
-    "Teemo",
-    "Lillia",
+    "Aurelion Sol",
     "Morgana",
-    "Aurelion Sol"
+    "Teemo",
+    "Malzahar"
    ]
   },
   {
@@ -4971,9 +4983,21 @@
    "featured": [
     "Brand",
     "Morgana",
-    "Malzahar",
-    "Zyra",
-    "Lillia"
+    "Lillia",
+    "Mel",
+    "Malzahar"
+   ]
+  },
+  {
+   "name": "Poro Blaster",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Brand",
+    "Mel",
+    "Morgana",
+    "Ahri",
+    "Xerath"
    ]
   },
   {
@@ -4983,21 +5007,9 @@
    "featured": [
     "Blitzcrank",
     "Malphite",
-    "Zoe",
-    "Leona",
-    "Yasuo"
-   ]
-  },
-  {
-   "name": "DropBear",
-   "rarity": "Prismatic",
-   "tier": 5,
-   "featured": [
-    "Karthus",
-    "Malphite",
-    "Sion",
-    "Udyr",
-    "Blitzcrank"
+    "Pyke",
+    "Yasuo",
+    "Thresh"
    ]
   },
   {
@@ -5007,9 +5019,33 @@
    "featured": [
     "Dr. Mundo",
     "Swain",
+    "Tahm Kench",
+    "Darius",
+    "Maokai"
+   ]
+  },
+  {
+   "name": "Snowball Roulette",
+   "rarity": "Gold",
+   "tier": 5,
+   "featured": [
+    "Blitzcrank",
     "Cho'Gath",
-    "Sylas",
-    "Tahm Kench"
+    "Morgana",
+    "Malphite",
+    "Nautilus"
+   ]
+  },
+  {
+   "name": "DropBear",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Karthus",
+    "Sion",
+    "Galio",
+    "Malphite",
+    "Amumu"
    ]
   },
   {
@@ -5019,45 +5055,9 @@
    "featured": [
     "Singed",
     "Blitzcrank",
-    "Lillia",
-    "Nunu & Willump",
-    "Hecarim"
-   ]
-  },
-  {
-   "name": "Snowball Roulette",
-   "rarity": "Gold",
-   "tier": 5,
-   "featured": [
-    "Blitzcrank",
-    "Sett",
-    "Neeko",
-    "Swain",
-    "Morgana"
-   ]
-  },
-  {
-   "name": "Poro Blaster",
-   "rarity": "Gold",
-   "tier": 5,
-   "featured": [
-    "Vel'Koz",
-    "Brand",
-    "Xerath",
-    "Ahri",
-    "Mel"
-   ]
-  },
-  {
-   "name": "Surge Field",
-   "rarity": "Prismatic",
-   "tier": 5,
-   "featured": [
-    "Anivia",
-    "Brand",
-    "Aurelion Sol",
-    "Vel'Koz",
-    "Swain"
+    "Hecarim",
+    "Dr. Mundo",
+    "Rakan"
    ]
   },
   {
@@ -5067,9 +5067,21 @@
    "featured": [
     "Rengar",
     "Shaco",
-    "Nidalee",
+    "Kha'Zix",
     "Pyke",
-    "Qiyana"
+    "Zed"
+   ]
+  },
+  {
+   "name": "Laser Heal",
+   "rarity": "Prismatic",
+   "tier": 5,
+   "featured": [
+    "Soraka",
+    "Janna",
+    "Milio",
+    "Thresh",
+    "Lulu"
    ]
   },
   {
@@ -5078,22 +5090,10 @@
    "tier": 5,
    "featured": [
     "Blitzcrank",
-    "Pantheon",
-    "Pyke",
-    "Shaco",
-    "Lee Sin"
-   ]
-  },
-  {
-   "name": "Laser Heal",
-   "rarity": "Prismatic",
-   "tier": 5,
-   "featured": [
-    "Yuumi",
-    "Sona",
-    "Soraka",
-    "Seraphine",
-    "Thresh"
+    "Malphite",
+    "Sylas",
+    "Jarvan IV",
+    "Pyke"
    ]
   },
   {
@@ -5101,10 +5101,10 @@
    "rarity": "Prismatic",
    "tier": 5,
    "featured": [
-    "Soraka",
     "Lulu",
     "Yuumi",
-    "Nami",
+    "Soraka",
+    "Seraphine",
     "Sona"
    ]
   },
@@ -5113,11 +5113,11 @@
    "rarity": "Prismatic",
    "tier": 5,
    "featured": [
-    "Shen",
-    "Tahm Kench",
-    "Blitzcrank",
-    "Rammus",
-    "Cho'Gath"
+    "Zed",
+    "Nautilus",
+    "Garen",
+    "Poppy",
+    "Blitzcrank"
    ]
   },
   {
@@ -5125,11 +5125,11 @@
    "rarity": "Prismatic",
    "tier": 5,
    "featured": [
-    "Hwei",
-    "Nami",
-    "Heimerdinger",
-    "Annie",
-    "Morgana"
+    "Karma",
+    "Miss Fortune",
+    "Kog'Maw",
+    "Renata Glasc",
+    "Sylas"
    ]
   },
   {
@@ -5137,11 +5137,11 @@
    "rarity": "Prismatic",
    "tier": 5,
    "featured": [
-    "Singed",
-    "Kai'Sa",
-    "Vayne",
-    "Tahm Kench",
-    "Ezreal"
+    "Ezreal",
+    "Jhin",
+    "Pantheon",
+    "Swain",
+    "Cho'Gath"
    ]
   }
  ]

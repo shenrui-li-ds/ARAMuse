@@ -140,10 +140,11 @@ public enum Tempo {
             (rule.startSeconds == nil || (s.seconds ?? -1) >= Double(rule.startSeconds!)) &&
             (rule.endSeconds == nil || (s.seconds ?? .infinity) <= Double(rule.endSeconds!))
         if !inWindow { out.details.append("Outside configured level or time window") }
-        let goal = quest ? 3084 : (inWindow ? rule.item : nil)
-        let target = [goal,plan?.path.first?.id].compactMap{$0}.first { Shopper.purchase($0,bag) != nil }
+        let shoppingQuest = Quest.next(picks,bag) != nil
+        let goal = shoppingQuest ? plan?.path.first?.id : quest ? 3084 : (inWindow ? rule.item : nil)
+        let target = [goal,plan?.path.first?.id].compactMap{$0}.first { Shopper.purchase($0,bag,hydra:picks.contains("Ultra Hydra")) != nil }
         var itemGain = 0
-        if let id = target, let item = ShopItem.get(id), let purchase = Shopper.purchase(id,bag) {
+        if let id = target, let item = ShopItem.get(id), let purchase = Shopper.purchase(id,bag,hydra:picks.contains("Ultra Hydra")) {
             out.item = item.name
             out.cost = purchase.cost
             let ult = rule.spell == "R" && rule.targetHaste == nil

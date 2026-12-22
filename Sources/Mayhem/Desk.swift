@@ -17,10 +17,50 @@ import MayhemCore
     }
     private let strategyFile = URL.applicationSupportDirectory.appending(path:"ARAMuse/strategies.json")
     private let logFile = URL.applicationSupportDirectory.appending(path:"ARAMuse/builds-" + Catalog.shared.version + ".json")
-    @Published private(set) var catalog = (try? Strategy.load()) ?? []
+    @Published private(set) var catalog = GuideData.merged((try? Strategy.load()) ?? [])
     @Published private(set) var book = StrategyBook()
     @Published private(set) var strategy: StrategyPlan?
     @Published var risk = Risk.defaultMode { didSet { recalculate() } }
+    @Published var route:String? { didSet { recalculate() } }
+    @Published private(set) var learned = [String:LearnedPair]()
+    @Published private(set) var online:PublicGuides?
+    @Published private(set) var lookupStatus:String?
+    @Published private(set) var lookingUp = false
+    private var lastLookup = Date.distantPast
+    private var offline = (try? Strategy.load()) ?? []
+    private var lookupGeneration = 0
+    func lookup() {
+        guard !lookingUp, let hero = Catalog.shared.champion(state.teams.allies[0]) else { return }
+        guard Date().timeIntervalSince(lastLookup) >= 60 else {
+            lookupStatus = "Wait one minute between checks."
+            return
+        }
+        let generation = lookupGeneration
+        lastLookup = Date()
+        lookingUp = true
+        lookupStatus = nil
+        Task {
+            defer { lookingUp = false }
+            do {
+                let response = try await PublicGuides.fetch(hero)
+                guard generation == lookupGeneration, state.teams.allies[0] == hero.name else { return }
+                online = response
+                mergeGuides()
+                recalculate()
+            } catch {
+                guard generation == lookupGeneration else { return }
+                lookupStatus = "Lookup unavailable or patch mismatch. Keeping the last valid data."
+            }
+        }
+    }
+    private func mergeGuides() {
+        // Custom IDs always win. Refresh matching bundled combos in memory.
+        let additional = (online?.combos ?? []).filter { item in !offline.contains { $0.id == item.id } }
+        catalog = GuideData.merged(offline + additional)
+    }
+    var directions:[RouteFit] {
+        RouteFit.rank(state.teams,state.hand.picks,state.shop,pin:route,strategy:strategy)
+    }
     @Published var pin: String? { didSet { recalculate() } }
     @Published var buildWarning: String?
     private var writable = true
@@ -36,25 +76,29 @@ import MayhemCore
             if !FileManager.default.fileExists(atPath:strategyFile.path) {
                 try FileManager.default.copyItem(at:Strategy.bundled,to:strategyFile)
             }
-            catalog = try Strategy.load(strategyFile)
-            buildWarning = nil
+            offline = try Strategy.load(strategyFile)
+            mergeGuides()
+            buildWarning = GuideData.current == nil ? "Patch guides unavailable · Using local strategies" : nil
             if let pin, !catalog.contains(where:{$0.id == pin}) { self.pin = nil }
             recalculate()
         } catch { buildWarning = error.localizedDescription }
     }
     func recalculate() {
         revisionBuild += 1
-        let token = revisionBuild, s = state, list = catalog, mode = risk, selected = pin
+        let token = revisionBuild, s = state, list = catalog, mode = risk, selected = pin, focus = route
         let observations = s.mode == .live ? history : OfferHistory()
         let results = s.mode == .live ? book : StrategyBook()
+        learned = [:]
         strategy = nil
         guard !s.teams.allies[0].isEmpty else { return }
         Task {
             let result = await Task.detached(priority:.userInitiated) {
-                StrategyPlan.make(s,list,mode,selected,history:observations,book:results)
+                let plan = StrategyPlan.make(s,list,mode,selected,history:observations,book:results,route:focus)
+                return (plan,results.interactions(s.teams.allies[0],picks:s.hand.picks))
             }.value
             guard token == revisionBuild else { return }
-            strategy = result
+            strategy = result.0
+            learned = result.1
             recordGame()
         }
     }
@@ -100,8 +144,14 @@ import MayhemCore
         didSet {
             let reset = oldValue.mode != state.mode || oldValue.teams.allies.first != state.teams.allies.first ||
                 (state.seconds ?? 0) < (oldValue.seconds ?? 0) - 5
-            if reset { pin = nil; targetAH = nil }
-            if reset || oldValue.hand.picks != state.hand.picks || oldValue.hand.offers != state.hand.offers ||
+            if reset {
+                lookupGeneration += 1
+                online = nil
+                lookupStatus = nil
+                mergeGuides()
+                pin = nil; route = nil; targetAH = nil
+            }
+            if reset || oldValue.teams != state.teams || oldValue.shop.owned != state.shop.owned || oldValue.shop.enemy != state.shop.enemy || oldValue.hand.picks != state.hand.picks || oldValue.hand.offers != state.hand.offers ||
                 oldValue.hand.spent != state.hand.spent || oldValue.hand.golden != state.hand.golden ||
                 oldValue.hand.seen != state.hand.seen { recalculate() }
             var next = layout

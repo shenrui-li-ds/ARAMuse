@@ -19,7 +19,7 @@ public struct AugmentStats: Decodable {
 public struct RollOdds {
     public let rarity: String
     public let total, improve, beatBest: Int
-    public let improveRate, bestRate: Double
+    public let improveRate, bestRate, expectedGain: Double
     public let samples, matching: Int
     public var confidence: String {
         matching >= 200 ? "High" : matching >= 30 ? "Medium" : "Low"
@@ -52,6 +52,7 @@ struct OfferPool {
         return RollOdds(rarity:rarity,total:entries.count,improve:better.count,beatBest:winners.count,
             improveRate:better.reduce(0) { $0 + $1.weight } / total,
             bestRate:winners.reduce(0) { $0 + $1.weight } / total,
+            expectedGain:winners.reduce(0) { $0 + Double($1.score-best)*$1.weight } / total,
             samples:sample.total,matching:sample.matched)
     }
 }

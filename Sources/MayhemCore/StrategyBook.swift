@@ -25,10 +25,18 @@ public struct StrategyGame: Codable, Identifiable {
 public struct StrategyBook: Codable {
     public var games = [StrategyGame]()
     public init() {}
-    public func adjustment(_ id:String,_ champion:String) -> Int {
-        let known = games.filter { $0.champion == champion && $0.attempts.contains(id) && $0.result != nil }
-        let wins = known.filter { $0.result == "Win" }.count
-        return Int((Double(2*wins-known.count)*8 / Double(known.count+12)).rounded())
+    public func adjustment(_ id:String,_ champion:String,completion:Int? = nil) -> Int {
+        let known = games.filter { $0.champion == champion && $0.attempts.contains(id) &&
+            ($0.result == "Win" || $0.result == "Loss") }
+        func points(_ sample:[StrategyGame]) -> Double {
+            let wins = sample.filter { $0.result == "Win" }.count
+            return Double(2*wins-sample.count)*8 / Double(sample.count+12)
+        }
+        guard let completion else { return Int(points(known).rounded()) }
+        let p = Double(max(0,min(100,completion))) / 100
+        let hit = points(known.filter { $0.completed.contains(id) })
+        let miss = points(known.filter { !$0.completed.contains(id) })
+        return Int((hit*p + miss*(1-p)).rounded())
     }
     public mutating func observe(_ s:Session, start:Double, plan:StrategyPlan?, catalog:[Strategy],
                                  snapshot:Game? = nil, offers:[String] = []) {
@@ -62,5 +70,48 @@ public struct StrategyBook: Codable {
             }
         }
         games.append(g)
+    }
+}
+
+public struct LearnedPair { public let label:String; public let bonus:Int }
+
+public struct PairEvidence {
+    public let both, smallest, bonus:Int
+    public let lift:Double
+    public var confidence:String { smallest < 5 ? "Insufficient" : smallest < 20 ? "Low" : smallest < 60 ? "Medium" : "High" }
+}
+
+extension StrategyBook {
+    // Four same-champion cohorts. A shared prior limits noise in small cells.
+    public func pair(_ a:String,_ b:String,champion:String) -> PairEvidence {
+        var n = [0,0,0,0], wins = n
+        for g in games where g.champion == champion && (g.result == "Win" || g.result == "Loss") {
+            let i = (g.picks.contains(a) ? 1 : 0) + (g.picks.contains(b) ? 2 : 0)
+            n[i] += 1
+            if g.result == "Win" { wins[i] += 1 }
+        }
+        let minCount = n.min() ?? 0
+        let prior = Double(1+wins.reduce(0,+))/Double(2+n.reduce(0,+))
+        let rates = n.indices.map { (Double(wins[$0])+12*prior)/Double(n[$0]+12) }
+        let lift = rates[3]-rates[2]-rates[1]+rates[0]
+        let points = minCount < 5 ? 0 : min(8,max(-8,Int((lift*24).rounded())))
+        return PairEvidence(both:n[3],smallest:minCount,bonus:points,lift:lift)
+    }
+    public func interactions(_ champion:String, picks:[String]) -> [String:LearnedPair] {
+        guard !picks.isEmpty else { return [:] }
+        let observed = games.filter { $0.champion == champion && $0.result != nil }
+        guard observed.count >= 20 else { return [:] }
+        var result = [String:LearnedPair]()
+        for title in Set(observed.flatMap(\.picks)).subtracting(picks) {
+            for pick in picks {
+                let e = pair(title,pick,champion:champion)
+                if e.smallest >= 5 {
+                    let label = String(format:"%@ + %@ · %d together · %+.1f pp interaction · %@",title,pick,e.both,e.lift*100,e.confidence)
+                    result[title] = LearnedPair(label:label,bonus:e.bonus)
+                    break
+                }
+            }
+        }
+        return result
     }
 }

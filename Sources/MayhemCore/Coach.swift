@@ -22,6 +22,9 @@ public struct Comparison {
 
 struct Matchup {
     var strategy: StrategyPlan?
+    var fit: RouteFit?
+    var learned = [String:LearnedPair]()
+    var level = 0
     let me: Champion
     let dive, poke, thick, noFront: Bool
     let plan, alternative: String
@@ -156,20 +159,24 @@ struct Matchup {
         if let pick = picks.first(where: { p in p != a.name && pairs.contains { $0.contains(p) && $0.contains(a.name) } }) {
             add(10,"Combines with " + pick)
         }
+        mechanics(a.name,add:add)
         if let p = strategy {
             let points = p.bonus(a.name)
             if points != 0 { add(points,p.build.name + " · " + p.risk.rawValue) }
         }
         if reasons.isEmpty { reasons.append("Overall tier only") }
-        return Option(stats:stats, score: score, reasons: reasons)
+        return Option(stats:stats, score: max(1,score), reasons: reasons)
     }
 }
 
 public enum Coach {
-    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop(), history: OfferHistory = OfferHistory(), strategy: StrategyPlan? = nil) -> Comparison {
+    public static func compare(_ teams: Teams, _ hand: Round, shop: Shop = Shop(), history: OfferHistory = OfferHistory(), strategy: StrategyPlan? = nil, route:String? = nil, level:Int? = nil, learned:[String:LearnedPair] = [:]) -> Comparison {
         let db = Catalog.shared
         var context = Matchup(teams, picks: hand.picks, shop:shop)
         context?.strategy = strategy
+        context?.fit = RouteFit.rank(teams,hand.picks,shop,pin:route,strategy:strategy).first
+        context?.level = level ?? 0
+        context?.learned = learned
         let options = hand.offers.map { title -> Option in
             guard let a = db.augment(title), let context else { return Option(stats:nil, score: 0, reasons: []) }
             return context.rate(a)
@@ -180,7 +187,7 @@ public enum Coach {
         var roll: Int?
         var text = "Fill all three slots to compare."
         if let winner, let context {
-            var gain = 0.55
+            var gain = 0.0
             var cache = [String:OfferPool]()
             text = "Keep your options. No clear reroll edge."
             for i in options.indices where !hand.spent.contains(i) {
@@ -191,11 +198,13 @@ public enum Coach {
                 guard !pool.entries.isEmpty else { continue }
                 let model = pool.odds(slot:options[i].score,best:options[winner].score)
                 odds[i] = model
-                let delta = model.improveRate
-                if i != winner && model.beatBest > 0 && delta > gain {
+                // Each slot has its own reroll. Preserve the winner and prefer the
+                // greatest expected gain over it, breaking ties by weaker fallback.
+                let delta = model.expectedGain
+                if i != winner && delta > 0 && (delta > gain || (delta == gain && options[i].score < options[roll ?? winner].score)) {
                     gain = delta
                     roll = i
-                    text = "Roll #\(i+1) · \(model.percent(model.improveRate)) modeled improvement. Keep #\(winner+1)."
+                    text = "Roll #\(i+1) · \(model.percent(model.bestRate)) to beat best. Keep #\(winner+1)."
                 }
             }
         }

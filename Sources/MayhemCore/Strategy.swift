@@ -19,6 +19,7 @@ public struct Strategy: Codable, Identifiable {
     public static var bundled: URL { Catalog.resources.url(forResource:"strategies",withExtension:"json")! }
     public static func load(_ file: URL? = nil) throws -> [Strategy] {
         let list = try JSONDecoder().decode([Strategy].self,from:Data(contentsOf:file ?? bundled))
+            .filter { !($0.experimental && $0.source == "ARAMMayhem.net 26.23") }
         let cards = Set(Catalog.shared.augments.map(\.name))
         var ids = Set<String>()
         for s in list {
@@ -52,6 +53,11 @@ public struct StrategyPlan {
     public let pinned: Bool
     public let odds: Completion
     public let learned: Int
+    public struct Alternative {
+        public let build: Strategy
+        public let odds: Completion
+    }
+    public var alternatives = [Alternative]()
     public var progress: Int { build.groups.count - build.missing(picks).count }
     public var active: Bool { build.viable(picks) || (progress > 0 && (pinned || risk == .highRoll || progress >= 2)) && odds.viable > 0 }
     public var status: String {
@@ -63,16 +69,19 @@ public struct StrategyPlan {
         guard status != "Pivot" else { return 0 }
         if build.avoid.contains(title) { return active || pinned ? -45 : 0 }
         let needed = build.missing(picks).contains { $0.contains(title) }
-        guard needed || build.extras.contains(title) else { return 0 }
+        let shared = alternatives.filter { $0.odds.viable > 0 && $0.build.missing(picks).contains { $0.contains(title) } }.count
+        let overlap = pinned || risk == .consistent ? 0 : shared*3
+        guard needed || build.extras.contains(title) else { return overlap }
         let completes = build.viable(picks + [title])
         if !needed { return active ? 10 : 0 }
         let base = risk == .consistent ? 0 : risk == .highRoll ? 29 : progress > 0 ? 14 : 3
-        return max(0,base + (pinned ? 24 : 0) + (completes ? 22 : min(8,odds.viable/10)) + learned)
+        return max(0,base + overlap + (pinned ? 24 : 0) + (completes ? 22 : min(8,odds.viable/10)) + learned)
     }
     public static func make(_ s:Session,_ catalog:[Strategy],_ risk:Risk,_ pin:String?,
-                            history:OfferHistory = OfferHistory(),book:StrategyBook = StrategyBook()) -> Self? {
+                            history:OfferHistory = OfferHistory(),book:StrategyBook = StrategyBook(),route:String? = nil) -> Self? {
         let me = s.teams.allies[0], picks = s.hand.picks
         let choices = catalog.filter { $0.champions.contains(me) }
+        let focus = RouteFit.rank(s.teams,picks,s.shop,pin:route).first
         func priority(_ b:Strategy) -> Int {
             if b.id == pin { return 10000 }
             if (b.experimental && risk != .highRoll) || !b.possible(picks) { return -1 }
@@ -83,10 +92,31 @@ public struct StrategyPlan {
             guard progress > 0 || offered > 0 else { return -1 }
             let support = b.extras.filter(picks.contains).count
             let ready = missing.isEmpty ? 500 : 0
-            return ready + progress*50 + offered*15 - missing.count*3 + support*9 + book.adjustment(b.id,me)
+            let traps = missing.filter { group in group.allSatisfy { focus?.route.traps.contains($0) == true } }.count
+            let inventory = b.items.filter(s.shop.owned.contains).count
+            let fit = b.items.filter { focus?.route.items.contains($0) == true }.count
+            let chase = risk == .highRoll && b.groups.count >= 3 ? 10 : 0
+            let priority = ready + progress*50 + offered*15 - missing.count*3 + support*9
+            return priority + inventory*6 + min(4,fit) + chase - traps*15 + book.adjustment(b.id,me)
         }
-        guard let b = choices.max(by:{ priority($0) < priority($1) }), priority(b) >= 0 else { return nil }
-        return Self(build:b,picks:picks,risk:risk,pinned:b.id == pin,odds:b.simulate(s,history),learned:book.adjustment(b.id,me))
+        var shortlist = [(Strategy,Int)]()
+        for b in choices {
+            let weight = priority(b)
+            if weight >= 0 { shortlist.append((b,weight)) }
+        }
+        shortlist.sort { $0.1 == $1.1 ? $0.0.id < $1.0.id : $0.1 > $1.1 }
+        var plans = [(Alternative,Int)]()
+        for (b,weight) in shortlist.prefix(3) {
+            let odds = b.simulate(s,history)
+            let chance = risk == .highRoll ? odds.viable/20 : odds.viable/5
+            let outlook = book.adjustment(b.id,me,completion:odds.viable) - book.adjustment(b.id,me)
+            plans.append((Alternative(build:b,odds:odds),weight + chance + outlook - (odds.viable == 0 ? 100 : 0)))
+        }
+        plans.sort { $0.1 == $1.1 ? $0.0.build.id < $1.0.build.id : $0.1 > $1.1 }
+        guard let main = plans.first?.0 else { return nil }
+        let b = main.build
+        return Self(build:b,picks:picks,risk:risk,pinned:b.id == pin,odds:main.odds,
+                    learned:book.adjustment(b.id,me,completion:main.odds.viable),alternatives:plans.dropFirst().map { $0.0 })
     }
 }
 

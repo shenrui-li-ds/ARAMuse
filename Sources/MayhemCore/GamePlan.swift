@@ -37,7 +37,7 @@ public struct GamePlan {
     }
 
     public init(_ s:Session,_ strategy:StrategyPlan?,_ report:Comparison,_ shop:ShoppingPlan?,
-                stale:Bool = false,rule:TimingRule? = nil, catalog:[Strategy] = []) {
+                stale:Bool = false,rule:TimingRule? = nil, catalog:[Strategy] = [],fit:RouteFit? = nil) {
         guard let hero = Catalog.shared.champion(s.teams.allies[0]) else {
             style = "Awaiting champion"
             action = "Connect to a match or select your champion."
@@ -46,11 +46,16 @@ public struct GamePlan {
         }
         let hand = s.hand
         let quest = hand.picks.contains("Steel Your Heart")
-        style = quest ? "Tank · Health scaling" : Self.direction(strategy,shop,hero)
+        if quest { style = "Tank · Health scaling" }
+        else if let fit, fit.pinned || (strategy?.active != true && strategy?.pinned != true) {
+            style = fit.route.name + " · " + fit.route.style
+        } else { style = Self.direction(strategy,shop,hero) }
         if let best = report.best {
             let title = hand.offers[best]
             let detail = report.roll.map { " · Reroll slot \($0+1) first" } ?? ""
-            action = "Favor " + title + detail
+            action = "Favor " + title + detail + (Quest.empower(title,fit).map { " · " + $0 } ?? "")
+        } else if let fit,fit.pinned,hand.picks.count < 4,let target = fit.route.likes.first(where:{ !hand.seen.contains($0) }) {
+            action = "Look for " + target
         } else if let p = strategy, p.status == "Pivot" {
             action = "Pivot · " + p.build.fallback
         } else if hand.picks.count >= 4 {
@@ -62,8 +67,8 @@ public struct GamePlan {
                 action = "Core ready · Add " + extra
             } else { action = p.build.loop ?? p.build.name }
         } else {
-            let candidates = catalog.filter { !$0.experimental && $0.champions.contains(hero.name) }
-                .flatMap { $0.groups.flatMap { $0 } }.filter { !hand.seen.contains($0) }
+            let candidates = (fit?.route.likes ?? catalog.filter { !$0.experimental && $0.champions.contains(hero.name) }
+                .flatMap { $0.groups.flatMap { $0 } }).filter { !hand.seen.contains($0) }
             let ranks = AugmentStats.table[hero.id] ?? [:]
             let top = Set(candidates.isEmpty ? Array(ranks.keys).filter { !hand.seen.contains($0) } : candidates)
                 .sorted { a,b in
@@ -75,6 +80,7 @@ public struct GamePlan {
         let timing = rule ?? strategy?.build.timing ?? TimingRule()
         let t = Tempo.evaluate(s,shop,timing,[],stale)
         if stale { spike = "Reconnecting · Waiting for current gold and stats" }
+        else if let path = Quest.next(hand.picks,s.shop.owned) { spike = path }
         else if quest && s.shop.owned.contains(3084) { spike = "Stack Heartsteel · Aim for over 300 bonus health from procs." }
         else if !quest, let end = timing.endSeconds, let now = s.seconds, now > Double(end) {
             spike = String(format:"Timing window ended at %d:%02d",end/60,end%60)
