@@ -17,14 +17,7 @@ jobs:
           if ($setup.ExitCode -notin 0,3010) { throw "Installer failed $($setup.ExitCode)" }
           foreach ($scope in 'Machine','User') {
             $vars = [Environment]::GetEnvironmentVariables($scope)
-            foreach ($key in $vars.Keys -match '^(Swift.*|SDKROOT|DEVELOPER_DIR|LibraryPath) and exercise the shared advisor
-        shell: pwsh
-        run: |
-          swift build --product Advisor -c release
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $bin = swift build -c release --show-bin-path
-          node Windows/test-engine.mjs "$bin/Advisor.exe"
-) {
+            foreach ($key in $vars.Keys -match '^(Swift.*|SDKROOT|DEVELOPER_DIR|LibraryPath)$') {
               "$key=$($vars[$key])" >> $env:GITHUB_ENV
             }
             foreach ($dir in $vars.Path.Split(';') -match 'Swift') { $dir >> $env:GITHUB_PATH }
