@@ -432,6 +432,7 @@ private struct SettingsMenu: View, Equatable {
 struct Panel: View {
     @ObservedObject var desk: Desk
     @ViewState private var showHelp = false
+    @ViewState private var hoveringHide = false
     @ViewState private var tactics = false
     var body: some View {
         let session = desk.state
@@ -518,7 +519,7 @@ struct Panel: View {
     }
 
     var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 4) {
             HStack(spacing: 10) {
                 Image(nsImage: Branding.logo).resizable().frame(width:32,height:32)
                 (Text("ARA") + Text("Muse").foregroundColor(mint)).font(.system(size: 20, weight: .heavy, design: .rounded))
@@ -530,13 +531,22 @@ struct Panel: View {
             }
             .overlay { TitleHandle().padding(.vertical, -10) }
             Button { showHelp.toggle() } label: { Image(systemName: "questionmark.circle") }
+                .padding(.horizontal, 6)
                 .popover(isPresented: $showHelp, arrowEdge: .bottom) { helpView }
             Button {
                 desk.layout.toggleTeam()
             } label: {
                 Image(systemName: desk.compact ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left")
             }.help("Toggle compact view")
-            Button { desk.hide() } label: { Image(systemName: "minus") }.help("Hide panel  ⌃⌥F")
+            Button { desk.hide() } label: {
+                Image(systemName: "minus")
+                    .frame(width: 36, height: 32)
+                    .background(.white.opacity(hoveringHide ? 0.14 : 0), in: RoundedRectangle(cornerRadius: 7))
+                    .contentShape(Rectangle())
+            }
+            .onHover { hoveringHide = $0 }
+            .accessibilityLabel("Hide panel")
+            .help("Hide panel  ⌃⌥F")
             SettingsMenu(desk: desk, opacity: desk.opacity, automatic: desk.automatic).equatable()
         }.font(.system(size: 14))
     }

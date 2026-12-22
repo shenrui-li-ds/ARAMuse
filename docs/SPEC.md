@@ -93,3 +93,6 @@ Keep the last valid roster, inventory, picks, capture selection and scan counter
 ## ARAMuse identity and Game Plan
 Use ARAMuse for the app, product, menus and help. Share one original mark across the app icon, overlay and monochrome status item. Keep the shipped preferences domain, panel autosave key and Application Support paths unchanged.
 Game Plan should identify a build direction, an augment to take or seek, and the next spike using current rank, timer or net purchase cost. Distinguish offers from recorded picks, honor a pinned build and show a fallback if the plan becomes impossible. Stale game data must not produce a live buy call.
+
+## Header controls
+The hide button must accept clicks anywhere within a 36 × 32 pt rectangle centered on the minus, including blank space above and below it. Keep dragging confined to the title. Show hover feedback and expose a Hide panel accessibility label.
