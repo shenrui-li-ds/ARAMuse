@@ -96,3 +96,4 @@ Game Plan should identify a build direction, an augment to take or seek, and the
 
 ## Header controls
 The hide button must accept clicks anywhere within a 36 × 32 pt rectangle centered on the minus, including blank space above and below it. Keep dragging confined to the title. Show hover feedback and expose a Hide panel accessibility label.
+All overlay buttons share a minimum 36 × 32 pt rectangular target with hover feedback. Preserve larger controls and native menu tracking. Keep adjacent controls separate in expanded and folded layouts.

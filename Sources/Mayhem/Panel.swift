@@ -9,6 +9,31 @@ private let gold = Color(red: 1, green: 0.8, blue: 0.46)
 private let ink = Color(red: 0.045, green: 0.073, blue: 0.123)
 private let db = Catalog.shared
 
+private struct ControlTarget: ViewModifier {
+    @ViewState private var hovering = false
+    @Environment(\.isEnabled) private var enabled
+    var pressed = false
+
+    func body(content: Content) -> some View {
+        content
+            .frame(minWidth: 36, minHeight: 32)
+            .contentShape(Rectangle())
+            .overlay {
+                RoundedRectangle(cornerRadius: 7)
+                    .fill(.white.opacity(!enabled ? 0 : pressed ? 0.22 : hovering ? 0.14 : 0))
+                    .allowsHitTesting(false)
+            }
+            .onHover { hovering = $0 }
+            .opacity(enabled ? 1 : 0.5)
+    }
+}
+
+struct OverlayButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.modifier(ControlTarget(pressed: configuration.isPressed))
+    }
+}
+
 private struct Search: View {
     let champion: Bool
     let excluded: [String]
@@ -37,7 +62,7 @@ private struct Search: View {
                                 Spacer()
                                 if !champion { Text(db.augment(name)?.rarity ?? "").foregroundStyle(frost).font(.caption) }
                             }.padding(5).contentShape(Rectangle())
-                        }.buttonStyle(.plain)
+                        }.buttonStyle(OverlayButtonStyle())
                     }
                     if results.isEmpty { Text("No catalog match").foregroundStyle(frost) }
                 }
@@ -66,7 +91,7 @@ private struct Portrait: View {
                 .background(.white.opacity(0.05))
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(index == 0 ? mint : .white.opacity(0.15), lineWidth: index == 0 ? 2 : 1))
-        }.buttonStyle(.plain)
+        }.buttonStyle(OverlayButtonStyle())
             .help((index == 0 ? "You · " : "") + (name.isEmpty ? "Add champion" : name) + " · Edit manually")
             .popover(isPresented: $editing) {
                 Search(champion: true, excluded: team.filter { $0 != name }) {
@@ -169,7 +194,7 @@ private struct BuildView: View {
     @ViewState private var editPicks = false
     private var shop: Shop { desk.state.shop }
     var body: some View {
-        VStack(alignment: .leading,spacing: 10) {
+        VStack(alignment: .leading,spacing: 5) {
             HStack(spacing: 7) {
                 Image(systemName: "basket.fill").foregroundStyle(mint)
                 Text(desk.reconnecting ? "LAST BUY PLAN · RECONNECTING" : "NEXT BUY").font(.system(size: 10,weight: .bold)).tracking(1.4).foregroundStyle(frost)
@@ -310,8 +335,8 @@ private struct Offer: View {
         let best = ranking && report.best == index
         let roll = ranking && report.roll == index
         let accent = best ? mint : roll ? gold : frost
-        VStack(spacing: 5) {
-        HStack(spacing: 11) {
+        VStack(spacing: 2) {
+        HStack(spacing: 5) {
             Button { editing = true } label: {
                 HStack(spacing: 12) {
                     Text("\(index+1)").font(.system(.body, design: .monospaced).bold())
@@ -329,7 +354,7 @@ private struct Offer: View {
                     }
                     Spacer(minLength: 0)
                 }.contentShape(Rectangle())
-            }.buttonStyle(.plain)
+            }.buttonStyle(OverlayButtonStyle())
                 .help(name.isEmpty ? "Choose a card manually" : "\(name) · OP.GG tier \(item?.tier ?? 0)\n" + option.reasons.joined(separator: " · "))
                 .popover(isPresented: $editing) {
                     Search(champion: false, excluded: hand.offers.filter { $0 != name }) { value in
@@ -368,16 +393,16 @@ private struct Offer: View {
                         }
                     }
                 } label: {
-                    Image(systemName: "ellipsis").frame(width: 20, height: 28)
+                    Image(systemName: "ellipsis").modifier(ControlTarget()).accessibilityLabel("Card options")
                 }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                     .help("Record a pick or change the reroll")
             } else {
-                Image(systemName: "plus").foregroundStyle(frost)
-                    .onTapGesture { editing = true }
+                Button { editing = true } label: { Image(systemName: "plus").foregroundStyle(frost) }
+                    .accessibilityLabel("Add card")
             }
         }
-        if let preview { VStack(spacing: 4) { ItemPreview(plan:preview); EvidenceLine(plan:preview) }.padding(.leading,38) }
-        }.padding(.horizontal, 12).frame(height: preview == nil ? 55 : 97)
+        if let preview { VStack(spacing: 1) { ItemPreview(plan:preview); EvidenceLine(plan:preview) }.padding(.leading,38) }
+        }.padding(.horizontal, 12).frame(height: preview == nil ? 70 : 123)
             .background(best ? mint.opacity(0.105) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(best ? mint.opacity(0.65) : .white.opacity(0.07)))
     }
@@ -425,22 +450,21 @@ private struct SettingsMenu: View, Equatable {
             Button("Restart ARAMuse") { desk.restart() }
             Button("Reset session") { desk.changeMode(desk.state.mode) }
             Button("Quit ARAMuse") { NSApp.terminate(nil) }
-        } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+        } label: { Image(systemName: "ellipsis.circle").modifier(ControlTarget()).accessibilityLabel("Settings") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
     }
 }
 
 struct Panel: View {
     @ObservedObject var desk: Desk
     @ViewState private var showHelp = false
-    @ViewState private var hoveringHide = false
     @ViewState private var tactics = false
     var body: some View {
         let session = desk.state
         let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory(),strategy:desk.strategy)
         let plans = Shopper.plans(session,strategy:desk.strategy)
-        VStack(alignment: .leading, spacing: 13) {
+        VStack(alignment: .leading, spacing: 5) {
             header
-            HStack(spacing: 16) {
+            HStack(spacing: 6) {
                 Button { desk.layout.toggleTeam() } label: {
                     Label("Game Plan", systemImage: desk.layout.team ? "chevron.down" : "chevron.right")
                 }
@@ -462,7 +486,7 @@ struct Panel: View {
             }.foregroundStyle(mint).font(.system(size: 12,weight: .semibold))
             TimingView(desk:desk,plan:plans.active)
             ScrollView {
-            VStack(alignment:.leading,spacing: 12) {
+            VStack(alignment:.leading,spacing: 7) {
             if !desk.compact {
                 modeBar
                 roster
@@ -501,8 +525,8 @@ struct Panel: View {
             }.padding(1)
             }.scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
             if desk.layout.cards { actions }
-        }.font(.system(size: 12, weight: .medium)).buttonStyle(.plain)
-            .padding(18)
+        }.font(.system(size: 12, weight: .medium)).buttonStyle(OverlayButtonStyle())
+            .padding(.horizontal, 18).padding(.vertical, 12)
             .frame(width: 420, height: desk.panelHeight, alignment: .topLeading)
             .background {
                 ZStack {
@@ -519,8 +543,8 @@ struct Panel: View {
     }
 
     var header: some View {
-        HStack(spacing: 4) {
-            HStack(spacing: 10) {
+        HStack(spacing: 1) {
+            HStack(spacing: 8) {
                 Image(nsImage: Branding.logo).resizable().frame(width:32,height:32)
                 (Text("ARA") + Text("Muse").foregroundColor(mint)).font(.system(size: 20, weight: .heavy, design: .rounded))
                 Text(desk.compact ? desk.state.mode.rawValue.uppercased() : "MAYHEM")
@@ -531,7 +555,7 @@ struct Panel: View {
             }
             .overlay { TitleHandle().padding(.vertical, -10) }
             Button { showHelp.toggle() } label: { Image(systemName: "questionmark.circle") }
-                .padding(.horizontal, 6)
+                .accessibilityLabel("Help")
                 .popover(isPresented: $showHelp, arrowEdge: .bottom) { helpView }
             Button {
                 desk.layout.toggleTeam()
@@ -540,11 +564,7 @@ struct Panel: View {
             }.help("Toggle compact view")
             Button { desk.hide() } label: {
                 Image(systemName: "minus")
-                    .frame(width: 36, height: 32)
-                    .background(.white.opacity(hoveringHide ? 0.14 : 0), in: RoundedRectangle(cornerRadius: 7))
-                    .contentShape(Rectangle())
             }
-            .onHover { hoveringHide = $0 }
             .accessibilityLabel("Hide panel")
             .help("Hide panel  ⌃⌥F")
             SettingsMenu(desk: desk, opacity: desk.opacity, automatic: desk.automatic).equatable()
@@ -558,7 +578,7 @@ struct Panel: View {
                     let selected = mode == desk.state.mode
                     Button { if !selected { desk.changeMode(mode) } } label: {
                         Text(mode.rawValue).font(.system(size: 12, weight: .semibold))
-                            .padding(.horizontal, 11).frame(height: 26)
+                            .padding(.horizontal, 11).frame(height: 32)
                             .foregroundStyle(selected ? Color.white : frost)
                             .background(.white.opacity(selected ? 0.13 : 0), in: RoundedRectangle(cornerRadius: 7))
                     }.help("Start a new \(mode.rawValue) session")

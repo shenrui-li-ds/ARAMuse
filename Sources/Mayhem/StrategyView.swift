@@ -28,7 +28,7 @@ struct StrategyView: View {
                 }
                 Image(systemName:"chevron.down").font(.caption2)
             }.font(.system(size:11,weight:.semibold)).foregroundStyle(accent)
-                .padding(.horizontal,desk.layout.cards ? 10:0).frame(height:desk.layout.cards ? 27:16)
+                .padding(.horizontal,desk.layout.cards ? 10:0).frame(height:32)
                 .background(accent.opacity(desk.layout.cards ? 0.08:0),in:RoundedRectangle(cornerRadius:7))
         }.help("Strategy, risk and match history")
             .popover(isPresented:$showing) { details }
@@ -63,7 +63,7 @@ struct StrategyView: View {
                                     Text(build.loop ?? "Experimental · previous patch").foregroundStyle(muted)
                                     Text(build.ideal.joined(separator:" · ")).font(.caption)
                                 }.padding(10).background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:9))
-                            }.buttonStyle(.plain)
+                            }.buttonStyle(OverlayButtonStyle())
                         }
                     }.frame(maxWidth:.infinity,alignment:.leading)
                 }.frame(height:365)
@@ -119,7 +119,7 @@ struct StrategyView: View {
                     HStack {
                         ForEach(["Win","Loss","Unknown"],id:\.self) { value in
                             Button(value) { desk.setResult(g.id,value == "Unknown" ? nil : value) }
-                                .tint((g.result ?? "Unknown") == value ? accent : .gray).buttonStyle(.borderedProminent)
+                                .foregroundStyle((g.result ?? "Unknown") == value ? accent : muted).buttonStyle(OverlayButtonStyle())
                         }
                     }
                 }

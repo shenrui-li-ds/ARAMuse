@@ -77,7 +77,7 @@ struct TimingView: View {
                         Button("Undo") { desk.rolls.removeLast() }.disabled(desk.rolls.isEmpty)
                     }
                     Text("\(desk.rolls.count) local rolls" + (desk.rolls.last.map { " · Last offer +\($0) AH" } ?? "")).foregroundStyle(hint)
-                }.font(.system(size:12)).buttonStyle(.bordered).textFieldStyle(.roundedBorder)
+                }.font(.system(size:12)).buttonStyle(OverlayButtonStyle()).textFieldStyle(.roundedBorder)
                     .frame(maxWidth:.infinity,alignment:.leading).padding(16)
             }.frame(width:370,height:520).preferredColorScheme(.dark)
         }
