@@ -10,6 +10,6 @@ cp scripts/Info.plist "$contents/"
 cp Sources/MayhemCore/Resources/* "$contents/Resources/"
 swift scripts/Icon.swift .build/Frostline.iconset
 iconutil -c icns .build/Frostline.iconset -o "$contents/Resources/Frostline.icns"
-codesign --force --sign - dist/Frostline.app
+codesign --force --sign "${FROSTLINE_SIGN_IDENTITY:--}" dist/Frostline.app
 codesign --verify --strict --verbose=2 dist/Frostline.app
 echo "Ready at $PWD/dist/Frostline.app"

@@ -35,3 +35,13 @@ public struct Tracker {
         visible = true
     }
 }
+
+public struct CaptureStats {
+    public private(set) var frames = 0
+    public private(set) var rows = 0
+    public init() {}
+    public mutating func record(hasCards: Bool) {
+        frames += 1
+        if hasCards { rows += 1 }
+    }
+}

@@ -41,7 +41,7 @@ import MayhemCore
                         if revision == version {
                             misses += 1
                             if state.seconds == nil || misses >= 2 {
-                                if state.seconds != nil { discardScan(); selected = nil }
+                                if state.seconds != nil { discardScan(); selected = nil; stats = CaptureStats(); needsAccess = !CGPreflightScreenCaptureAccess(); await SharedFeed.current.stop() }
                                 state.update(nil)
                                 if error is DecodingError || !(error is URLError) {
                                     status = "Incomplete roster · use Manual"
@@ -69,6 +69,8 @@ import MayhemCore
     func changeMode(_ next: Mode) {
         discardScan()
         state.switchTo(next)
+        stats = CaptureStats()
+        foregroundChanged()
         status = "Looking for League…"
         misses = 0
     }
@@ -130,6 +132,15 @@ import MayhemCore
         NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Capture.gameID
     }
     @Published var captureState: String?
+    @Published var stats = CaptureStats()
+
+    @objc private func foregroundChanged() {
+        if !active {
+            target = nil
+            tracker = Tracker()
+            Task { await SharedFeed.current.stop() }
+        }
+    }
     func grant(display: Bool = true) {
         picker.onPick = { [weak self] filter in
             guard let self else { return }
@@ -144,6 +155,7 @@ import MayhemCore
                 }
             }
             self.discardScan()
+            self.stats = CaptureStats()
             self.selected = filter
             self.needsAccess = false
             self.automatic = true
@@ -153,10 +165,14 @@ import MayhemCore
     }
     func toggleAuto() {
         automatic.toggle()
+        foregroundChanged()
         discardScan()
     }
 
     private func startWatching() {
+        needsAccess = !CGPreflightScreenCaptureAccess()
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(foregroundChanged),
+            name: NSWorkspace.didActivateApplicationNotification, object: nil)
         monitor = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { [weak self] event in
             guard let self, self.active, let (row, frame) = self.target,
                   let location = event.cgEvent?.location, frame.contains(location) else { return }
@@ -168,9 +184,10 @@ import MayhemCore
         Task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(target == nil ? 650 : 270))
-                needsAccess = selected == nil && !CGPreflightScreenCaptureAccess()
+
                 guard active, !needsAccess, !preparing else {
-                    captureState = nil
+                    await SharedFeed.current.stop()
+                    captureState = selected == nil ? nil : "Ready · Return to game"
                     target = nil
                     tracker = Tracker()
                     continue
@@ -181,7 +198,8 @@ import MayhemCore
                     let result = try await Capture.observe(selected)
                     guard version == revision, active, !scanning else { continue }
                     captureState = selected?.style == .display ? "Display active" : "Window active"
-                    if issue == Capture.Problem.wrongDisplay.localizedDescription { issue = nil }
+                    stats.record(hasCards: result.0 != nil)
+                    issue = nil
                     let count = state.hand.picks.count
                     tracker.observe(result.0?.titles, at: ProcessInfo.processInfo.systemUptime, hand: &state.hand)
                     if let row = result.0, tracker.visible {
@@ -198,7 +216,11 @@ import MayhemCore
                         }
                     }
                 } catch {
-                    guard version == revision else { continue }
+                    guard version == revision, active, !(error is CancellationError) else { continue }
+                    if let problem = error as? Capture.Problem, problem == .waiting {
+                        captureState = "Waiting for frames"
+                        continue
+                    }
                     tracker = Tracker()
                     target = nil
                     captureState = nil
@@ -206,8 +228,12 @@ import MayhemCore
                         issue = problem.localizedDescription
                         continue
                     }
+                    await SharedFeed.current.stop()
+                    guard version == revision else { continue }
                     selected = nil
-                    issue = "Capture failed. Try Share display or check Screen Recording."
+                    needsAccess = true
+                    let code = (error as NSError).code
+                    issue = "Capture stopped (\(code)). Select a source from the ••• menu."
                     stale = true
                     try? await Task.sleep(for: .seconds(2))
                 }

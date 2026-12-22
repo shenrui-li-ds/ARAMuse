@@ -6,9 +6,10 @@ enum Capture {
     static let gameID = "com.riotgames.LeagueofLegends.GameClient"
 
     enum Problem: LocalizedError {
-        case missing, unclear, file, permission, wrongDisplay
+        case missing, unclear, file, permission, wrongDisplay, waiting
         var errorDescription: String? {
             switch self {
+            case .waiting: return "Stream open · Waiting for a fresh game frame."
             case .wrongDisplay: return "Return to fullscreen League on the shared display."
             case .missing: return "No visible League game. Open a match or import an image."
             case .unclear: return "Couldn’t read three cards. Check the slots or scan again."
@@ -72,7 +73,12 @@ enum Capture {
         let scale = min(2304 / frame.width, CGFloat(filter.pointPixelScale))
         config.width = Int(frame.width * scale)
         config.height = Int(frame.height * scale)
-        let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+        let image: CGImage
+        if selected != nil {
+            image = try await SharedFeed.current.next(filter, config, display: sharedDisplay)
+        } else {
+            image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+        }
         if let sharedDisplay, LeagueSurface.current?.frame != sharedDisplay { throw Problem.wrongDisplay }
         return (try Reader.detect(image), frame)
     }

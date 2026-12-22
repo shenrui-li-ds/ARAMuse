@@ -233,3 +233,12 @@ func actualMatch() async throws {
     #expect(DisplayCrop.band(game: display.offsetBy(dx: 2560, dy: 0), display: display) == nil)
     #expect(DisplayCrop.band(game: display.insetBy(dx: 200,dy: 200), display: display) == nil)
 }
+
+@Test func captureCountersDistinguishFramesFromCards() {
+    var stats = CaptureStats()
+    #expect(stats.frames == 0)
+    stats.record(hasCards: false)
+    #expect(stats.frames == 1 && stats.rows == 0)
+    stats.record(hasCards: true)
+    #expect(stats.frames == 2 && stats.rows == 1)
+}

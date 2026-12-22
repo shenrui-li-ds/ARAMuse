@@ -191,6 +191,10 @@ struct Panel: View {
             }
             HStack {
                 eyebrow("AUGMENTS")
+                if session.mode == .live {
+                    Text("\(desk.stats.frames) frames · \(desk.stats.rows) reads").font(.caption2).foregroundStyle(frost)
+                        .help("Frames analyzed and frames with three recognized cards")
+                }
                 if !session.hand.picks.isEmpty {
                     Text("\(session.hand.picks.count) picked").font(.caption).foregroundStyle(frost)
                         .help(session.hand.picks.joined(separator: " · "))

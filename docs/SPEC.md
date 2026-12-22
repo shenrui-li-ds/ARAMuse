@@ -30,3 +30,7 @@ While the game is foreground and macOS has granted capture, read the League wind
 ## Fullscreen Mac and custom match acceptance
 
 Offer a display grant for games absent from the window picker. Capture the central band of a selected display only while the League game is foreground and occupies that display. Ignore utility windows. Do not retain pixels or expose unrelated displays. Show active scan status even without detected cards. Support undersized KIWI practice teams with blank slots and no invented opponents.
+
+## Capture authorization recovery
+
+A picker grant must use its original SCContentFilter with SCStream. No separate screenshot requests using a picker grant. Discard old frames when sharing changes, focus leaves League or scanning pauses. Do not retry a denied grant in a loop. Display the actual error code, number of processed frames and count of detected rows separately from game API status.

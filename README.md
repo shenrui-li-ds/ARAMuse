@@ -57,3 +57,11 @@ git diff --stat
 swift test
 ./scripts/build.sh
 ```
+
+## Capture checks
+
+The panel counts frames analyzed by Vision and successful three-card reads. These counts persist when you switch away from League, so you can check them on the desktop. A rising frame count with zero reads means the app has images but has not matched a complete row. A stopped or zero frame count is a separate capture issue. Keep the game in front and on the selected display. Automatic scans stop when focus leaves League.
+
+The picker path uses a ScreenCaptureKit stream tied to the selected source. Share display can work independently of the system-wide Screen Recording switch. A fresh picker selection may be required after restarting. If a capture error occurs, note the numeric code. Frostline stops the failed stream instead of automatically reopening the picker.
+
+The default personal build uses ad-hoc signing. Its designated code requirement changes when the binary changes, so an enabled Settings entry may correspond to an older build. If a persistent code-signing identity is available, set FROSTLINE_SIGN_IDENTITY to its name or fingerprint when running scripts/build.sh. This uses the existing signing identity and does not change macOS privacy settings.
