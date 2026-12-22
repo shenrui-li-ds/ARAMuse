@@ -104,6 +104,7 @@ public struct PublicGuides {
         do { data = try await request("get_top_combos",hero) }
         catch Failure.rateLimit { throw Failure.rateLimit }
         catch { data = nil }
+        try Task.checkCancellation()
         let builds = try? await request("get_champion_build",hero)
         return try read(hero,comboData:data,buildData:builds)
     }

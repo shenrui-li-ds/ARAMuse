@@ -106,6 +106,9 @@ struct StrategyView: View {
         }
     }
     @ViewBuilder private var onlineEvidence: some View {
+        Toggle("Check online at the start of each live game",isOn:$desk.autoLookup)
+            .toggleStyle(.checkbox)
+        Text("Only the champion ID is sent as game data to arammayhem.com. Results stay in memory.").font(.caption).foregroundStyle(muted)
         if !player.isEmpty {
             HStack {
                 Link("Data: arammayhem.com",destination:URL(string:"https://arammayhem.com/")!)
@@ -113,7 +116,6 @@ struct StrategyView: View {
                 Button(desk.lookingUp ? "Checking…" : "Check online") { desk.lookup() }
                     .disabled(desk.lookingUp).foregroundStyle(accent)
             }
-            Text("Optional · Sends only the champion ID as game data. Results stay in memory.").font(.caption).foregroundStyle(muted)
             if let status = desk.lookupStatus { Text(status).foregroundStyle(.orange) }
             if let info = desk.online, info.hero == player {
                 Link("Core builds · " + info.date,destination:URL(string:info.url)!)

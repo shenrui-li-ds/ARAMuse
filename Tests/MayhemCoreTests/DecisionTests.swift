@@ -169,3 +169,31 @@ func communityLiveSmoke() async throws {
     #expect(Quest.next(["Ultra Hydra"],[226668]) == nil)
     #expect(Quest.next(["Ultra Hydra"],[3074,3748])?.contains(ShopItem.get(6698)!.name) == true)
 }
+
+@Test func automaticChampionLookup() {
+    var s = Session()
+    var monitor = MatchMonitor()
+    func poll(_ seconds:Double, enabled:Bool = true) -> String? {
+        let before = s
+        guard let game = monitor.accept(Game(teams:.demo,seconds:seconds),s) else { return nil }
+        s.update(game)
+        return s.lookupChampion(after:before,enabled:enabled)?.id
+    }
+    #expect(poll(300) == "Jinx")
+    #expect(poll(304) == nil)
+    let ended = monitor.failed(running:true)
+    #expect(!ended)
+    #expect(poll(325) == nil)
+    #expect(poll(2) == nil)
+    #expect(poll(6) == "Jinx")
+    #expect(poll(10) == nil)
+    s.update(nil)
+    #expect(poll(1,enabled:false) == nil)
+    #expect(poll(5) == nil)
+    s.update(nil)
+    #expect(poll(1) == "Jinx")
+    for mode in [Mode.manual,.demo] {
+        s.switchTo(mode)
+        #expect(s.lookupChampion(after:Session(),enabled:true) == nil)
+    }
+}

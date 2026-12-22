@@ -26,22 +26,53 @@ import MayhemCore
     @Published private(set) var online:PublicGuides?
     @Published private(set) var lookupStatus:String?
     @Published private(set) var lookingUp = false
+    @Published var autoLookup = UserDefaults.standard.object(forKey:"autoChampionLookup") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(autoLookup,forKey:"autoChampionLookup")
+            if !autoLookup && automaticRequest { cancelLookup() }
+        }
+    }
+    private var lookupTask:Task<Void,Never>?
+    private var automaticRequest = false
+    private func cancelLookup() {
+        lookupGeneration += 1
+        lookupTask?.cancel()
+        lookupTask = nil
+        lookingUp = false
+        lookupStatus = nil
+        automaticRequest = false
+    }
     private var lastLookup = Date.distantPast
     private var offline = (try? Strategy.load()) ?? []
     private var lookupGeneration = 0
     func lookup() {
-        guard !lookingUp, let hero = Catalog.shared.champion(state.teams.allies[0]) else { return }
-        guard Date().timeIntervalSince(lastLookup) >= 60 else {
+        guard let hero = Catalog.shared.champion(state.teams.allies[0]) else { return }
+        lookup(hero,automatic:false)
+    }
+    private func lookup(_ hero:Champion,automatic:Bool) {
+        guard !lookingUp else { return }
+        let delay = min(60,60 - Date().timeIntervalSince(lastLookup))
+        guard automatic || delay <= 0 else {
             lookupStatus = "Wait one minute between checks."
             return
         }
         let generation = lookupGeneration
-        lastLookup = Date()
+        automaticRequest = automatic
         lookingUp = true
-        lookupStatus = nil
-        Task {
-            defer { lookingUp = false }
+        lookupStatus = delay > 0 ? "Queued until the one-minute cooldown ends." : nil
+        lookupTask = Task {
+            defer {
+                if generation == lookupGeneration {
+                    lookingUp = false
+                    automaticRequest = false
+                    lookupTask = nil
+                }
+            }
             do {
+                if delay > 0 { try await Task.sleep(for:.seconds(delay)) }
+                try Task.checkCancellation()
+                lookupStatus = nil
+                lastLookup = Date()
                 let response = try await PublicGuides.fetch(hero)
                 guard generation == lookupGeneration, state.teams.allies[0] == hero.name else { return }
                 online = response
@@ -145,11 +176,13 @@ import MayhemCore
             let reset = oldValue.mode != state.mode || oldValue.teams.allies.first != state.teams.allies.first ||
                 (state.seconds ?? 0) < (oldValue.seconds ?? 0) - 5
             if reset {
-                lookupGeneration += 1
+                cancelLookup()
                 online = nil
-                lookupStatus = nil
                 mergeGuides()
                 pin = nil; route = nil; targetAH = nil
+            }
+            if let hero = state.lookupChampion(after:oldValue,enabled:autoLookup) {
+                lookup(hero,automatic:true)
             }
             if reset || oldValue.teams != state.teams || oldValue.shop.owned != state.shop.owned || oldValue.shop.enemy != state.shop.enemy || oldValue.hand.picks != state.hand.picks || oldValue.hand.offers != state.hand.offers ||
                 oldValue.hand.spent != state.hand.spent || oldValue.hand.golden != state.hand.golden ||

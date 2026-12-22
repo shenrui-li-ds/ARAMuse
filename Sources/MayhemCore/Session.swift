@@ -11,6 +11,13 @@ public struct Session {
     public private(set) var seconds: Double?
     public init() {}
 
+    /// Compare accepted snapshots only. MatchMonitor already filters clock jitter.
+    public func lookupChampion(after previous:Session, enabled:Bool) -> Champion? {
+        guard enabled, mode == .live, let seconds else { return nil }
+        if let last = previous.seconds, seconds >= last - 5 { return nil }
+        return Catalog.shared.champion(teams.allies[0])
+    }
+
     public mutating func switchTo(_ next: Mode) {
         self = Session()
         mode = next
