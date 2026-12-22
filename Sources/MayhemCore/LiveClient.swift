@@ -36,10 +36,21 @@ public final class LiveClient: NSObject, URLSessionTaskDelegate, @unchecked Send
               SecTrustSetAnchorCertificates(trust, [root] as CFArray) == errSecSuccess,
               SecTrustSetAnchorCertificatesOnly(trust, true) == errSecSuccess,
               SecTrustSetNetworkFetchAllowed(trust, false) == errSecSuccess,
-              SecTrustEvaluateWithError(trust, nil) else {
+              evaluate(trust) else {
             completionHandler(.cancelAuthenticationChallenge, nil)
             return
         }
         completionHandler(.useCredential, URLCredential(trust: trust))
     }
+}
+
+/// Riot issues a long-lived private rclient certificate. Check the private
+/// chain, validity dates and exact game identity on the fixed loopback socket.
+private func evaluate(_ trust: SecTrust) -> Bool {
+    guard SecTrustSetPolicies(trust, SecPolicyCreateBasicX509()) == errSecSuccess,
+          SecTrustEvaluateWithError(trust, nil),
+          let chain = SecTrustCopyCertificateChain(trust) as? [SecCertificate],
+          let leaf = chain.first, chain.count >= 2 else { return false }
+    var name: CFString?
+    return SecCertificateCopyCommonName(leaf, &name) == errSecSuccess && name as String? == "rclient"
 }

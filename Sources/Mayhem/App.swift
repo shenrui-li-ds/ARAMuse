@@ -42,6 +42,7 @@ private final class FloatingPanel: NSPanel {
         panel.setFrameAutosaveName("FrostlinePanel")
         desk.resize = { [weak self] in self?.resize() }
         desk.hide = { [weak self] in self?.panel.orderOut(nil) }
+        desk.restart = { [weak self] in self?.restart() }
         if let index = CommandLine.arguments.firstIndex(of: "--preview"), CommandLine.arguments.count > index+1 {
             let path = CommandLine.arguments[index+1]
             if !CommandLine.arguments.contains("--empty") { desk.changeMode(.demo) }
@@ -61,7 +62,7 @@ private final class FloatingPanel: NSPanel {
         item.button?.image = NSImage(systemSymbolName: "mountain.2.fill", accessibilityDescription: "Frostline")
         let menu = NSMenu()
         for (title, action) in [("Show / hide Frostline", #selector(togglePanel)), ("Scan cards", #selector(scan)),
-                                ("Quit Frostline", #selector(quit))] {
+                                ("Restart Frostline", #selector(restart)), ("Quit Frostline", #selector(quit))] {
             let menuItem = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
             menuItem.target = self
         }
@@ -77,6 +78,7 @@ private final class FloatingPanel: NSPanel {
         let height: CGFloat = desk.compact ? 394 : 676
         var rect = NSRect(x: frame.minX, y: frame.maxY-height, width: 420, height: height)
         if let screen = (panel.screen ?? NSScreen.main)?.visibleFrame {
+            rect.origin.x = min(max(rect.minX, screen.minX), screen.maxX-420)
             rect.origin.y = min(max(rect.minY, screen.minY), screen.maxY-height)
         }
         panel.setFrame(rect, display: true)
@@ -88,6 +90,17 @@ private final class FloatingPanel: NSPanel {
     @objc func scan() {
         panel.orderFrontRegardless()
         desk.scan()
+    }
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        resize()
+        panel.orderFrontRegardless()
+        return true
+    }
+    @objc func restart() {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 1 && /usr/bin/open -g \"$1\"", "restart", Bundle.main.bundlePath]
+        do { try task.run(); quit() } catch { desk.issue = "Restart failed. Quit and reopen Frostline." }
     }
     @objc func quit() { NSApp.terminate(nil) }
 

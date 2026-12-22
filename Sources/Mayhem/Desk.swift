@@ -1,3 +1,4 @@
+import ScreenCaptureKit
 import SwiftUI
 import MayhemCore
 
@@ -17,6 +18,7 @@ import MayhemCore
     private var misses = 0
 
     func start() {
+        startWatching()
         Task {
             _ = await Task.detached(priority: .utility) { try? Reader.prepare() }.value
             preparing = false
@@ -39,7 +41,7 @@ import MayhemCore
                         if revision == version {
                             misses += 1
                             if state.seconds == nil || misses >= 2 {
-                                if state.seconds != nil { discardScan() }
+                                if state.seconds != nil { discardScan(); selected = nil }
                                 state.update(nil)
                                 if error is DecodingError || !(error is URLError) {
                                     status = "Incomplete roster · use Manual"
@@ -58,6 +60,7 @@ import MayhemCore
     }
 
     func discardScan() {
+        tracker = Tracker(); target = nil; note = nil
         revision += 1
         issue = nil
         stale = false
@@ -80,6 +83,7 @@ import MayhemCore
     }
 
     func scan(file: URL? = nil) {
+        if file == nil && needsAccess { grant(); return }
         guard !scanning else { return }
         guard state.mode != .demo else { issue = "Switch to Live or Manual to scan your cards."; return }
         if file == nil && NSRunningApplication.runningApplications(withBundleIdentifier: Capture.gameID).isEmpty {
@@ -93,7 +97,7 @@ import MayhemCore
         Task {
             defer { if version == revision { scanning = false } }
             do {
-                let result = try await Capture.read(file: file)
+                let result = try await Capture.read(file: file, selected: selected)
                 guard version == revision else { return }
                 state.hand.receive(result)
                 stale = false
@@ -110,5 +114,91 @@ import MayhemCore
         panel.allowsMultipleSelection = false
         panel.level = .floating
         if panel.runModal() == .OK, let file = panel.url { scan(file: file) }
+    }
+
+    @Published var automatic = true
+    @Published var needsAccess = false
+    @Published var note: String?
+    var restart: () -> Void = {}
+    private var selected: SCContentFilter?
+    private let picker = WindowPicker()
+    private var tracker = Tracker()
+    private var target: (CardRow, CGRect)?
+    private var monitor: Any?
+    private var active: Bool {
+        state.mode == .live && automatic &&
+        NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Capture.gameID
+    }
+    func grant() {
+        if #available(macOS 15.2, *) {
+            picker.onPick = { [weak self] filter in
+                guard let self else { return }
+                guard let filter, filter.includedWindows.count == 1,
+                      filter.includedWindows.first?.owningApplication?.bundleIdentifier == Capture.gameID else {
+                    self.issue = "Choose the League game window."
+                    return
+                }
+                self.discardScan()
+                self.selected = filter
+                self.needsAccess = false
+                self.automatic = true
+            }
+            picker.present()
+        } else { CGRequestScreenCaptureAccess() }
+    }
+    func toggleAuto() {
+        automatic.toggle()
+        discardScan()
+    }
+
+    private func startWatching() {
+        monitor = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { [weak self] event in
+            guard let self, self.active, let (row, frame) = self.target,
+                  let location = event.cgEvent?.location, frame.contains(location) else { return }
+            let point = CGPoint(x: (location.x-frame.minX)/frame.width, y: (location.y-frame.minY)/frame.height)
+            if let slot = row.slot(at: point, aspect: frame.width/frame.height) {
+                self.tracker.click(slot, at: ProcessInfo.processInfo.systemUptime)
+            }
+        }
+        Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(target == nil ? 650 : 270))
+                needsAccess = selected == nil && !CGPreflightScreenCaptureAccess()
+                guard active, !needsAccess, !preparing else {
+                    target = nil
+                    tracker = Tracker()
+                    continue
+                }
+                guard !scanning else { continue }
+                let version = revision
+                do {
+                    let result = try await Capture.observe(selected)
+                    guard version == revision, active, !scanning else { continue }
+                    let count = state.hand.picks.count
+                    tracker.observe(result.0?.titles, at: ProcessInfo.processInfo.systemUptime, hand: &state.hand)
+                    if let row = result.0, tracker.visible {
+                        target = (row, result.1)
+                        issue = nil
+                        stale = false
+                        note = nil
+                    } else if !tracker.visible {
+                        if target != nil && state.hand.picks.count == count { stale = true; note = "Watching for cards · Last row unconfirmed" }
+                        target = nil
+                        if state.hand.picks.count > count {
+                            note = "Detected pick · " + (state.hand.picks.last ?? "")
+                            stale = false
+                        }
+                    }
+                } catch {
+                    guard version == revision else { continue }
+                    tracker = Tracker()
+                    target = nil
+                    selected = nil
+                    issue = "Capture unavailable. Choose League or check Screen Recording."
+                    stale = true
+                    try? await Task.sleep(for: .seconds(2))
+                }
+            }
+        }
     }
 }

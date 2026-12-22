@@ -207,7 +207,7 @@ struct Panel: View {
             }
             HStack(alignment: .center, spacing: 8) {
                 Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")
-                Text(desk.issue ?? (desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
+                Text(desk.issue ?? desk.note ?? (desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
                     .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
                 .frame(height: 30)
@@ -252,6 +252,9 @@ struct Panel: View {
             }.help("Toggle compact view")
             Button { desk.hide() } label: { Image(systemName: "minus") }.help("Hide panel  ⌃⌥F")
             Menu {
+                Button(desk.automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
+                Button("Choose League window") { desk.grant() }
+                Button("Restart Frostline") { desk.restart() }
                 Button("Reset session") { desk.changeMode(desk.state.mode) }
                 Button("Quit Frostline") { NSApp.terminate(nil) }
             } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
@@ -273,7 +276,7 @@ struct Panel: View {
             }.padding(3).background(.black.opacity(0.23), in: RoundedRectangle(cornerRadius: 9))
             Spacer()
             Circle().fill(desk.state.mode == .live && desk.state.seconds != nil ? mint : gold).frame(width: 6, height: 6)
-            Text(desk.state.mode == .live ? desk.status : desk.state.mode == .demo ? "Example match" : "Offline")
+            Text(desk.state.mode == .live ? (desk.needsAccess ? "Capture blocked" : desk.status + (desk.automatic ? " · Auto" : " · Paused")) : desk.state.mode == .demo ? "Example match" : "Offline")
                 .font(.system(size: 11)).foregroundStyle(frost).lineLimit(2)
         }
     }
@@ -339,12 +342,12 @@ struct Panel: View {
 
     var scanActions: some View {
         HStack(spacing: 10) {
-            Button { desk.scan() } label: {
+            Button { if desk.needsAccess { desk.grant() } else { desk.scan() } } label: {
                 HStack(spacing: 9) {
                     Image(systemName: "viewfinder")
-                    Text(desk.scanning ? "Reading…" : desk.preparing ? "Preparing OCR…" : "Scan cards").font(.system(size: 14, weight: .bold))
+                    Text(desk.needsAccess ? "Choose League" : desk.scanning ? "Reading…" : desk.preparing ? "Preparing OCR…" : "Scan cards").font(.system(size: 14, weight: .bold))
                     Spacer()
-                    Text("⌃⌥S").opacity(0.75)
+                    if !desk.needsAccess { Text("⌃⌥S").opacity(0.75) }
                 }.padding(.horizontal, 16).frame(height: 41)
                     .background(mint, in: RoundedRectangle(cornerRadius: 11)).foregroundStyle(ink)
             }
@@ -360,7 +363,7 @@ struct Panel: View {
             Text("Using Frostline").font(.headline)
             Text("Live reads teams from the local game. Editing a portrait switches to Manual. Changing modes starts over.")
             Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
-            Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Rescan after a reroll. Use Next round if you skip recording a pick.")
+            Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
             Text("Fit blends OP.GG tier and pairings with role, matchup and past picks. Rerolls compare the slot to the remaining tier’s median fit. Actual eligibility and odds vary.")
             Text("Data Dragon \(db.version) · OP.GG Mayhem").foregroundStyle(frost)
             if desk.shortcutWarning { Text("A shortcut is busy. Use the menu bar or buttons.").foregroundStyle(gold) }

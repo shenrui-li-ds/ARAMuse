@@ -169,3 +169,49 @@ func liveData(active: String = "local#7", count: Int = 10) throws -> Data {
 @Test func offlineStartupRecognition() throws {
     #expect(try Reader.prepare())
 }
+
+@Test(.enabled(if: ProcessInfo.processInfo.environment["FROST_LIVE"] != nil))
+func actualMatch() async throws {
+    let game = try await LiveClient().fetch()
+    #expect(game.teams.allies.count == 5)
+}
+
+@Test func autoTracking() {
+    let cards = ["Critical Rhythm","Magic Missile","Tank Engine"]
+    let changed = ["Critical Rhythm","Magic Missile","Scopier Weapons"]
+    var tracker = Tracker()
+    var hand = Round()
+    tracker.observe(cards, at: 0, hand: &hand)
+    tracker.observe(cards, at: 1, hand: &hand)
+    #expect(hand.offers == cards)
+    tracker.click(2, at: 1.1)
+    tracker.observe(changed, at: 2, hand: &hand)
+    tracker.observe(changed, at: 3, hand: &hand)
+    #expect(hand.spent == [2])
+    tracker.observe(nil, at: 4, hand: &hand)
+    tracker.observe(nil, at: 5, hand: &hand)
+    #expect(hand.picks.isEmpty)
+    tracker.observe(changed, at: 6, hand: &hand)
+    tracker.observe(changed, at: 7, hand: &hand)
+    tracker.click(2, at: 7.2)
+    tracker.observe(nil, at: 8, hand: &hand)
+    #expect(hand.picks.isEmpty)
+    tracker.observe(nil, at: 9, hand: &hand)
+    #expect(hand.picks == ["Scopier Weapons"])
+    #expect(hand.spent.isEmpty)
+}
+
+@Test func clickBoundariesAndTimeout() {
+    let row = CardRow(titles: ["Deft", "Tank Engine","Magic Missile"],
+                      centers: [CGPoint(x: 0.3,y: 0.46), CGPoint(x: 0.5,y: 0.46), CGPoint(x: 0.7,y: 0.46)])
+    #expect(row.slot(at: CGPoint(x: 0.5,y: 0.4), aspect: 1.78) == 1)
+    #expect(row.slot(at: CGPoint(x: 0.5,y: 0.78), aspect: 1.78) == nil)
+    var tracker = Tracker()
+    var hand = Round()
+    tracker.observe(row.titles, at: 0, hand: &hand)
+    tracker.observe(row.titles, at: 1, hand: &hand)
+    tracker.click(1, at: 1.2)
+    tracker.observe(nil, at: 5, hand: &hand)
+    tracker.observe(nil, at: 6, hand: &hand)
+    #expect(hand.picks.isEmpty)
+}

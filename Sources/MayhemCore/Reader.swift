@@ -53,7 +53,9 @@ public enum Reader {
         return matches.count == 1 ? matches.first : nil
     }
 
-    static func row(_ words: [Word]) -> [String]? {
+    static func row(_ words: [Word]) -> [String]? { layout(words)?.titles }
+
+    private static func layout(_ words: [Word]) -> CardRow? {
         var hits = words.compactMap { w in title(w).map { (w, $0) } }
         // Vision reports normalized coordinates from the bottom left. Some titles
         // wrap on narrow cards. Only merge aligned lines with an exact catalog hit.
@@ -67,18 +69,21 @@ public enum Reader {
             }
         }
         hits.sort { $0.0.x < $1.0.x }
-        var results = Set<[String]>()
+        var results = [[String]: CardRow]()
         for (anchor, _) in hits {
             let row = hits.filter { abs($0.0.y-anchor.y) <= 0.038 }
             guard row.count == 3, Set(row.map(\.1)).count == 3 else { continue }
             let left = row[1].0.x-row[0].0.x, right = row[2].0.x-row[1].0.x
             guard min(left,right) > 0.085, abs(left-right) < 0.085 else { continue }
-            results.insert(row.map(\.1))
+            let names = row.map(\.1)
+            results[names] = CardRow(titles: names, centers: row.map { CGPoint(x: $0.0.x, y: 1 - $0.0.y) })
         }
-        return results.count == 1 ? results.first : nil
+        return results.count == 1 ? results.values.first : nil
     }
 
-    public static func scan(_ image: CGImage) throws -> [String]? {
+    public static func scan(_ image: CGImage) throws -> [String]? { try detect(image)?.titles }
+
+    public static func detect(_ image: CGImage) throws -> CardRow? {
         let request = VNRecognizeTextRequest()
         request.recognitionLanguages = ["en-US"]
         request.recognitionLevel = .accurate
@@ -90,6 +95,17 @@ public enum Reader {
             let box = item.boundingBox
             return Word(candidate.string, box.midX, box.midY, candidate.confidence)
         }
-        return row(words)
+        return layout(words)
+    }
+}
+
+public struct CardRow {
+    public let titles: [String]
+    let centers: [CGPoint]
+    public func slot(at point: CGPoint, aspect: CGFloat) -> Int? {
+        let spacing = (centers[2].x - centers[0].x)/2
+        return centers.firstIndex { center in
+            abs(center.x-point.x) < spacing*0.45 && abs(center.y-point.y) < spacing*aspect*0.65
+        }
     }
 }
