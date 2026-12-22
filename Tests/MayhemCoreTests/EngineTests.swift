@@ -174,6 +174,11 @@ func liveData(active: String = "local#7", count: Int = 10) throws -> Data {
 func actualMatch() async throws {
     let game = try await LiveClient().fetch()
     #expect(game.teams.allies.count == 5)
+    #expect(game.shop.gold != nil)
+    #expect(game.shop.owned.count <= 6)
+    var session = Session()
+    session.update(game)
+    #expect(Shopper.plans(session).active != nil)
 }
 
 @Test func autoTracking() {

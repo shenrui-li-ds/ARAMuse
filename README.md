@@ -1,6 +1,6 @@
 # Frostline
 
-Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a fight plan, a fallback plan and three augment comparisons. Use **Demo** to simulate rerolls without League or permissions.
+Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a fight plan, a fallback plan and three augment comparisons with item previews and a shopping plan. Use **Demo** to simulate rerolls without League or permissions.
 
 <img src="docs/demo.png" width="420" alt="The demo ranks Critical Rhythm for Jinx and compares a reroll of Tank Engine.">
 
@@ -10,10 +10,14 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 2. Use English game text and preferably borderless windowed mode. **Live** checks Riot’s local game endpoint every four seconds. Check that your portrait comes first in the top row. If the client is unavailable, select **Manual** and click the portraits to search both teams. Press Return to select the first match. Editing a live portrait switches to Manual with a copy of the current lineup. Switching mode with the tabs starts over.
 3. On a Mac, fullscreen League may be absent from the window list. Use Command + Tab to reach the desktop if the overlay is hidden. Click **Share display** or press Control + Option + S while capture is unconfigured. Select the display running League in the macOS picker, approve sharing, then return to the game. Look for **Display active** after a successful frame. If the panel stays hidden, try Borderless at the full display resolution. Use the header menu to change sources or choose a specific League window on macOS 15.2+. Grants may end on restart. The mountain menu includes **Restart Frostline**.
 4. Return to League. Live checks for cards automatically when the game is foreground, even with the panel hidden. Use Control + Option + F to show or hide it. Use the header menu to pause automatic scanning. Control + Option + S still scans once. Import accepts a screenshot. Manual and Demo do not scan automatically.
-5. Play normally. Two matching reads confirm a row. Changed titles mark spent rerolls. A click inside a recognized card followed by two missing rows within three seconds records an inferred pick. Check the picked count and hover it for history. Fast clicks, dropped frames, focus changes and hidden cards can lead to missed or mistaken inferences. Use the card menu to record an unconfirmed pick or flag a golden reroll. The next entirely different trio starts a new round. Reset the session to clear mistaken history.
-6. The header **•••** resets the session. In Live, a match clock reset, roster change or two consecutive failed refreshes also clear a previously connected game. Quit to stop background team refresh and release shortcuts.
+5. Play normally. Two matching reads confirm a row. Changed titles mark spent rerolls. A click inside a recognized card followed by two missing rows within three seconds records an inferred pick. Check the picked count and hover it for history. Fast clicks, dropped frames, focus changes and hidden cards can lead to missed or mistaken inferences. Use the card menu to record an unconfirmed pick or flag a golden reroll. The next entirely different trio starts a new round. Use **Edit picks** to correct the history without resetting the session.
+6. Each card previews up to three build targets if you pick it. The gold amount is the remaining cost of the first target after component credit. Hover for item names. **Next Buy** uses only recorded picks and shows a component or finished item, the price, and any gold still needed. In Demo, use a card’s **••• → Record pick & clear cards** to see the plan change.
+7. The header **•••** resets the session. In Live, a match clock reset, roster change or two consecutive failed refreshes also clear a previously connected game. Quit to stop background team refresh and release shortcuts.
 
 ## Data and limits
+
+- Live refreshes your gold, inventory and enemy equipment with the team data. Manual mode freezes any copied equipment. The bag shows occupied slots together, counting a stack once and ignoring trinkets. Unknown items take space but give no recipe credit.
+- Shopping uses local rules for champion roles, selected augment interactions, enemy defenses, damage and healing. Some cards share a fallback path. The estimates use [Data Dragon 16.24.1 map 12 items](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json) and can miss mode-specific prices, restrictions, transformations and discounts. Affordable refers to gold only. Check shop access and prices in League. Frostline never buys or sells.
 
 - **Live** uses [Riot’s Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api) at `https://127.0.0.1:2999/liveclientdata/allgamedata`. The app pins [Riot’s local CA](https://static.developer.riotgames.com/docs/lol/riotgames.pem) for this connection, refuses redirects and keeps team data in memory. No keys, login or external model server are needed. Use this mode only for Mayhem. Custom KIWI games may have empty team slots, including solo practice. Other five-versus-five modes may also return valid rosters.
 - Display sharing grants access to the chosen display. Frostline requests its central 58% by height while League is foreground and matches the full display bounds. Other overlays in that band may be visible. The display path discards a frame if focus changes during capture. The separate window path targets League windows. Vision processes text locally. The app does not store frames or clicks or transmit screen data. While a card row is visible, left clicks are compared to its three regions. Quit to stop capture.
@@ -53,6 +57,9 @@ curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/data/en_US/champion
 curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/img/sprite/champion[0-5].png" -o "$work/may-sprite#1.png"
 curl -fsSL https://op.gg/lol/modes/aram-mayhem -o "$work/may-op.html"
 node scripts/catalog.mjs "$work"
+curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/data/en_US/item.json" -o "$work/may-items.json"
+curl -fsSL "https://ddragon.leagueoflegends.com/cdn/$version/img/sprite/item[0-8].png" -o "$work/may-item#1.png"
+node scripts/items.mjs "$work"
 git diff --stat
 swift test
 ./scripts/build.sh

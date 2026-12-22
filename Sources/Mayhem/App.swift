@@ -22,7 +22,7 @@ private final class FloatingPanel: NSPanel {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        panel = FloatingPanel(contentRect: NSRect(x: 0,y: 0,width: 420,height: 676),
+        panel = FloatingPanel(contentRect: NSRect(x: 0,y: 0,width: 420,height: 944),
                               styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.title = "Frostline"
         panel.level = .floating
@@ -37,7 +37,7 @@ private final class FloatingPanel: NSPanel {
         let host = NSHostingView(rootView: Panel(desk: desk).clipShape(RoundedRectangle(cornerRadius: 19)))
         host.sizingOptions = []
         panel.contentView = host
-        panel.setContentSize(NSSize(width: 420, height: 676))
+        panel.setContentSize(NSSize(width: 420, height: 944))
         panel.center()
         panel.setFrameAutosaveName("FrostlinePanel")
         desk.resize = { [weak self] in self?.resize() }
@@ -100,7 +100,9 @@ private final class FloatingPanel: NSPanel {
 
     func resize() {
         let frame = panel.frame
-        let height: CGFloat = desk.compact ? 394 : 676
+        let limit = (panel.screen ?? NSScreen.main)?.visibleFrame.height ?? 944
+        let height: CGFloat = min(desk.compact ? 664 : 944, limit)
+        desk.panelHeight = height
         var rect = NSRect(x: frame.minX, y: frame.maxY-height, width: 420, height: height)
         if let screen = (panel.screen ?? NSScreen.main)?.visibleFrame {
             rect.origin.x = min(max(rect.minX, screen.minX), screen.maxX-420)

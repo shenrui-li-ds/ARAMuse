@@ -42,3 +42,10 @@ Recheck the game window level after fullscreen transitions and keep visible pane
 ## Partial reroll visibility
 
 After a confirmed row, two repeated, aligned known titles with one unchanged anchor may update one changed slot even while a dialog hides the third title. Preserve and label the obscured title as unverified. Partial rows cannot initialize a round, count as complete reads, or confirm picks.
+
+## Item shopping and offer previews
+
+- Build one active shopping plan from the player, confirmed or recorded picks, six inventory slots, current gold, enemy champions and observed enemy equipment. Refresh with the existing four-second API poll. A missing gold value must remain unknown.
+- Preview each offer independently by adding only that title to recorded picks. Show the resulting build direction and item path before choosing. An unpicked card never changes the active buy. A changed or recorded pick must immediately recompute the active plan.
+- Use versioned map 12 recipes and prices, credit each owned component once, skip completed or mutually exclusive purchases and respect six slots, including upgrades at full inventory. Show an affordable recipe step or how much to save. Use a fallback role build when no special augment interaction is known.
+- Show the current target, cost, build path, inventory and explanation in the expanded panel. Keep previews and next purchase visible in compact view. Constrain the panel to available screen height. Never buy or sell in League.

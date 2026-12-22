@@ -6,6 +6,7 @@ public struct Session {
     public private(set) var mode = Mode.live
     public var teams = Teams.empty
     public var hand = Round()
+    public var shop = Shop()
     public private(set) var seconds: Double?
     public init() {}
 
@@ -14,6 +15,7 @@ public struct Session {
         mode = next
         if next == .demo {
             teams = .demo
+            shop = Shop(gold: 1125, owned: [1038,1001], enemy: [[1031],[1037],[3802],[1036],[1052]])
             hand = Round(["Critical Rhythm","Magic Missile","Tank Engine"])
         }
     }
@@ -29,5 +31,6 @@ public struct Session {
         }
         seconds = game.seconds
         teams = game.teams
+        shop = game.shop
     }
 }

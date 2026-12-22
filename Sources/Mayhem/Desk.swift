@@ -5,6 +5,7 @@ import MayhemCore
 @MainActor final class Desk: ObservableObject {
     @Published var state = Session()
     @Published var compact = false
+    @Published var panelHeight: CGFloat = 944
     @Published var scanning = false
     @Published var request = ScanRequest()
     @Published var showingLast = false
@@ -101,6 +102,7 @@ import MayhemCore
             changeMode(.manual)
             state.teams = old.teams
             state.hand = old.hand
+            state.shop = old.shop
         }
         if i < 5 { state.teams.allies[i] = name } else { state.teams.enemies[i-5] = name }
     }

@@ -18,7 +18,7 @@ public struct Comparison {
     public let plan, alternative, rollText: String
 }
 
-private struct Matchup {
+struct Matchup {
     let me: Champion
     let dive, poke, thick, noFront: Bool
     let plan, alternative: String

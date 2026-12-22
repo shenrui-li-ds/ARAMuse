@@ -77,8 +77,20 @@ public struct Teams: Equatable {
 public struct Game {
     public let teams: Teams
     public let seconds: Double
+    public private(set) var shop = Shop()
+    private struct InventorySlot: Decodable {
+        let itemID, slot: Int
+        let displayName: String?
+    }
     private struct Player: Decodable {
         let riotId, summonerName, championName, rawChampionName, team: String?
+        let currentGold: Double?
+        let items: [InventorySlot]?
+        var equipment: [Int] {
+            (items ?? []).filter { (0..<6).contains($0.slot) && $0.itemID > 0 }
+                .sorted { $0.slot < $1.slot }
+                .map { ShopItem.canonical($0.itemID, name: $0.displayName) }
+        }
     }
     private struct Payload: Decodable {
         let activePlayer: Player
@@ -112,7 +124,10 @@ public struct Game {
         func padded(_ indices: [Int]) throws -> [String] {
             try indices.map(name) + Array(repeating: "", count: 5 - indices.count)
         }
-        return try Game(teams: Teams(allies: padded(own), enemies: padded(other)), seconds: wire.gameData.gameTime)
+        var game = try Game(teams: Teams(allies: padded(own), enemies: padded(other)), seconds: wire.gameData.gameTime)
+        game.shop = Shop(gold: wire.activePlayer.currentGold.flatMap { (0..<10_000_000).contains($0) ? Int($0) : nil },
+                         owned: rows[me].equipment, enemy: other.map { rows[$0].equipment })
+        return game
     }
 }
 

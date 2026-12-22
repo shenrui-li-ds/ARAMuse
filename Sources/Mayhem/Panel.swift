@@ -77,10 +77,129 @@ private struct Portrait: View {
     }
 }
 
+private struct ItemIcon: View {
+    let item: ShopItem?
+    let size: CGFloat
+    var body: some View {
+        Group {
+            if let image = item?.icon {
+                Image(decorative: image, scale: 1).resizable()
+            } else { Color.white.opacity(0.055) }
+        }.frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.2))
+            .overlay(RoundedRectangle(cornerRadius: size * 0.2).stroke(.white.opacity(0.18)))
+            .help(item.map { "\($0.name) · \($0.cost)g" } ?? "Empty slot")
+    }
+}
+
+private struct ItemPreview: View {
+    let plan: ShoppingPlan
+    var body: some View {
+        HStack(spacing: 5) {
+            Image(systemName: "arrow.turn.down.right").font(.system(size: 10))
+            if let first = plan.path.first {
+                ForEach(plan.path) { item in ItemIcon(item: item,size: 18) }
+                Text(first.name).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 2)
+                Text("\(plan.remaining)g").monospacedDigit().foregroundStyle(gold)
+            } else {
+                Text(plan.reason).lineLimit(1)
+                Spacer()
+            }
+        }
+        .font(.system(size: 11,weight: .semibold)).foregroundStyle(frost)
+        .help("If picked · " + plan.reason + "\n" + plan.path.map(\.name).joined(separator: " → "))
+    }
+}
+
+private struct BuildView: View {
+    @ObservedObject var desk: Desk
+    let plan: ShoppingPlan?
+    @ViewState private var editPicks = false
+    private var shop: Shop { desk.state.shop }
+    var body: some View {
+        VStack(alignment: .leading,spacing: 10) {
+            HStack(spacing: 7) {
+                Image(systemName: "basket.fill").foregroundStyle(mint)
+                Text("NEXT BUY").font(.system(size: 10,weight: .bold)).tracking(1.4).foregroundStyle(frost)
+                Spacer()
+                Image(systemName: "circle.circle.fill").foregroundStyle(gold)
+                Text(shop.gold.map { "\($0)g" } ?? "Gold unknown").foregroundStyle(gold).monospacedDigit()
+            }
+            if let plan, let next = plan.next {
+                HStack(spacing: 10) {
+                    ItemIcon(item: next,size: 40)
+                    VStack(alignment: .leading,spacing: 4) {
+                        HStack(spacing: 5) {
+                            Text(next.name).font(.system(size: 15,weight: .bold)).lineLimit(1).minimumScaleFactor(0.76)
+                            Spacer(minLength: 3)
+                            Text("\(plan.price)g").foregroundStyle(gold).monospacedDigit()
+                        }
+                        let gap = plan.price - (shop.gold ?? 0)
+                        HStack(spacing: 6) {
+                            if shop.gold != nil {
+                                Text(gap > 0 ? "Save \(gap)g" : "Affordable")
+                                    .foregroundStyle(gap > 0 ? gold : mint)
+                            }
+                            if let goal = plan.path.first, goal.id != next.id {
+                                Text("→ " + goal.name).foregroundStyle(frost).lineLimit(1).minimumScaleFactor(0.8)
+                            }
+                        }.font(.system(size: 11, weight: .semibold))
+                    }
+                }
+                Text(plan.reason).font(.system(size: 12)).foregroundStyle(frost).lineLimit(1).minimumScaleFactor(0.78)
+            } else {
+                Text(plan?.reason ?? "Choose your champion to see a shopping plan.")
+                    .foregroundStyle(frost).frame(height: 48)
+            }
+            Divider().overlay(.white.opacity(0.09))
+            HStack(spacing: 6) {
+                Text("Build").foregroundStyle(frost)
+                ForEach(plan?.path ?? []) { item in ItemIcon(item:item,size: 23) }
+                Spacer()
+                Text("Bag").foregroundStyle(frost)
+                ForEach(0..<6,id: \.self) { index in
+                    let id = index < shop.owned.count ? shop.owned[index] : nil
+                    ItemIcon(item: id.flatMap(ShopItem.get),size: 21)
+                        .overlay { if let id, ShopItem.get(id) == nil { Text("?").help("Unknown item #\(id)") } }
+                }
+            }.font(.system(size: 11))
+            HStack {
+                let picks = desk.state.hand.picks
+                Text(picks.isEmpty ? "No picks recorded" : picks.joined(separator:" · "))
+                    .lineLimit(1).help(picks.joined(separator:" · ")).foregroundStyle(frost)
+                Spacer(minLength: 4)
+                Button { editPicks = true } label: {
+                    Label("Edit picks",systemImage: "pencil").foregroundStyle(mint)
+                }.popover(isPresented:$editPicks) {
+                    VStack(alignment: .leading,spacing: 6) {
+                        Text("Recorded augments").font(.headline)
+                        ForEach(Array(picks.enumerated()),id: \.offset) { i, pick in
+                            HStack {
+                                Text(pick)
+                                Spacer()
+                                Button("Remove") { desk.state.hand.picks.remove(at:i) }
+                            }
+                        }
+                        Text("Add a missed pick").foregroundStyle(frost)
+                        Search(champion:false,excluded:picks) { name in
+                            if !name.isEmpty { desk.state.hand.picks.append(name) }
+                            editPicks = false
+                        }
+                    }.padding(14).frame(width: 330).preferredColorScheme(.dark)
+                }
+            }.font(.system(size: 11,weight: .medium))
+        }.padding(13)
+            .background(.white.opacity(0.05),in: RoundedRectangle(cornerRadius: 13))
+            .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white.opacity(0.08)))
+    }
+}
+
 private struct Offer: View {
     @ObservedObject var desk: Desk
     let index: Int
     let report: Comparison
+    let preview: ShoppingPlan?
     @ViewState private var editing = false
 
     var body: some View {
@@ -92,6 +211,7 @@ private struct Offer: View {
         let best = ranking && report.best == index
         let roll = ranking && report.roll == index
         let accent = best ? mint : roll ? gold : frost
+        VStack(spacing: 5) {
         HStack(spacing: 11) {
             Button { editing = true } label: {
                 HStack(spacing: 12) {
@@ -152,7 +272,9 @@ private struct Offer: View {
                 Image(systemName: "plus").foregroundStyle(frost)
                     .onTapGesture { editing = true }
             }
-        }.padding(.horizontal, 12).frame(height: 55)
+        }
+        if let preview { ItemPreview(plan:preview).padding(.leading, 38) }
+        }.padding(.horizontal, 12).frame(height: preview == nil ? 55 : 78)
             .background(best ? mint.opacity(0.105) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).stroke(best ? mint.opacity(0.65) : .white.opacity(0.07)))
     }
@@ -182,8 +304,11 @@ struct Panel: View {
     var body: some View {
         let session = desk.state
         let report = Coach.compare(session.teams, session.hand)
+        let plans = Shopper.plans(session)
         VStack(alignment: .leading, spacing: 13) {
             header
+            ScrollView {
+            VStack(alignment:.leading,spacing: 12) {
             if !desk.compact {
                 modeBar
                 roster
@@ -207,7 +332,7 @@ struct Panel: View {
                     .help("Clear the three offers without recording a pick")
             }
             VStack(spacing: 7) {
-                ForEach(0..<3, id: \.self) { i in Offer(desk: desk, index: i, report: report) }
+                ForEach(0..<3, id: \.self) { i in Offer(desk: desk, index: i, report: report, preview: plans.previews[i]) }
             }
             HStack(alignment: .center, spacing: 8) {
                 Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")
@@ -215,11 +340,13 @@ struct Panel: View {
                     .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
                 .frame(height: 30)
-            Spacer(minLength: 0)
+            BuildView(desk: desk,plan:plans.active)
+            }.padding(1)
+            }.scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
             actions
         }.font(.system(size: 12, weight: .medium)).buttonStyle(.plain)
             .padding(18)
-            .frame(width: 420, height: desk.compact ? 394 : 676, alignment: .topLeading)
+            .frame(width: 420, height: desk.panelHeight, alignment: .topLeading)
             .background {
                 ZStack {
                     ink
@@ -369,6 +496,7 @@ struct Panel: View {
             Text("Live reads teams from the local game. Editing a portrait switches to Manual. Changing modes starts over.")
             Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
             Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
+            Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. Prices are estimates from Data Dragon.")
             Text("Fit blends OP.GG tier and pairings with role, matchup and past picks. Rerolls compare the slot to the remaining tier’s median fit. Actual eligibility and odds vary.")
             Text("Data Dragon \(db.version) · OP.GG Mayhem").foregroundStyle(frost)
             if desk.shortcutWarning { Text("A shortcut is busy. Use the menu bar or buttons.").foregroundStyle(gold) }
