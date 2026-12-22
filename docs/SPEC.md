@@ -1,4 +1,4 @@
-# Frostline · personal ARAM Mayhem companion
+# ARAMuse · personal ARAM Mayhem companion
 
 ## Goal
 
@@ -9,7 +9,7 @@ During an English-language Mayhem match on macOS 14+, compare three visible offe
 - **C1 · Coverage.** Ship a versioned offline Data Dragon roster and OP.GG Mayhem snapshot with source links, rarity, overall tier and featured pairings. Keep tier distinct from probability. Unlisted champions and offers must never silently map to other entries.
 - **C2 · Teams.** Read Riot's read-only Live Client Data API on loopback. Resolve the active player by Riot ID or unambiguous legacy name, then order allies with self first regardless of side. Reject partial, ambiguous and invalid snapshots. Support editing both teams and the player without League. Clear stale live advice on disconnect. No player identifiers on disk.
 - **C3 · Sight.** On demand, read only the League game window with ScreenCaptureKit. Use local Vision OCR and match three distinct horizontally aligned titles in screen order. Tolerate minor errors in long names, reject low-confidence, ambiguous and partial rows. Never silently fill missing slots. Allow manual correction and imported screenshots. Never save or transmit captures. Automatic scanning runs only in Live while League is foreground.
-- **C4 · Advice.** Evaluate champion fit, featured pairings, global tier, allies, threats and previously chosen augments. Explain the strongest option and alternatives with readable evidence. Compare each rerollable slot against the same-rarity pool, excluding seen options. Show a sensible backup, respect spent rolls and allow passing. No invented win odds or hidden enemy information. Provide a specific team plan and alternative for different compositions.
+- **C4 · Advice.** Evaluate champion fit, featured pairings, global tier, allies, threats and previously chosen augments. Explain the strongest option and alternatives with readable evidence. Compare each rerollable slot against the same-rarity pool, excluding seen options. Show a sensible backup, respect spent rolls and allow passing. No invented win odds or hidden enemy information. Provide matchup tactics and alternative for different compositions.
 - **C5 · Session.** Expose an always-on-top panel and global show/hide and scan shortcuts without taking focus on capture. Retain slot identity through rerolls, record chosen augments locally for subsequent rounds, and reset between games. Offer a labeled, isolated demo. Permission denial or missing client must leave manual mode usable.
 - **C6 · Delivery.** Build a locally signed app without Xcode project setup. Run deterministic engine, fixture, real Vision and packaged-app smoke checks. Document manual verification steps for live components.
 
@@ -89,3 +89,7 @@ Keep the last valid roster, inventory, picks, capture selection and scan counter
 - Use rank-specific cooldowns and item/augment haste, model skill-specific haste once, allow interval and haste targets and scripted refunds. Unsupported spells must not become instant casts.
 - Gate anvils by cost, level, reserve and shop opportunity. Compare net haste of the next item against the post-reset gap. Estimate success using observed best haste including zeros, never infer a guaranteed reward.
 - Advise waiting when outnumbered, at risk of losing scaling or lacking information. Never treat death as mandatory. Allow optional validated timing objects in the user's existing JSON without overwriting edits.
+
+## ARAMuse identity and Game Plan
+Use ARAMuse for the app, product, menus and help. Share one original mark across the app icon, overlay and monochrome status item. Keep the shipped preferences domain, panel autosave key and Application Support paths unchanged.
+Game Plan should identify a build direction, an augment to take or seek, and the next spike using current rank, timer or net purchase cost. Distinguish offers from recorded picks, honor a pinned build and show a fallback if the plan becomes impossible. Stale game data must not produce a live buy call.

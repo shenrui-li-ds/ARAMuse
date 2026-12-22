@@ -32,7 +32,7 @@ public final class Catalog {
     private var byKey = [String: Champion]()
     private var titles = [String: Augment]()
     fileprivate var sheets = [String: CGImage]()
-    static var resources: Bundle {
+    public static var resources: Bundle {
         if Bundle.main.url(forResource: "catalog", withExtension: "json") != nil { return .main }
         return .module
     }
@@ -46,7 +46,7 @@ public final class Catalog {
         guard let url = Self.resources.url(forResource: "catalog", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let snapshot = try? JSONDecoder().decode(Snapshot.self, from: data) else {
-            fatalError("Missing Frostline catalog. Rebuild the app bundle.")
+            fatalError("Missing ARAMuse catalog. Rebuild the app bundle.")
         }
         version = snapshot.version
         champions = snapshot.champions

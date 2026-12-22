@@ -395,7 +395,7 @@ private struct TitleHandle: NSViewRepresentable {
     }
     func makeNSView(context: Context) -> Handle {
         let handle = Handle()
-        handle.toolTip = "Drag to move Frostline"
+        handle.toolTip = "Drag to move ARAMuse"
         return handle
     }
     func updateNSView(_ view: Handle, context: Context) {}
@@ -422,9 +422,9 @@ private struct SettingsMenu: View, Equatable {
             Button(automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
             Button("Share game display") { desk.grant() }
             Button("Choose League window") { desk.grant(display: false) }
-            Button("Restart Frostline") { desk.restart() }
+            Button("Restart ARAMuse") { desk.restart() }
             Button("Reset session") { desk.changeMode(desk.state.mode) }
-            Button("Quit Frostline") { NSApp.terminate(nil) }
+            Button("Quit ARAMuse") { NSApp.terminate(nil) }
         } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
     }
 }
@@ -432,6 +432,7 @@ private struct SettingsMenu: View, Equatable {
 struct Panel: View {
     @ObservedObject var desk: Desk
     @ViewState private var showHelp = false
+    @ViewState private var tactics = false
     var body: some View {
         let session = desk.state
         let report = Coach.compare(session.teams, session.hand, shop:session.shop,history:session.mode == .live ? desk.history : OfferHistory(),strategy:desk.strategy)
@@ -440,7 +441,7 @@ struct Panel: View {
             header
             HStack(spacing: 16) {
                 Button { desk.layout.toggleTeam() } label: {
-                    Label("Team", systemImage: desk.layout.team ? "chevron.down" : "chevron.right")
+                    Label("Game Plan", systemImage: desk.layout.team ? "chevron.down" : "chevron.right")
                 }
                 Button { desk.layout.cards.toggle() } label: {
                     Label("Augments", systemImage: desk.layout.cards ? "chevron.down" : "chevron.right")
@@ -464,7 +465,7 @@ struct Panel: View {
             if !desk.compact {
                 modeBar
                 roster
-                strategy(report)
+                gamePlan(report,plans.active)
             }
             if desk.layout.cards {
             StrategyView(desk:desk)
@@ -519,8 +520,8 @@ struct Panel: View {
     var header: some View {
         HStack(spacing: 10) {
             HStack(spacing: 10) {
-                Image(systemName: "mountain.2.fill").font(.system(size: 23)).foregroundStyle(mint)
-                Text("Frostline").font(.system(size: 19, weight: .bold, design: .rounded))
+                Image(nsImage: Branding.logo).resizable().frame(width:32,height:32)
+                (Text("ARA") + Text("Muse").foregroundColor(mint)).font(.system(size: 20, weight: .heavy, design: .rounded))
                 Text(desk.compact ? desk.state.mode.rawValue.uppercased() : "MAYHEM")
                     .font(.system(size: 9, weight: .bold)).tracking(1.2).foregroundStyle(mint)
                 Spacer(minLength: 0)
@@ -578,18 +579,29 @@ struct Panel: View {
         }
     }
 
-    func strategy(_ report: Comparison) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+    func gamePlan(_ report: Comparison,_ shopping:ShoppingPlan?) -> some View {
+        let guide = GamePlan(desk.state,desk.strategy,report,shopping,stale:desk.reconnecting, rule:desk.timingRule,catalog:desk.catalog)
+        return VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "scope").foregroundStyle(mint)
-                eyebrow("TEAM PLAN")
+                eyebrow("GAME PLAN")
                 Spacer()
                 if desk.state.teams.allies[0].isEmpty {
                     Button("Try demo →") { desk.changeMode(.demo) }.foregroundStyle(mint)
+                } else {
+                    Button("Tactics ↗") { tactics.toggle() }.foregroundStyle(mint)
+                        .popover(isPresented:$tactics) {
+                            VStack(alignment:.leading,spacing:10) {
+                                Text("Matchup tactics").font(.headline)
+                                Text(report.plan)
+                                Text(report.alternative).foregroundStyle(frost)
+                            }.padding(16).frame(width:320).fixedSize(horizontal:false,vertical:true).preferredColorScheme(.dark)
+                        }
                 }
             }
-            Text(report.plan).font(.system(size: 13, weight: .medium)).lineLimit(3).fixedSize(horizontal: false, vertical: true)
-            Text(report.alternative).foregroundStyle(frost).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            Text(guide.style).font(.system(size:15,weight:.bold))
+            Text(guide.action).foregroundStyle(frost).lineLimit(2).help(guide.action)
+            Label(guide.spike,systemImage:"bolt.fill").foregroundStyle(gold).lineLimit(2).help(guide.spike)
         }.padding(13).frame(maxWidth: .infinity, minHeight: 111, alignment: .topLeading)
             .background(.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 12))
     }
@@ -639,8 +651,8 @@ struct Panel: View {
 
     var helpView: some View {
         VStack(alignment: .leading, spacing: 11) {
-            Text("Using Frostline").font(.headline)
-            Text("Live reads teams from the local game. Editing a portrait switches to Manual. Changing modes starts over.")
+            Text("Using ARAMuse").font(.headline)
+            Text("Game Plan shows build direction, augment targets and the next spike. Tactics covers team matchups. Editing a portrait switches to Manual. Changing modes starts over.")
             Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
             Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
             Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. ≈ uses Data Dragon recipes and owned components. Live gold comes from League.")

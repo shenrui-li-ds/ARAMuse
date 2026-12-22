@@ -24,7 +24,7 @@ private final class FloatingPanel: NSPanel {
     func applicationDidFinishLaunching(_ notification: Notification) {
         panel = FloatingPanel(contentRect: NSRect(x: 0,y: 0,width: 420,height: 944),
                               styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        panel.title = "Frostline"
+        panel.title = "ARAMuse"
         panel.level = .floating
         panel.collectionBehavior = [.canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary, .ignoresCycle]
         panel.isFloatingPanel = true
@@ -60,10 +60,14 @@ private final class FloatingPanel: NSPanel {
             return
         }
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "mountain.2.fill", accessibilityDescription: "Frostline")
+        let mark = Branding.load("ARAMuseMenu")
+        mark?.size = NSSize(width:20,height:20)
+        mark?.isTemplate = true
+        mark?.accessibilityDescription = "ARAMuse"
+        item.button?.image = mark
         let menu = NSMenu()
-        for (title, action) in [("Show / hide Frostline", #selector(togglePanel)), ("Scan cards", #selector(scan)),
-                                ("Restart Frostline", #selector(restart)), ("Quit Frostline", #selector(quit))] {
+        for (title, action) in [("Show / hide ARAMuse", #selector(togglePanel)), ("Scan cards", #selector(scan)),
+                                ("Restart ARAMuse", #selector(restart)), ("Quit ARAMuse", #selector(quit))] {
             let menuItem = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
             menuItem.target = self
         }
@@ -128,7 +132,7 @@ private final class FloatingPanel: NSPanel {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
         task.arguments = ["-c", "sleep 1 && /usr/bin/open -g \"$1\"", "restart", Bundle.main.bundlePath]
-        do { try task.run(); quit() } catch { desk.issue = "Restart failed. Quit and reopen Frostline." }
+        do { try task.run(); quit() } catch { desk.issue = "Restart failed. Quit and reopen ARAMuse." }
     }
     @objc func quit() { NSApp.terminate(nil) }
 
@@ -156,4 +160,11 @@ private final class FloatingPanel: NSPanel {
             } else { desk.shortcutWarning = true }
         }
     }
+}
+
+@MainActor enum Branding {
+    static func load(_ name: String) -> NSImage? {
+        Catalog.resources.url(forResource: name, withExtension: "png").flatMap { NSImage(contentsOf: $0) }
+    }
+    static let logo = load("ARAMuseMark") ?? NSImage()
 }

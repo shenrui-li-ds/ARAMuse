@@ -14,7 +14,7 @@ enum Capture {
             case .missing: return "No visible League game. Open a match or import an image."
             case .unclear: return "Couldn’t read three cards. Check the slots or scan again."
             case .file: return "Couldn’t read this file. Try PNG or JPEG."
-            case .permission: return "Allow Screen Recording for Frostline, then reopen it."
+            case .permission: return "Allow Screen Recording for ARAMuse, then reopen it."
             }
         }
     }

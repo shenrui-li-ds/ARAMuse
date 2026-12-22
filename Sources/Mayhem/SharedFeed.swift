@@ -45,7 +45,7 @@ actor SharedFeed {
     private var filter: SCContentFilter?
     private var sink: VideoSink?
     private var crop: CGRect?
-    private let queue = DispatchQueue(label: "local.frostline.video", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "local.aramuse.video", qos: .userInitiated)
 
     func stop() async {
         let old = stream

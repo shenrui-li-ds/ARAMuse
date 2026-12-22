@@ -29,7 +29,7 @@ public struct Strategy: Codable, Identifiable {
                   s.ideal.count <= 4, Set(s.ideal).count == s.ideal.count,
                   Set(core + s.extras).isDisjoint(with:s.avoid), Set(core+s.extras+s.avoid).isSubset(of:cards),
                   s.items.allSatisfy({ ShopItem.get($0)?.buy == true }) else {
-                throw NSError(domain:"Frostline",code:1,userInfo:[NSLocalizedDescriptionKey:"Invalid strategy " + s.id])
+                throw NSError(domain:"ARAMuse",code:1,userInfo:[NSLocalizedDescriptionKey:"Invalid strategy " + s.id])
             }
         }
         return list

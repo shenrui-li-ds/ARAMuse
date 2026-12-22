@@ -1,14 +1,20 @@
-# Frostline
+# ARAMuse
 
-Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a fight plan, a fallback plan and three augment comparisons with item previews and a shopping plan. Use **Demo** to simulate rerolls without League or permissions.
+<img src="docs/icon.png" width="96" alt="ARAMuse app icon">
+
+**Game Plan** suggests a build style, an augment to favor or watch for, and the next purchase or cooldown breakpoint. Open **Tactics** for matchup advice. **Timing** stays visible when Game Plan folds.
+
+Upgrading from Frostline keeps the same macOS preferences, panel position key and data directory (`~/Library/Application Support/Frostline/`). Your strategy edits and patch-specific learning files stay in place.
+
+Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally. Its floating panel shows both teams, a build and timing plan, matchup tactics and three augment comparisons with item previews and a shopping plan. Use **Demo** to simulate rerolls without League or permissions.
 
 <img src="docs/demo.png" width="420" alt="The demo ranks Critical Rhythm for Jinx and compares a reroll of Tank Engine.">
 
 ## Use in a match
 
-1. Open `dist/Frostline.app` before you queue. The mountain icon in the menu bar shows or hides the panel and lets you quit. Drag the header to move the panel. The diagonal arrows toggle compact view. On first launch Apple Vision can take tens of seconds to prepare. It uses synthetic text at startup.
+1. Open `dist/ARAMuse.app` before you queue. The spark icon in the menu bar shows or hides the panel and lets you quit. Drag the header to move the panel. The diagonal arrows toggle compact view. On first launch Apple Vision can take tens of seconds to prepare. It uses synthetic text at startup.
 2. Use English game text and preferably borderless windowed mode. **Live** checks Riot’s local game endpoint every four seconds. Check that your portrait comes first in the top row. If the client is unavailable, select **Manual** and click the portraits to search both teams. Press Return to select the first match. Editing a live portrait switches to Manual with a copy of the current lineup. Switching mode with the tabs starts over.
-3. On a Mac, fullscreen League may be absent from the window list. Use Command + Tab to reach the desktop if the overlay is hidden. Click **Share display** or press Control + Option + S while capture is unconfigured. Select the display running League in the macOS picker, approve sharing, then return to the game. Look for **Display active** after a successful frame. If the panel stays hidden, try Borderless at the full display resolution. Use the header menu to change sources or choose a specific League window on macOS 15.2+. Grants may end on restart. The mountain menu includes **Restart Frostline**.
+3. On a Mac, fullscreen League may be absent from the window list. Use Command + Tab to reach the desktop if the overlay is hidden. Click **Share display** or press Control + Option + S while capture is unconfigured. Select the display running League in the macOS picker, approve sharing, then return to the game. Look for **Display active** after a successful frame. If the panel stays hidden, try Borderless at the full display resolution. Use the header menu to change sources or choose a specific League window on macOS 15.2+. Grants may end on restart. The spark menu includes **Restart ARAMuse**.
 4. Return to League. Live checks for cards automatically when the game is foreground, even with the panel hidden. Use Control + Option + F to show or hide it. Use the header menu to pause automatic scanning. Control + Option + S still scans once. Import accepts a screenshot. Manual and Demo do not scan automatically.
 5. Play normally. Two matching reads confirm a row. Changed titles mark spent rerolls. A click inside a recognized card followed by two missing rows within three seconds records an inferred pick. Check the picked count and hover it for history. Fast clicks, dropped frames, focus changes and hidden cards can lead to missed or mistaken inferences. Use the card menu to record an unconfirmed pick or flag a golden reroll. The next entirely different trio starts a new round. Use **Edit picks** to correct the history without resetting the session.
 6. Each card previews up to three build targets if you pick it. The gold amount is the remaining cost of the first target after component credit. Hover for item names. **Next Buy** uses only recorded picks and shows a component or finished item, the price, and any gold still needed. In Demo, use a card’s **••• → Record pick & clear cards** to see the plan change.
@@ -16,19 +22,19 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 
 ## During a fight
 
-The team plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Team** or **Augments** to toggle either section. Scanning continues while folded. Open **•••** and click a percentage directly under **Background opacity**. Choose from 55%, 70%, 85% (default), or 100%. Only the background changes.
+The Game Plan folds eight seconds after a live roster loads. Recording a pick with no remaining offers folds both sections. New offers or a manual scan open Augments again. Click **Game Plan** or **Augments** to toggle either section. Scanning continues while folded. Open **•••** and click a percentage directly under **Background opacity**. Choose from 55%, 70%, 85% (default), or 100%. Only the background changes.
 
-<img src="docs/picked.png" width="420" alt="After a pick, Frostline shows the next purchase, build, inventory and recorded picks.">
+<img src="docs/picked.png" width="420" alt="After a pick, ARAMuse shows the next purchase, build, inventory and recorded picks.">
 
 The gold balance comes from the last live poll, rounded down. The ≈ symbol marks a calculated purchase price. Riot’s player items endpoint lists owned items. It does not quote the current checkout cost of a new purchase. Augment scores consider allied frontline, enemy dives, poke and durability. Item rules also account for a missing allied frontline on a full roster when suggesting protection for marksmen and mages.
 
 ## Data and limits
 
 - Live refreshes your gold, inventory and enemy equipment with the team data. Manual mode freezes any copied equipment. The bag shows occupied slots together, counting a stack once and ignoring trinkets. Unknown items take space but give no recipe credit.
-- Shopping uses local rules for champion roles, selected augment interactions, enemy defenses, damage and healing. Some cards share a fallback path. The estimates use [Data Dragon 16.24.1 map 12 items](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json) and can miss mode-specific prices, restrictions, transformations and discounts. Affordable refers to gold only. Check shop access and prices in League. Frostline never buys or sells.
+- Shopping uses local rules for champion roles, selected augment interactions, enemy defenses, damage and healing. Some cards share a fallback path. The estimates use [Data Dragon 16.24.1 map 12 items](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json) and can miss mode-specific prices, restrictions, transformations and discounts. Affordable refers to gold only. Check shop access and prices in League. ARAMuse never buys or sells.
 
 - **Live** uses [Riot’s Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api) at `https://127.0.0.1:2999/liveclientdata/allgamedata`. The app pins [Riot’s local CA](https://static.developer.riotgames.com/docs/lol/riotgames.pem) for this connection, refuses redirects and keeps team data in memory. No keys, login or external model server are needed. Use this mode only for Mayhem. Custom KIWI games may have empty team slots, including solo practice. Other five-versus-five modes may also return valid rosters.
-- Display sharing grants access to the chosen display. Frostline requests its central 58% by height while League is foreground and matches the full display bounds. Other overlays in that band may be visible. The display path discards a frame if focus changes during capture. The separate window path targets League windows. Vision processes text locally. The app does not store frames or clicks or transmit screen data. While a card row is visible, left clicks are compared to its three regions. Quit to stop capture.
+- Display sharing grants access to the chosen display. ARAMuse requests its central 58% by height while League is foreground and matches the full display bounds. Other overlays in that band may be visible. The display path discards a frame if focus changes during capture. The separate window path targets League windows. Vision processes text locally. The app does not store frames or clicks or transmit screen data. While a card row is visible, left clicks are compared to its three regions. Quit to stop capture.
 - The bundled snapshot contains 173 champions and 259 named augments. [Data Dragon 16.24.1](https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json) supplies roles, range and portraits. [OP.GG Mayhem](https://op.gg/lol/modes/aram-mayhem) supplies tiers and featured champion pairings. Unnamed entries were omitted. Patches may change names, pool eligibility and balance. The offline catalog does not auto-update.
 - **Card Why?** explains the fit score. Overall tier sets the base. OP.GG champion tier and popularity, role fit, featured pairings, teams, gear, and recorded picks adjust it. Champion evidence is available for 24,144 pairings in the patch 16.24 [Mayhem augment snapshot](https://op.gg/lol/modes/aram-mayhem/trundle/augments). Popularity is the source's raw score. Missing or zero-popularity entries fall back to general rules. See [Coach.swift](Sources/MayhemCore/Coach.swift) for the weights and supported synergies.
 - Reroll percentages model weighted draws among unseen entries of the target rarity. Golden rolls advance one rarity. The inline percentage estimates a strict improvement to that slot. Why? also shows the chance to beat the current best. Advice keeps the best offer and suggests a roll only above 55% modeled improvement with a possible winner.
@@ -43,7 +49,7 @@ Use the Apple command-line tools with Swift Testing (Swift 6 or newer). The app 
 ```sh
 swift test
 ./scripts/build.sh
-open dist/Frostline.app
+open dist/ARAMuse.app
 ```
 
 For the optional additional OCR integration test, use the [League wiki selection screen](https://wiki.leagueoflegends.com/en-us/ARAM%3A_Mayhem). The example is downloaded only for testing.
@@ -52,7 +58,7 @@ For the optional additional OCR integration test, use the [League wiki selection
 sample="$(mktemp)"
 curl -fsSL https://wiki.leagueoflegends.com/en-us/images/ARAM_Mayhem_augment_selection_screen.png -o "$sample"
 MAYHEM_SAMPLE="$sample" swift test
-dist/Frostline.app/Contents/MacOS/Frostline --preview /tmp/frostline-demo.png
+dist/ARAMuse.app/Contents/MacOS/ARAMuse --preview /tmp/aramuse-demo.png
 ```
 
 The [spec](docs/SPEC.md) describes acceptance criteria. Tests cover team ordering, disconnects, roster coverage, OCR, choice ranking, history and reroll state. For live acceptance, check the ten portraits against a match, scan a visible round, rescan one changed slot, toggle the panel while League retains focus, then confirm the roster clears after the game. Live game capture and the client TLS handshake require a running game. A screenshot import tests recognition independently.
@@ -80,9 +86,9 @@ swift test
 
 The panel counts frames analyzed by Vision and successful three-card reads. These counts persist when you switch away from League, so you can check them on the desktop. A rising frame count with zero reads means the app has images but has not matched a complete row. A stopped or zero frame count is a separate capture issue. Keep the game in front and on the selected display. Automatic scans stop when focus leaves League.
 
-The picker path uses a ScreenCaptureKit stream tied to the selected source. Share display can work independently of the system-wide Screen Recording switch. A fresh picker selection may be required after restarting. If a capture error occurs, note the numeric code. Frostline stops the failed stream instead of automatically reopening the picker.
+The picker path uses a ScreenCaptureKit stream tied to the selected source. Share display can work independently of the system-wide Screen Recording switch. A fresh picker selection may be required after restarting. If a capture error occurs, note the numeric code. ARAMuse stops the failed stream instead of automatically reopening the picker.
 
-The default personal build uses ad-hoc signing. Its designated code requirement changes when the binary changes, so an enabled Settings entry may correspond to an older build. If a persistent code-signing identity is available, set FROSTLINE_SIGN_IDENTITY to its name or fingerprint when running scripts/build.sh. This uses the existing signing identity and does not change macOS privacy settings.
+The default personal build uses ad-hoc signing. Its designated code requirement changes when the binary changes, so an enabled Settings entry may correspond to an older build. If a persistent code-signing identity is available, set ARAMUSE_SIGN_IDENTITY to its name or fingerprint when running scripts/build.sh. This uses the existing signing identity and does not change macOS privacy settings.
 
 ## Switching away during a game
 
@@ -104,7 +110,7 @@ Riot's exact draw weights are unknown. The starting model uses presence in OP.GG
 
 Confidence describes evidence volume, not prediction accuracy. Low means fewer than 30 recorded replacement cards for that champion, rarity and round. Medium starts at 30 and High at 200. Round is inferred from recorded picks. Missed scans, missed picks and OCR errors can affect learning.
 
-Live mode saves one observation per distinct confirmed title per match, including rejected cards. The patch-specific file in `~/Library/Application Support/Frostline/` contains champion IDs, augment titles, rarity, round, replacement flags and the latest estimated match start for deduplication. It contains no player names or screenshots. Manual entries, imports and Demo do not train it. Quit Frostline and remove the relevant offers file to clear history.
+Live mode saves one observation per distinct confirmed title per match, including rejected cards. The patch-specific file in `~/Library/Application Support/Frostline/` contains champion IDs, augment titles, rarity, round, replacement flags and the latest estimated match start for deduplication. It contains no player names or screenshots. Manual entries, imports and Demo do not train it. Quit ARAMuse and remove the relevant offers file to clear history.
 
 ## Build strategies
 
@@ -124,11 +130,11 @@ Each entry needs a unique stable id, name, champion names, groups of interchange
 
 ## Timing and shopping
 
-Open the timer above the scrollable area. It stays available when Team and Augments fold. It uses the latest four-second poll, so check the wave, bounty, shop and scoreboard yourself. Reconnection pauses timing advice. A reset window is an opportunity to shop on a natural reset, never a command to die. The app does not control League.
+Open the timer above the scrollable area. It stays available when Game Plan and Augments fold. It uses the latest four-second poll, so check the wave, bounty, shop and scoreboard yourself. Reconnection pauses timing advice. A reset window is an opportunity to shop on a natural reset, never a command to die. The app does not control League.
 
 - **Power spikes.** Steel Your Heart prioritizes Heartsteel even over the strategy path. The timer credits recipe parts once, respects available slots and shows the remaining cost. After purchase, verify Heartsteel quest stacks in League. Other alerts use the strategy item or next build target.
 - **Cooldowns.** The calculator reads learned ranks and general AH. It applies the corresponding Bread augment, Ultimate Recursion, listed flat ultimate haste on items and the Purist - Caster modifier. The model uses base seconds × 100 / (100 + applicable haste), then subtracts only an explicitly configured refund. Zero or missing base cooldowns are omitted. This is a static estimate, not a live cooldown countdown. Charges, transformations, random Archmage refunds, cast locks, resources and patch-specific overrides can invalidate a loop. Set a general haste goal for the current session or use the strategy target.
-- **Anvils.** Log the best AH offered for each purchased stat anvil, including No AH for a miss, whether you picked haste or not. Undo removes the latest entry. Local samples are stored in Frostline preferences. After ten samples, the calculator convolves their observed distribution for independent rolls and looks for a 75% chance of closing the gap within budget. It will suggest trying rolls at 50% or better when they don't displace a ready haste item. This is a heuristic with small-sample uncertainty. A qualifying affordable build item, part or Glowing Mote takes precedence. General item haste calculations subtract consumed components. Stop rolling as soon as the target is reached.
+- **Anvils.** Log the best AH offered for each purchased stat anvil, including No AH for a miss, whether you picked haste or not. Undo removes the latest entry. Local samples are stored in ARAMuse preferences. After ten samples, the calculator convolves their observed distribution for independent rolls and looks for a 75% chance of closing the gap within budget. It will suggest trying rolls at 50% or better when they don't displace a ready haste item. This is a heuristic with small-sample uncertainty. A qualifying affordable build item, part or Glowing Mote takes precedence. General item haste calculations subtract consumed components. Stop rolling as soon as the target is reached.
 - **Reset risk.** An automatically detected Shrink Engine pick starts the estimate at zero. Enter the count after a death or a missed pick, or to correct the estimate. Confirmed takedown changes update that baseline until another death or missing score. Estimated loss rounds up 65% of stacks at 8 haste each. The planner holds when risk is unknown, you have stacks at risk, are above 35% health, enemies return within ten seconds or your remaining team would be outnumbered. It cannot see waves, shutdowns, exact shop access or incoming damage.
 
 ### Editable timing conditions
