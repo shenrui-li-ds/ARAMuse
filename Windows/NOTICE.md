@@ -1,0 +1,3 @@
+# ARAMuse for Windows
+
+The companion uses [Tesseract for .NET](https://github.com/charlesw/tesseract), [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) and [tessdata_fast English](https://github.com/tesseract-ocr/tessdata_fast) under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), [Leptonica](https://github.com/DanBloomberg/leptonica/blob/master/leptonica-license.txt) and the [Microsoft .NET runtime](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT). See the repository README and docs/GUIDES.md for game data sources. [Data: arammayhem.com](https://arammayhem.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered and matched to the local catalog. League of Legends and its imagery belong to Riot Games.

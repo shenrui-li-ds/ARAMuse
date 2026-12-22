@@ -29,3 +29,20 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $bin = swift build -c release --show-bin-path
           node Windows/test-engine.mjs "$bin/Advisor.exe"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish and test the Windows app
+        shell: pwsh
+        run: |
+          ./Windows/build.ps1
+          $app = Start-Process ./dist/Windows/ARAMuse.exe -ArgumentList '--smoke' -PassThru -Wait
+          if ($app.ExitCode) {
+            if (Test-Path smoke-error.txt) { Get-Content smoke-error.txt }
+            throw "Windows smoke test failed $($app.ExitCode)"
+          }
+          node Windows/test-engine.mjs ./dist/Windows/Advisor.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARAMuse-windows-x64
+          path: dist/Windows/
