@@ -142,6 +142,9 @@ import MayhemCore
     var liveHint: String? {
         guard state.mode == .live, !needsAccess else { return nil }
         if request.pending { return active ? "Checking the next game frames…" : "Scan queued. Return to League with the cards open." }
+        if selected?.style == .display && automatic && !active {
+            return "Display selected. Scanning resumes when League is in front."
+        }
         if showingLast { return "Last confirmed cards · Watching for changes" }
         if automatic && state.hand.offers.contains("") && note == nil {
             return "Auto-scan is on. Leave the cards visible in League."
@@ -206,9 +209,9 @@ import MayhemCore
                             if !reconnecting {
                                 if state.seconds != nil {
                                     discardScan()
-                                    selected = nil
+                                    source = source.afterMatch(directAccess: CGPreflightScreenCaptureAccess())
                                     stats = CaptureStats()
-                                    needsAccess = !CGPreflightScreenCaptureAccess()
+                                    captureState = nil
                                     state.update(nil)
                                     await SharedFeed.current.stop()
                                 }
@@ -302,17 +305,19 @@ import MayhemCore
     }
 
     @Published var automatic = true
-    @Published var needsAccess = false
+    @Published private var source: CaptureSource<SCContentFilter> = .required
+    var needsAccess: Bool { source.needsAccess }
     @Published var note: String?
     var restart: () -> Void = {}
-    private var selected: SCContentFilter?
+    private var selected: SCContentFilter? { source.filter }
     private let picker = WindowPicker()
     private var tracker = Tracker()
     private var target: (CardRow, CGRect)?
     private var monitor: Any?
     private var active: Bool {
-        state.mode == .live && (automatic || request.pending) &&
-        NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Capture.gameID
+        source.canScan(state.mode,
+            foreground: NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Capture.gameID,
+            automatic: automatic, pending: request.pending)
     }
     @Published var captureState: String?
     @Published var stats = CaptureStats()
@@ -325,6 +330,14 @@ import MayhemCore
             Task { await SharedFeed.current.stop() }
         }
     }
+    func stopSharing() {
+        picker.onPick = nil
+        discardScan()
+        source = .required
+        captureState = nil
+        Task { await SharedFeed.current.stop() }
+    }
+
     func grant(display: Bool = true) {
         picker.onPick = { [weak self] filter in
             guard let self else { return }
@@ -340,8 +353,8 @@ import MayhemCore
             }
             self.discardScan()
             self.stats = CaptureStats()
-            self.selected = filter
-            self.needsAccess = false
+            self.source = display ? .display(filter) : .window(filter)
+            Task { await SharedFeed.current.stop() }
             self.automatic = true
             self.captureState = nil
         }
@@ -354,7 +367,7 @@ import MayhemCore
     }
 
     private func startWatching() {
-        needsAccess = !CGPreflightScreenCaptureAccess()
+        source = CGPreflightScreenCaptureAccess() ? .direct : .required
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(foregroundChanged),
             name: NSWorkspace.didActivateApplicationNotification, object: nil)
         monitor = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { [weak self] event in
@@ -371,7 +384,9 @@ import MayhemCore
 
                 guard active, !needsAccess, !preparing else {
                     await SharedFeed.current.stop()
-                    captureState = selected == nil ? nil : "Auto · Standby"
+                    if selected == nil { captureState = nil }
+                    else if !automatic { captureState = "Scanning paused" }
+                    else { captureState = selected?.style == .display ? "Display · Standby" : "Window · Standby" }
                     target = nil
                     tracker = Tracker()
                     continue
@@ -427,12 +442,10 @@ import MayhemCore
                     captureState = nil
                     if let problem = error as? Capture.Problem, problem == .wrongDisplay {
                         issue = problem.localizedDescription
+                        await SharedFeed.current.stop()
                         continue
                     }
-                    await SharedFeed.current.stop()
-                    guard version == revision else { continue }
-                    selected = nil
-                    needsAccess = true
+                    stopSharing()
                     let code = (error as NSError).code
                     issue = "Capture stopped (\(code)). Select a source from the ••• menu."
                     if state.hand.offers.contains("") { stale = true }

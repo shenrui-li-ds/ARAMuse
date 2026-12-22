@@ -431,9 +431,10 @@ private struct SettingsMenu: View, Equatable {
     let desk: Desk
     let opacity: Int
     let automatic: Bool
+    let needsAccess: Bool
 
     static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.desk === rhs.desk && lhs.opacity == rhs.opacity && lhs.automatic == rhs.automatic
+        lhs.desk === rhs.desk && lhs.opacity == rhs.opacity && lhs.automatic == rhs.automatic && lhs.needsAccess == rhs.needsAccess
     }
 
     var body: some View {
@@ -445,6 +446,7 @@ private struct SettingsMenu: View, Equatable {
             }
             Divider()
             Button(automatic ? "Pause automatic scanning" : "Resume automatic scanning") { desk.toggleAuto() }
+            if !needsAccess { Button("Stop sharing") { desk.stopSharing() } }
             Button("Share game display") { desk.grant() }
             Button("Choose League window") { desk.grant(display: false) }
             Button("Restart ARAMuse") { desk.restart() }
@@ -567,7 +569,7 @@ struct Panel: View {
             }
             .accessibilityLabel("Hide panel")
             .help("Hide panel  ⌃⌥F")
-            SettingsMenu(desk: desk, opacity: desk.opacity, automatic: desk.automatic).equatable()
+            SettingsMenu(desk: desk, opacity: desk.opacity, automatic: desk.automatic, needsAccess: desk.needsAccess).equatable()
         }.font(.system(size: 14))
     }
 
@@ -683,7 +685,7 @@ struct Panel: View {
         VStack(alignment: .leading, spacing: 11) {
             Text("Using ARAMuse").font(.headline)
             Text("Game Plan shows build direction, augment targets and the next spike. Tactics covers team matchups. Editing a portrait switches to Manual. Changing modes starts over.")
-            Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
+            Text("Share game display once per launch. Live resumes when League returns. Stop sharing clears the selection. ⌃⌥S scans and ⌃⌥F toggles this panel.")
             Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Live scans automatically and infers picks from clicks. Use Next round if you skip recording a pick.")
             Text("Each card previews up to three build targets and the first target’s remaining price. Next Buy uses recorded picks only. Hover icons for names. ≈ uses Data Dragon recipes and owned components. Live gold comes from League.")
             Text("Card Why? shows source grades and weighted reroll estimates. Low, Medium and High reflect local reroll samples. Build · Why? shows upcoming purchases for up to six slots.")

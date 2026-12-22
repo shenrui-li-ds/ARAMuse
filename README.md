@@ -14,11 +14,11 @@ Personal ARAM Mayhem companion for macOS 14+. The native Swift app runs locally.
 
 1. Open `dist/ARAMuse.app` before you queue. The spark icon in the menu bar shows or hides the panel and lets you quit. Drag the header to move the panel. The diagonal arrows toggle compact view. On first launch Apple Vision can take tens of seconds to prepare. It uses synthetic text at startup.
 2. Use English game text and preferably borderless windowed mode. **Live** checks Riot’s local game endpoint every four seconds. Check that your portrait comes first in the top row. If the client is unavailable, select **Manual** and click the portraits to search both teams. Press Return to select the first match. Editing a live portrait switches to Manual with a copy of the current lineup. Switching mode with the tabs starts over.
-3. On a Mac, fullscreen League may be absent from the window list. Use Command + Tab to reach the desktop if the overlay is hidden. Click **Share display** or press Control + Option + S while capture is unconfigured. Select the display running League in the macOS picker, approve sharing, then return to the game. Look for **Display active** after a successful frame. If the panel stays hidden, try Borderless at the full display resolution. Use the header menu to change sources or choose a specific League window on macOS 15.2+. Grants may end on restart. The spark menu includes **Restart ARAMuse**.
+3. Before queuing, choose **••• → Share game display** in Live and select the display you play on. If capture is unconfigured, **Share display** or Control + Option + S also opens the picker. A display works even when fullscreen League is missing from the window list. Leave ARAMuse open across games.
 4. Return to League. Live checks for cards automatically when the game is foreground, even with the panel hidden. Use Control + Option + F to show or hide it. Use the header menu to pause automatic scanning. Control + Option + S still scans once. Import accepts a screenshot. Manual and Demo do not scan automatically.
 5. Play normally. Two matching reads confirm a row. Changed titles mark spent rerolls. A click inside a recognized card followed by two missing rows within three seconds records an inferred pick. Check the picked count and hover it for history. Fast clicks, dropped frames, focus changes and hidden cards can lead to missed or mistaken inferences. Use the card menu to record an unconfirmed pick or flag a golden reroll. The next entirely different trio starts a new round. Use **Edit picks** to correct the history without resetting the session.
 6. Each card previews up to three build targets if you pick it. The gold amount is the remaining cost of the first target after component credit. Hover for item names. **Next Buy** uses only recorded picks and shows a component or finished item, the price, and any gold still needed. In Demo, use a card’s **••• → Record pick & clear cards** to see the plan change.
-7. The header **•••** resets the session. In Live, a confirmed clock reset or two failed polls with the League game process absent also clear a previously connected game. Quit to stop background team refresh and release shortcuts.
+7. **••• → Reset session** clears match state and keeps your display selection. In Live, a confirmed clock reset or two failed polls with the League game process absent also clear a previously connected game. Quit to stop background team refresh and release shortcuts.
 
 ## During a fight
 
@@ -82,11 +82,21 @@ swift test
 ./scripts/build.sh
 ```
 
+## One display selection across games
+
+**Display · Standby** means ARAMuse remembers the display in memory with the capture stream stopped. Bring fullscreen League to the front on that display. **Display active** appears after the first successful frame. If it stays in standby, check Live mode, automatic scanning, and whether League fills the selected display. Try Borderless at full display resolution.
+
+Switching away stops the stream. When a match ends, ARAMuse clears the roster, picks and frame counters, keeping the display choice. The next foreground game on that display starts a fresh stream automatically. No manual scan is needed. A specific League window belongs to one match and may need to be selected again.
+
+- **Pause automatic scanning** keeps the selection for later. You can still request a scan.
+- **Stop sharing** clears the selection and stops capture until you choose a source again during this launch. It leaves macOS privacy settings unchanged.
+- **Share game display** changes displays. After quitting, restarting, or a rejected grant, select the display again to use this mode. ARAMuse never saves the picker selection to disk.
+
 ## Capture checks
 
 The panel counts frames analyzed by Vision and successful three-card reads. These counts persist when you switch away from League, so you can check them on the desktop. A rising frame count with zero reads means the app has images but has not matched a complete row. A stopped or zero frame count is a separate capture issue. Keep the game in front and on the selected display. Automatic scans stop when focus leaves League.
 
-The picker path uses a ScreenCaptureKit stream tied to the selected source. Share display can work independently of the system-wide Screen Recording switch. A fresh picker selection may be required after restarting. If a capture error occurs, note the numeric code. ARAMuse stops the failed stream instead of automatically reopening the picker.
+The picker path uses a ScreenCaptureKit stream tied to the selected source. Share display can work independently of the system-wide Screen Recording switch. If a capture error occurs, note the numeric code. ARAMuse stops the failed stream instead of automatically reopening the picker.
 
 The default personal build uses ad-hoc signing. Its designated code requirement changes when the binary changes, so an enabled Settings entry may correspond to an older build. If a persistent code-signing identity is available, set ARAMUSE_SIGN_IDENTITY to its name or fingerprint when running scripts/build.sh. This uses the existing signing identity and does not change macOS privacy settings.
 
