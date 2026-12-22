@@ -39,7 +39,7 @@ private struct Matchup {
         noFront = own.count == 5 && !own.contains(where: \.front)
         history = Set(picks.compactMap { Self.family[$0] })
         let carry = own.first { $0.tags.first == "Marksman" }?.name ?? "your backline"
-        let front = own.first(where: \.front)?.name ?? "your team"
+        let front = own.dropFirst().first(where: \.front)?.name ?? "your team"
         let back = foe.first { !$0.front && !$0.dives }?.name ?? "their backline"
         if own.count + foe.count < 10 {
             plan = "Add both teams to compare threats. The first ally is your champion."
@@ -54,8 +54,10 @@ private struct Matchup {
             plan = "No clear frontline. Thin waves at range and check brush with safe abilities. Avoid trading in open space."
             alternative = "Punish \(back) only after a catch or a missed engage."
         } else if poke {
-            plan = "Break the siege. Use the wave for cover and follow \(front) onto \(back) after a key spell misses."
-            alternative = "If entry is denied, clear quickly and protect \(carry) from chip damage."
+            let move = player.front ? "engage on" : "follow \(front) onto"
+            plan = "Break the siege. Use the wave for cover and \(move) \(back) after a key spell misses."
+            alternative = carry == player.name ? "If you can’t get in range, clear quickly and stay behind \(front)." :
+                "If entry is denied, clear quickly and protect \(carry) from chip damage."
         } else {
             plan = "Fight front to back. Play near \(front) and keep \(carry) free to hit the closest threat."
             alternative = "Look for a side angle on \(back) once their control spells are down."
@@ -89,9 +91,9 @@ private struct Matchup {
         if a.featured.contains(me.name) {
             add(28, "Featured for \(me.name)")
         } else if peers.filter({ $0.tags.first == role }).count >= 2 {
-            add(14, "Favored by similar \(role.lowercased())s")
+            add(14, "Similar playstyle")
         } else if !peers.isEmpty && !peers.contains(where: { $0.tags.contains(role) }) {
-            add(-7, "Less common for \(role.lowercased())s")
+            add(-7, "Weak role match")
         }
         let family = Self.family[a.name] ?? ""
         let marksman = role == "Marksman"
@@ -147,6 +149,6 @@ public enum Coach {
         }
         return Comparison(options: options, best: winner, roll: roll,
                           plan: context?.plan ?? "Connect to a match or enter your champion first.",
-                          alternative: context?.alternative ?? "You can explore a sample round in Demo.", rollText: text)
+                          alternative: context?.alternative ?? "Press ⌃⌥S when the three cards appear. Use ⌃⌥F to hide or show this panel.", rollText: text)
     }
 }

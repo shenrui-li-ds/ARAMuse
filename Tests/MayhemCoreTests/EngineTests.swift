@@ -101,3 +101,71 @@ func liveData(active: String = "local#7", count: Int = 10) throws -> Data {
     #expect(hand.seen.contains("Steel Your Heart"))
     #expect(Coach.compare(.demo, hand).best == nil)
 }
+
+@Test func liveSessionResets() throws {
+    var state = Session()
+    let game = try Game.read(liveData())
+    state.update(game)
+    state.hand = Round(["Critical Rhythm","Magic Missile","Tank Engine"])
+    state.hand.choose(1)
+    state.update(game)
+    #expect(state.hand.picks == ["Magic Missile"])
+    state.update(Game(teams: game.teams, seconds: 1))
+    #expect(state.hand.picks.isEmpty)
+    state.update(nil)
+    #expect(state.teams == .empty)
+    state.switchTo(.demo)
+    state.update(nil)
+    #expect(state.teams == .demo)
+    #expect(state.hand.offers[0] == "Critical Rhythm")
+    state.switchTo(.live)
+    #expect(state.teams == .empty)
+    #expect(state.hand.seen.isEmpty)
+}
+
+@Test func oneBadFrameCannotSpendRolls() {
+    var hand = Round(["Critical Rhythm","Magic Missile","Tank Engine"])
+    hand.receive(["Bad read","Deft","Deft"])
+    #expect(hand.spent.isEmpty)
+    #expect(hand.offers[0] == "Critical Rhythm")
+    hand.golden.insert(1)
+    hand.receive(["Critical Rhythm","Eureka","Tank Engine"])
+    #expect(hand.golden.isEmpty)
+    #expect(hand.spent == [1])
+}
+
+@Test(.enabled(if: ProcessInfo.processInfo.environment["MAYHEM_SAMPLE"] != nil)) func wikiSelectionScreen() throws {
+    // Optional integration fixture. See README for the public image and invocation.
+    guard let file = ProcessInfo.processInfo.environment["MAYHEM_SAMPLE"] else { return }
+    let source = try #require(CGImageSourceCreateWithURL(URL(fileURLWithPath: file) as CFURL, nil))
+    let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+    #expect(try Reader.scan(image) == ["Symphony of War", "Mystic Punch", "Sneakerhead"])
+}
+
+@Test func splitTitleAndStrayText() {
+    let words = [Word("Critical Rhythm",0.25,0.45), Word("Courage of the",0.5,0.46),
+                 Word("Colossus",0.5,0.435), Word("Tank Engine",0.75,0.45),
+                 Word("Deft",0.93,0.14)]
+    #expect(Reader.row(words) == ["Critical Rhythm","Courage of the Colossus","Tank Engine"])
+}
+
+@Test func onlyOneLetterMayBeLost() {
+    let sides = [Word("Deft",0.25,0.45),Word("Tank Engine",0.75,0.45)]
+    #expect(Reader.row(sides + [Word("Magic Missilx!",0.5,0.45)]) != nil)
+    #expect(Reader.row(sides + [Word("Magic Missilxx",0.5,0.45)]) == nil)
+}
+
+@Test func manualAndLiveTeamsChangeThePlan() {
+    var teams = Teams.demo
+    let hand = Round(["Critical Rhythm", "Magic Missile", "Tank Engine"])
+    let protected = Coach.compare(teams, hand)
+    teams.allies = ["Jinx","Ashe","Lux","Xerath","Caitlyn"]
+    teams.enemies = ["Ornn","Jhin","Syndra","Varus","Morgana"]
+    let exposed = Coach.compare(teams, hand)
+    #expect(exposed.plan != protected.plan)
+    #expect(exposed.options[2].score > protected.options[2].score)
+}
+
+@Test func offlineStartupRecognition() throws {
+    #expect(try Reader.prepare())
+}

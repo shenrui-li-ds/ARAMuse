@@ -1,5 +1,6 @@
 import Vision
 import Foundation
+import CoreText
 
 struct Word {
     let text: String
@@ -15,6 +16,26 @@ struct Word {
 
 public enum Reader {
     private static let keys = Catalog.shared.augments.map { ($0.name.key, $0.name) }
+
+    /// Initialize the OCR model while waiting for a game. No screen access.
+    public static func prepare() throws -> Bool {
+        guard let context = CGContext(data: nil, width: 1200, height: 640, bitsPerComponent: 8,
+            bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        context.setFillColor(gray: 0.04, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 1200, height: 640))
+        let names = ["Magic Missile", "Tank Engine", "Critical Rhythm"]
+        for (index, name) in names.enumerated() {
+            let text = NSAttributedString(string: name, attributes: [
+                NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName("Helvetica-Bold" as CFString, 28, nil),
+                NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 1, alpha: 1)
+            ])
+            context.textPosition = CGPoint(x: 110 + 390*index, y: 320)
+            CTLineDraw(CTLineCreateWithAttributedString(text), context)
+        }
+        guard let image = context.makeImage() else { return false }
+        return try scan(image) == names
+    }
 
     private static func title(_ word: Word) -> String? {
         guard word.confidence >= 0.55 else { return nil }
@@ -33,7 +54,19 @@ public enum Reader {
     }
 
     static func row(_ words: [Word]) -> [String]? {
-        let hits = words.compactMap { w in title(w).map { (w, $0) } }.sorted { $0.0.x < $1.0.x }
+        var hits = words.compactMap { w in title(w).map { (w, $0) } }
+        // Vision reports normalized coordinates from the bottom left. Some titles
+        // wrap on narrow cards. Only merge aligned lines with an exact catalog hit.
+        for top in words where top.confidence >= 0.55 {
+            for bottom in words where bottom.confidence >= 0.55 &&
+                abs(top.x - bottom.x) < 0.023 && (0.008...0.055).contains(top.y - bottom.y) {
+                guard let full = Catalog.shared.augment(top.text + bottom.text) else { continue }
+                let center = Word(full.name, (top.x+bottom.x)/2, (top.y+bottom.y)/2)
+                hits.removeAll { abs($0.0.x-center.x) < 0.023 && abs($0.0.y-center.y) < 0.03 }
+                hits.append((center, full.name))
+            }
+        }
+        hits.sort { $0.0.x < $1.0.x }
         var results = Set<[String]>()
         for (anchor, _) in hits {
             let row = hits.filter { abs($0.0.y-anchor.y) <= 0.038 }

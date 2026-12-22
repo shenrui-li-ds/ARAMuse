@@ -1,0 +1,346 @@
+import SwiftUI
+import MayhemCore
+// Select the property wrapper on CLT installations without SwiftUIMacros.
+private typealias ViewState<T> = SwiftUI.State<T>
+
+private let mint = Color(red: 0.41, green: 0.94, blue: 0.81)
+private let frost = Color(red: 0.66, green: 0.75, blue: 0.86)
+private let gold = Color(red: 1, green: 0.8, blue: 0.46)
+private let ink = Color(red: 0.045, green: 0.073, blue: 0.123)
+private let db = Catalog.shared
+
+private struct Search: View {
+    let champion: Bool
+    let excluded: [String]
+    let select: (String) -> Void
+    @ViewState private var query = ""
+    @FocusState private var focus: Bool
+    var body: some View {
+        let all = champion ? db.champions.map(\.name) : db.augments.map(\.name)
+        let results = all.filter { !excluded.contains($0) && (query.isEmpty || $0.key.contains(query.key)) }
+            .sorted { a,b in (a.key.hasPrefix(query.key) ? 0 : 1, a) < (b.key.hasPrefix(query.key) ? 0 : 1, b) }
+        VStack(spacing: 8) {
+            HStack {
+                TextField(champion ? "Search champions" : "Search augments", text: $query)
+                    .focused($focus).onSubmit { if let first = results.first { select(first) } }
+                Button("Clear") { select("") }
+            }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 3) {
+                    ForEach(results, id: \.self) { name in
+                        Button { select(name) } label: {
+                            HStack {
+                                if champion, let pic = db.champion(name)?.portrait {
+                                    Image(decorative: pic, scale: 2)
+                                }
+                                Text(name)
+                                Spacer()
+                                if !champion { Text(db.augment(name)?.rarity ?? "").foregroundStyle(frost).font(.caption) }
+                            }.padding(5).contentShape(Rectangle())
+                        }.buttonStyle(.plain)
+                    }
+                    if results.isEmpty { Text("No catalog match").foregroundStyle(frost) }
+                }
+            }.id(query)
+        }.padding(14).frame(width: 300, height: 310)
+            .onAppear { focus = true }.preferredColorScheme(.dark)
+    }
+}
+
+private struct Portrait: View {
+    @ObservedObject var desk: Desk
+    let index: Int
+    @ViewState private var editing = false
+    var body: some View {
+        let team = desk.state.teams.allies + desk.state.teams.enemies
+        let name = team[index]
+        Button { editing = true } label: {
+            Group {
+                if let face = db.champion(name)?.portrait {
+                    Image(decorative: face, scale: 1).resizable()
+                } else {
+                    Image(systemName: index == 0 ? "person.fill" : "plus")
+                        .font(.system(size: 13, weight: .medium)).foregroundStyle(index == 0 ? mint : frost.opacity(0.7))
+                }
+            }.frame(width: 37, height: 37)
+                .background(.white.opacity(0.05))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(index == 0 ? mint : .white.opacity(0.15), lineWidth: index == 0 ? 2 : 1))
+        }.buttonStyle(.plain)
+            .help((index == 0 ? "You · " : "") + (name.isEmpty ? "Add champion" : name) + " · Edit manually")
+            .popover(isPresented: $editing) {
+                Search(champion: true, excluded: team.filter { $0 != name }) {
+                    desk.editChampion(index, $0)
+                    editing = false
+                }
+            }
+    }
+}
+
+private struct Offer: View {
+    @ObservedObject var desk: Desk
+    let index: Int
+    let report: Comparison
+    @ViewState private var editing = false
+
+    var body: some View {
+        let hand = desk.state.hand
+        let option = report.options[index]
+        let name = hand.offers[index]
+        let item = db.augment(name)
+        let ranking = !desk.stale && !desk.scanning && report.best != nil
+        let best = ranking && report.best == index
+        let roll = ranking && report.roll == index
+        let accent = best ? mint : roll ? gold : frost
+        HStack(spacing: 11) {
+            Button { editing = true } label: {
+                HStack(spacing: 12) {
+                    Text("\(index+1)").font(.system(.body, design: .monospaced).bold())
+                        .frame(width: 27, height: 30).foregroundStyle(accent)
+                        .background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 7))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(name.isEmpty ? "Add \(["left", "middle", "right"][index]) card" : name)
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(name.isEmpty ? frost : Color.white).lineLimit(1).minimumScaleFactor(0.78)
+                        if let item {
+                            let evidence = ranking ? option.reasons.prefix(1).joined() : "Tier \(item.tier)"
+                            Text("\(item.rarity) · \(evidence)").font(.system(size: 11)).foregroundStyle(frost)
+                                .lineLimit(1).truncationMode(.tail)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }.contentShape(Rectangle())
+            }.buttonStyle(.plain)
+                .help(name.isEmpty ? "Choose a card manually" : "\(name) · OP.GG tier \(item?.tier ?? 0)\n" + option.reasons.joined(separator: " · "))
+                .popover(isPresented: $editing) {
+                    Search(champion: false, excluded: hand.offers.filter { $0 != name }) { value in
+                        desk.discardScan()
+                        desk.state.hand.offers[index] = value
+                        editing = false
+                    }
+                }
+            if item != nil {
+                VStack(alignment: .trailing, spacing: 3) {
+                    if ranking {
+                        Text(best ? "Top fit" : roll ? "Reroll?" : option.fit)
+                            .font(.system(size: 11, weight: .bold)).foregroundStyle(accent)
+                    }
+                    if hand.spent.contains(index) { Text("Spent").font(.caption2).foregroundStyle(frost) }
+                    else if hand.golden.contains(index) { Text("Golden").font(.caption2).foregroundStyle(gold) }
+                }
+                Menu {
+                    Button("Record pick & clear cards") {
+                        desk.discardScan()
+                        desk.state.hand.choose(index)
+                    }
+                    Divider()
+                    Button(hand.spent.contains(index) ? "Restore reroll" : "Mark reroll spent") {
+                        if hand.spent.contains(index) { desk.state.hand.spent.remove(index) }
+                        else { desk.state.hand.spent.insert(index); desk.state.hand.golden.remove(index) }
+                    }
+                    if item?.rarity != "Prismatic" {
+                        Button(hand.golden.contains(index) ? "Use regular reroll" : "Mark golden reroll") {
+                            desk.state.hand.golden = hand.golden.contains(index) ? [] : [index]
+                            desk.state.hand.spent.remove(index)
+                        }
+                    }
+                } label: {
+                    Image(systemName: "ellipsis").frame(width: 20, height: 28)
+                }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+                    .help("Record a pick or change the reroll")
+            } else {
+                Image(systemName: "plus").foregroundStyle(frost)
+                    .onTapGesture { editing = true }
+            }
+        }.padding(.horizontal, 12).frame(height: 55)
+            .background(best ? mint.opacity(0.105) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(best ? mint.opacity(0.65) : .white.opacity(0.07)))
+    }
+}
+
+struct Panel: View {
+    @ObservedObject var desk: Desk
+    @ViewState private var showHelp = false
+    var body: some View {
+        let session = desk.state
+        let report = Coach.compare(session.teams, session.hand)
+        VStack(alignment: .leading, spacing: 13) {
+            header
+            if !desk.compact {
+                modeBar
+                roster
+                strategy(report)
+            }
+            HStack {
+                eyebrow("AUGMENTS")
+                if !session.hand.picks.isEmpty {
+                    Text("\(session.hand.picks.count) picked").font(.caption).foregroundStyle(frost)
+                        .help(session.hand.picks.joined(separator: " · "))
+                }
+                Spacer()
+                Button("Next round") {
+                    desk.discardScan()
+                    desk.state.hand.choose(nil)
+                }.foregroundStyle(frost).disabled(session.hand.offers.allSatisfy(\.isEmpty))
+                    .help("Clear the three offers without recording a pick")
+            }
+            VStack(spacing: 7) {
+                ForEach(0..<3, id: \.self) { i in Offer(desk: desk, index: i, report: report) }
+            }
+            HStack(alignment: .center, spacing: 8) {
+                Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")
+                Text(desk.issue ?? (desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
+                    .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
+                .frame(height: 30)
+            Spacer(minLength: 0)
+            actions
+        }.font(.system(size: 12, weight: .medium)).buttonStyle(.plain)
+            .padding(18)
+            .frame(width: 420, height: desk.compact ? 394 : 676, alignment: .topLeading)
+            .background {
+                ZStack {
+                    ink
+                    RadialGradient(colors: [mint.opacity(0.145), .clear], center: .topLeading, startRadius: 0, endRadius: 300)
+                    RadialGradient(colors: [Color.indigo.opacity(0.14), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 330)
+                }
+            }
+            .foregroundStyle(.white).preferredColorScheme(.dark).tint(mint)
+    }
+
+    func eyebrow(_ title: String) -> some View {
+        Text(title).font(.system(size: 10, weight: .bold)).tracking(1.5).foregroundStyle(frost)
+    }
+
+    var header: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "mountain.2.fill").font(.system(size: 23)).foregroundStyle(mint)
+            Text("Frostline").font(.system(size: 19, weight: .bold, design: .rounded))
+            Text(desk.compact ? desk.state.mode.rawValue.uppercased() : "MAYHEM")
+                .font(.system(size: 9, weight: .bold)).tracking(1.2).foregroundStyle(mint)
+            Spacer()
+            Button { showHelp.toggle() } label: { Image(systemName: "questionmark.circle") }
+                .popover(isPresented: $showHelp, arrowEdge: .bottom) { helpView }
+            Button {
+                desk.compact.toggle()
+                desk.resize()
+            } label: {
+                Image(systemName: desk.compact ? "arrow.up.left.and.arrow.down.right" : "arrow.down.right.and.arrow.up.left")
+            }.help("Toggle compact view")
+            Button { desk.hide() } label: { Image(systemName: "minus") }.help("Hide panel  ⌃⌥F")
+            Menu {
+                Button("Reset session") { desk.changeMode(desk.state.mode) }
+                Button("Quit Frostline") { NSApp.terminate(nil) }
+            } label: { Image(systemName: "ellipsis.circle") }.menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+        }.font(.system(size: 14))
+    }
+
+    var modeBar: some View {
+        HStack {
+            HStack(spacing: 1) {
+                ForEach(Mode.allCases, id: \.self) { mode in
+                    let selected = mode == desk.state.mode
+                    Button { if !selected { desk.changeMode(mode) } } label: {
+                        Text(mode.rawValue).font(.system(size: 12, weight: .semibold))
+                            .padding(.horizontal, 11).frame(height: 26)
+                            .foregroundStyle(selected ? Color.white : frost)
+                            .background(.white.opacity(selected ? 0.13 : 0), in: RoundedRectangle(cornerRadius: 7))
+                    }.help("Start a new \(mode.rawValue) session")
+                }
+            }.padding(3).background(.black.opacity(0.23), in: RoundedRectangle(cornerRadius: 9))
+            Spacer()
+            Circle().fill(desk.state.mode == .live && desk.state.seconds != nil ? mint : gold).frame(width: 6, height: 6)
+            Text(desk.state.mode == .live ? desk.status : desk.state.mode == .demo ? "Example match" : "Offline")
+                .font(.system(size: 11)).foregroundStyle(frost).lineLimit(2)
+        }
+    }
+
+    var roster: some View {
+        VStack(spacing: 8) {
+            ForEach(0..<2, id: \.self) { side in
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(side == 0 ? "YOUR TEAM" : "ENEMIES").tracking(1.2)
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(side == 0 ? mint : Color(red: 1, green: 0.58, blue: 0.58))
+                        if side == 0 { Text(desk.state.teams.allies[0].isEmpty ? "You first →" : desk.state.teams.allies[0])
+                            .font(.system(size: 13, weight: .semibold)).lineLimit(1) }
+                    }
+                    Spacer()
+                    ForEach(0..<5, id: \.self) { n in Portrait(desk: desk, index: n + side * 5) }
+                }
+            }
+        }
+    }
+
+    func strategy(_ report: Comparison) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Image(systemName: "scope").foregroundStyle(mint)
+                eyebrow("TEAM PLAN")
+                Spacer()
+                if desk.state.teams.allies[0].isEmpty {
+                    Button("Try demo →") { desk.changeMode(.demo) }.foregroundStyle(mint)
+                }
+            }
+            Text(report.plan).font(.system(size: 13, weight: .medium)).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+            Text(report.alternative).foregroundStyle(frost).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+        }.padding(13).frame(maxWidth: .infinity, minHeight: 111, alignment: .topLeading)
+            .background(.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    @ViewBuilder var actions: some View {
+        if desk.state.mode == .demo {
+            let available = [2,1,0].first { !desk.state.hand.spent.contains($0) }
+            HStack(spacing: 10) {
+                Button {
+                    guard let index = available else { return }
+                    var offers = desk.state.hand.offers
+                    offers[index] = ["Recursion","Firebrand","Scopier Weapons"][index]
+                    desk.state.hand.receive(offers)
+                } label: {
+                    Label(available.map { "Simulate reroll #\($0+1)" } ?? "All rerolls used", systemImage: "arrow.triangle.2.circlepath")
+                        .font(.system(size: 14, weight: .bold))
+                        .frame(maxWidth: .infinity, minHeight: 41)
+                        .background(mint, in: RoundedRectangle(cornerRadius: 11)).foregroundStyle(ink)
+                }.disabled(available == nil || desk.state.hand.offers.contains(""))
+                Button { desk.changeMode(.demo) } label: {
+                    Text("Reset demo").frame(width: 100, height: 41)
+                        .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 11))
+                }
+            }
+        } else {
+            scanActions
+        }
+    }
+
+    var scanActions: some View {
+        HStack(spacing: 10) {
+            Button { desk.scan() } label: {
+                HStack(spacing: 9) {
+                    Image(systemName: "viewfinder")
+                    Text(desk.scanning ? "Reading…" : desk.preparing ? "Preparing OCR…" : "Scan cards").font(.system(size: 14, weight: .bold))
+                    Spacer()
+                    Text("⌃⌥S").opacity(0.75)
+                }.padding(.horizontal, 16).frame(height: 41)
+                    .background(mint, in: RoundedRectangle(cornerRadius: 11)).foregroundStyle(ink)
+            }
+            Button { desk.loadImage() } label: {
+                Label("Import", systemImage: "photo").frame(width: 100,height: 41)
+                    .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 11))
+            }.help("Read cards from an image")
+        }.disabled(desk.scanning || desk.state.mode == .demo)
+    }
+
+    var helpView: some View {
+        VStack(alignment: .leading, spacing: 11) {
+            Text("Using Frostline").font(.headline)
+            Text("Live reads teams from the local game. Editing a portrait switches to Manual. Changing modes starts over.")
+            Text("⌃⌥S scans the League window. ⌃⌥F hides or shows this panel. Use borderless mode and allow Screen Recording when prompted.")
+            Text("Click a card to fix a title. Use its ••• menu to record a pick or mark a golden or spent roll. Rescan after a reroll. Use Next round if you skip recording a pick.")
+            Text("Fit blends OP.GG tier and pairings with role, matchup and past picks. Rerolls compare the slot to the remaining tier’s median fit. Actual eligibility and odds vary.")
+            Text("Data Dragon \(db.version) · OP.GG Mayhem").foregroundStyle(frost)
+            if desk.shortcutWarning { Text("A shortcut is busy. Use the menu bar or buttons.").foregroundStyle(gold) }
+        }.padding(18).frame(width: 325).fixedSize(horizontal: false, vertical: true).preferredColorScheme(.dark)
+    }
+}
