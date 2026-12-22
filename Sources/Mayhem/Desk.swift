@@ -10,7 +10,7 @@ import MayhemCore
     private func learn(_ row:[String]) {
         guard state.mode == .live, let seconds = state.seconds,
               let me = Catalog.shared.champion(state.teams.allies[0]),
-              history.record(row,champion:me.id,start:Date().timeIntervalSince1970-seconds,
+              history.record(row,champion:me.id,start:lastGameStart ?? (Date().timeIntervalSince1970-seconds),
                              round:state.hand.picks.count+1), canSaveHistory else { return }
         do { try history.save(historyURL); historyWarning = nil }
         catch { historyWarning = "Offer history could not be saved" }
@@ -72,8 +72,11 @@ import MayhemCore
     var hide: () -> Void = {}
     private let client = LiveClient()
     private var revision = 0
-    private var misses = 0
+    private var monitorState = MatchMonitor()
+    private var lastGameStart: Double?
+    @Published var reconnecting = false
 
+    private enum PollIssue: Error { case clockJump }
     func start() {
         do { history = try OfferHistory.load(historyURL) }
         catch {
@@ -90,21 +93,34 @@ import MayhemCore
                 if state.mode == .live {
                     let version = revision
                     do {
-                        let game = try await client.fetch()
+                        let snapshot = try await client.fetch()
                         if revision == version {
+                            guard let game = monitorState.accept(snapshot,state) else {
+                                throw PollIssue.clockJump
+                            }
                             if state.seconds != nil && (game.teams != state.teams || game.seconds < (state.seconds ?? 0) - 5) {
                                 discardScan()
+                                stats = CaptureStats()
                             }
+                            lastGameStart = Date().timeIntervalSince1970 - game.seconds
                             state.update(game)
                             status = "Connected"
-                            misses = 0
+                            reconnecting = false
                         }
                     } catch {
                         if revision == version {
-                            misses += 1
-                            if state.seconds == nil || misses >= 2 {
-                                if state.seconds != nil { discardScan(); selected = nil; stats = CaptureStats(); needsAccess = !CGPreflightScreenCaptureAccess(); await SharedFeed.current.stop() }
-                                state.update(nil)
+                            let running = !NSRunningApplication.runningApplications(withBundleIdentifier: Capture.gameID).isEmpty
+                            let ended = error is PollIssue ? false : monitorState.failed(running:running)
+                            reconnecting = state.seconds != nil && !ended
+                            if !reconnecting {
+                                if state.seconds != nil {
+                                    discardScan()
+                                    selected = nil
+                                    stats = CaptureStats()
+                                    needsAccess = !CGPreflightScreenCaptureAccess()
+                                    state.update(nil)
+                                    await SharedFeed.current.stop()
+                                }
                                 if error is DecodingError || !(error is URLError) {
                                     status = "Incomplete roster · use Manual"
                                 } else if let urlError = error as? URLError, urlError.code == .cannotConnectToHost {
@@ -137,7 +153,8 @@ import MayhemCore
         stats = CaptureStats()
         foregroundChanged()
         status = "Looking for League…"
-        misses = 0
+        monitorState = MatchMonitor()
+        reconnecting = false
     }
     func editChampion(_ i: Int, _ name: String) {
         if state.mode == .live {

@@ -74,3 +74,6 @@ All four opacity options must be directly selectable in the main menu with the c
 - Merge patch-matched METAsrc and Mobalytics grades into champion fit with capped positive bonuses for published top lists. Report contributing grades. Missing rows are neutral.
 - Record confirmed live cards once per match, including rejected offers, replacements and aligned partial changes. Persist only local game metadata and titles. Repeated frames, manual imports and Demo do not train the model.
 - Use a conservative champion prior, adjusted by same-champion and rarity observations. Emphasize matching rounds and replacements. Keep missing cards possible, exclude seen titles, and show weighted slot and best-card odds with sample-based confidence and limits.
+
+## Live match continuity
+Keep the last valid roster, inventory, picks, capture selection and scan counters across failed reads while League is running. Mark stale data. Require two polls with League absent before ending a disconnected session. Ignore transient roster changes, ordering and a single clock rollback. Confirm a new match with a second advancing lower clock.

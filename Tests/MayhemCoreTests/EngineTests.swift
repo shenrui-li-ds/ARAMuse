@@ -325,3 +325,31 @@ func actualMatch() async throws {
     #expect(Reader.partialTitles(sides,previous:["Deft","Fruitify","Twin Fire"]) == nil)
     #expect(Reader.partialTitles(sides + [Word("Deft",0.8,0.5)],previous:old) == nil)
 }
+
+@Test func liveContinuity() {
+    var monitor = MatchMonitor()
+    var state = Session()
+    state.update(Game(teams:.demo,seconds:600))
+    state.hand.picks = ["Magic Missile"]
+    for _ in 0..<10 { #expect(!monitorFailure(&monitor,true)) }
+    #expect(!monitorFailure(&monitor,false))
+    #expect(!monitorFailure(&monitor,true))
+    var changed = Teams.demo
+    changed.enemies.swapAt(0,1)
+    let reordered = monitor.accept(Game(teams:changed,seconds:610),state)
+    #expect(reordered?.teams == .demo)
+    let glitch = monitor.accept(Game(teams:changed,seconds:2),state)
+    #expect(glitch == nil)
+    let recovered = monitor.accept(Game(teams:.demo,seconds:615),state)
+    state.update(recovered)
+    #expect(state.hand.picks == ["Magic Missile"])
+    let first = monitor.accept(Game(teams:changed,seconds:1),state)
+    #expect(first == nil)
+    let next = monitor.accept(Game(teams:changed,seconds:5),state)
+    #expect(next?.teams == changed)
+    #expect(!monitorFailure(&monitor,false))
+    #expect(monitorFailure(&monitor,false))
+}
+private func monitorFailure(_ monitor: inout MatchMonitor,_ running:Bool) -> Bool {
+    monitor.failed(running:running)
+}

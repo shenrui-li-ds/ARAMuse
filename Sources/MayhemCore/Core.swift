@@ -75,7 +75,7 @@ public struct Teams: Equatable {
 }
 
 public struct Game {
-    public let teams: Teams
+    public private(set) var teams: Teams
     public let seconds: Double
     public private(set) var shop = Shop()
     private struct InventorySlot: Decodable {
@@ -155,5 +155,13 @@ public struct Round {
         offers = ["","",""]
         spent.removeAll()
         golden.removeAll()
+    }
+}
+
+extension Game {
+    func preservingRoster(_ roster: Teams) -> Game {
+        var snapshot = self
+        snapshot.teams = roster
+        return snapshot
     }
 }

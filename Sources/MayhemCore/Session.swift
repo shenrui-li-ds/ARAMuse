@@ -34,3 +34,32 @@ public struct Session {
         shop = game.shop
     }
 }
+
+public struct MatchMonitor {
+    private var absent = 0
+    private var rollback: Double?
+    public init() {}
+
+    public mutating func failed(running: Bool) -> Bool {
+        rollback = nil
+        absent = running ? 0 : absent + 1
+        return absent >= 2
+    }
+
+    public mutating func accept(_ game: Game, _ state: Session) -> Game? {
+        absent = 0
+        guard let last = state.seconds else { rollback = nil; return game }
+        if game.seconds < last - 5 {
+            guard let earlier = rollback, game.seconds > earlier else {
+                rollback = game.seconds
+                return nil
+            }
+            rollback = nil
+            return game
+        }
+        rollback = nil
+        // Champion forms and API row ordering can change during play. Keep the
+        // established draft while still refreshing gold and both inventories.
+        return game.preservingRoster(state.teams)
+    }
+}

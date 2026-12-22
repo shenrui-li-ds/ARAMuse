@@ -172,7 +172,7 @@ private struct BuildView: View {
         VStack(alignment: .leading,spacing: 10) {
             HStack(spacing: 7) {
                 Image(systemName: "basket.fill").foregroundStyle(mint)
-                Text("NEXT BUY").font(.system(size: 10,weight: .bold)).tracking(1.4).foregroundStyle(frost)
+                Text(desk.reconnecting ? "LAST BUY PLAN · RECONNECTING" : "NEXT BUY").font(.system(size: 10,weight: .bold)).tracking(1.4).foregroundStyle(frost)
                 Spacer()
                 Image(systemName: "circle.circle.fill").foregroundStyle(gold)
                 Text(shop.gold.map { "\($0)g" } ?? "Gold unknown").foregroundStyle(gold).monospacedDigit()
@@ -552,7 +552,7 @@ struct Panel: View {
             }.padding(3).background(.black.opacity(0.23), in: RoundedRectangle(cornerRadius: 9))
             Spacer()
             Circle().fill(desk.state.mode == .live && desk.state.seconds != nil ? mint : gold).frame(width: 6, height: 6)
-            Text(desk.state.mode == .live ? (desk.needsAccess ? "Choose capture" : desk.captureState ?? desk.status + (desk.automatic ? " · Auto" : " · Paused")) : desk.state.mode == .demo ? "Example match" : "Offline")
+            Text(desk.state.mode == .live ? (desk.reconnecting ? "Reconnecting…" : desk.needsAccess ? "Choose capture" : desk.captureState ?? desk.status + (desk.automatic ? " · Auto" : " · Paused")) : desk.state.mode == .demo ? "Example match" : "Offline")
                 .font(.system(size: 11)).foregroundStyle(frost).lineLimit(2)
         }
     }
