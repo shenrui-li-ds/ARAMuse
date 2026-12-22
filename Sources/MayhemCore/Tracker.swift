@@ -27,7 +27,7 @@ public struct Tracker {
         if row != last || time - (candidate?.time ?? time) > 1 {
             candidate = nil
         }
-        guard row == last else { visible = false; return }
+        guard row == last || row == hand.offers else { visible = false; return }
         if row != hand.offers {
             if Set(row).isDisjoint(with: hand.offers) { hand.choose(nil) }
             hand.receive(row)
@@ -43,5 +43,17 @@ public struct CaptureStats {
     public mutating func record(hasCards: Bool) {
         frames += 1
         if hasCards { rows += 1 }
+    }
+}
+
+/// Count attempts in actual frames, never in time spent on the desktop.
+public struct ScanRequest {
+    public init() {}
+    private var remaining = 0
+    public var pending: Bool { remaining > 0 }
+    public func shouldRead(gameReady: Bool) -> Bool { pending && gameReady }
+    public mutating func queue() { remaining = 8 }
+    public mutating func processed(found: Bool) {
+        remaining = found ? 0 : max(0, remaining - 1)
     }
 }

@@ -242,3 +242,52 @@ func actualMatch() async throws {
     stats.record(hasCards: true)
     #expect(stats.frames == 2 && stats.rows == 1)
 }
+
+@Test func returnFromDesktopKeepsConfirmedOffers() {
+    let cards = ["Nature is Healing","Recursion","Overflow"]
+    var hand = Round(cards)
+    var tracker = Tracker()
+    tracker.observe(cards, at: 1, hand: &hand)
+    #expect(tracker.visible)
+    tracker.observe(nil, at: 2, hand: &hand)
+    tracker.observe(nil, at: 3, hand: &hand)
+    #expect(hand.offers == cards)
+    #expect(hand.spent.isEmpty)
+    #expect(hand.picks.isEmpty)
+    tracker.observe(cards, at: 4, hand: &hand)
+    #expect(tracker.visible)
+}
+
+@Test func deferredScanWaitsForGameAndRetries() {
+    var scan = ScanRequest()
+    scan.queue()
+    #expect(!scan.shouldRead(gameReady: false))
+    #expect(scan.pending)
+    #expect(scan.shouldRead(gameReady: true))
+    scan.processed(found: false)
+    #expect(scan.pending)
+    scan.processed(found: true)
+    #expect(!scan.pending)
+}
+
+@Test func liveTitleStripPreservesSlotCoordinates() throws {
+    let width = 2304, height = 752
+    let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height,
+        bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
+        bytesPerRow: 0, bitsPerPixel: 0)!
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+    NSColor.black.setFill()
+    NSRect(x: 0,y: 0,width: width,height: height).fill()
+    let titles = ["Nature is Healing","Recursion","Overflow"]
+    for (i, title) in titles.enumerated() {
+        let attrs: [NSAttributedString.Key:Any] = [.font: NSFont.boldSystemFont(ofSize: 23), .foregroundColor: NSColor.white]
+        title.draw(at: CGPoint(x: CGFloat(711 + i*441) - title.size(withAttributes: attrs).width/2, y: 480), withAttributes: attrs)
+    }
+    NSGraphicsContext.restoreGraphicsState()
+    let result = try Reader.detectLive(bitmap.cgImage!, croppedDisplay: true)
+    let row = try #require(result)
+    #expect(row.titles == titles)
+    #expect(abs(row.centers[1].y - 0.345) < 0.03)
+    #expect(row.slot(at: CGPoint(x: 0.69,y: 0.34), aspect: 3.06) == 2)
+}

@@ -26,7 +26,7 @@ private final class FloatingPanel: NSPanel {
                               styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         panel.title = "Frostline"
         panel.level = .floating
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+        panel.collectionBehavior = [.canJoinAllSpaces, .canJoinAllApplications, .fullScreenAuxiliary, .ignoresCycle]
         panel.isFloatingPanel = true
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
@@ -73,16 +73,29 @@ private final class FloatingPanel: NSPanel {
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(updatePanelLevel),
             name: NSWorkspace.didActivateApplicationNotification, object: nil)
         panel.orderFrontRegardless()
+        // League may rebuild its surface well after didActivateApplication.
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(updatePanelLevel),
+            name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
+        Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(500))
+                self?.updatePanelLevel()
+            }
+        }
         desk.start()
     }
 
     @objc private func updatePanelLevel() {
         guard let surface = LeagueSurface.current, surface.level > NSWindow.Level.floating.rawValue else {
-            panel.level = .floating
+            if panel.level != .floating { panel.level = .floating }
             return
         }
         let ceiling = Int(CGWindowLevelForKey(.maximumWindow))
-        panel.level = NSWindow.Level(rawValue: min(ceiling, surface.level + 1))
+        let needed = NSWindow.Level(rawValue: min(ceiling, surface.level + 1))
+        if panel.level != needed || !panel.isOnActiveSpace || !panel.occlusionState.contains(.visible) {
+            panel.level = needed
+            if panel.isVisible { panel.orderFrontRegardless() }
+        }
     }
 
     func resize() {

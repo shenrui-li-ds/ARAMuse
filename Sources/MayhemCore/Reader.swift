@@ -83,6 +83,21 @@ public enum Reader {
 
     public static func scan(_ image: CGImage) throws -> [String]? { try detect(image)?.titles }
 
+    /// The title line in the Mac HUD is about 41% down the full game surface.
+    /// Try the uncluttered strip first, then fall back to the original for other HUD scales.
+    public static func detectLive(_ image: CGImage, croppedDisplay: Bool) throws -> CardRow? {
+        let w = CGFloat(image.width), h = CGFloat(image.height)
+        let y: CGFloat = croppedDisplay ? 0.345 : 0.41
+        let radius: CGFloat = croppedDisplay ? 0.065 : 0.04
+        let strip = CGRect(x: w*0.18, y: h*(y-radius), width: w*0.64, height: h*radius*2).integral
+        if let cropped = image.cropping(to: strip), let row = try detect(cropped) {
+            return CardRow(titles: row.titles, centers: row.centers.map {
+                CGPoint(x: (strip.minX + $0.x*strip.width)/w, y: (strip.minY + $0.y*strip.height)/h)
+            })
+        }
+        return try detect(image)
+    }
+
     public static func detect(_ image: CGImage) throws -> CardRow? {
         let request = VNRecognizeTextRequest()
         request.recognitionLanguages = ["en-US"]

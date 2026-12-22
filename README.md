@@ -65,3 +65,7 @@ The panel counts frames analyzed by Vision and successful three-card reads. Thes
 The picker path uses a ScreenCaptureKit stream tied to the selected source. Share display can work independently of the system-wide Screen Recording switch. A fresh picker selection may be required after restarting. If a capture error occurs, note the numeric code. Frostline stops the failed stream instead of automatically reopening the picker.
 
 The default personal build uses ad-hoc signing. Its designated code requirement changes when the binary changes, so an enabled Settings entry may correspond to an older build. If a persistent code-signing identity is available, set FROSTLINE_SIGN_IDENTITY to its name or fingerprint when running scripts/build.sh. This uses the existing signing identity and does not change macOS privacy settings.
+
+## Switching away during a game
+
+Live mode watches automatically. **Scan on return** queues a scan until League is foreground, then tries up to eight actual frames. The desktop does not consume attempts. During recognition gaps the previous confirmed cards remain available with a last-confirmed label. A recorded pick or Next round still clears the row. Keep the game borderless at desktop resolution if exclusive fullscreen prevents other windows from appearing. The panel checks League’s layer twice a second and after Space changes. Control + Option + F still deliberately hides it.

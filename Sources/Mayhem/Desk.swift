@@ -6,6 +6,25 @@ import MayhemCore
     @Published var state = Session()
     @Published var compact = false
     @Published var scanning = false
+    @Published var request = ScanRequest()
+    @Published var showingLast = false
+    var actionTitle: String {
+        if needsAccess { return "Share display" }
+        if preparing { return "Preparing OCR…" }
+        if scanning { return "Reading…" }
+        if request.pending { return "Scan queued" }
+        if state.mode == .live && automatic { return active ? "Scanning automatically" : "Scan on return" }
+        return "Scan cards"
+    }
+    var liveHint: String? {
+        guard state.mode == .live, !needsAccess else { return nil }
+        if request.pending { return active ? "Checking the next game frames…" : "Scan queued. Return to League with the cards open." }
+        if showingLast { return "Last confirmed cards · Watching for changes" }
+        if automatic && state.hand.offers.contains("") && note == nil {
+            return "Auto-scan is on. Leave the cards visible in League."
+        }
+        return nil
+    }
     @Published var preparing = true
     @Published var issue: String?
     @Published var stale = false
@@ -61,6 +80,8 @@ import MayhemCore
 
     func discardScan() {
         tracker = Tracker(); target = nil; note = nil
+        request = ScanRequest()
+        showingLast = false
         revision += 1
         issue = nil
         stale = false
@@ -91,6 +112,12 @@ import MayhemCore
         if file == nil && NSRunningApplication.runningApplications(withBundleIdentifier: Capture.gameID).isEmpty {
             stale = true
             issue = Capture.Problem.missing.localizedDescription
+            return
+        }
+        if file == nil && state.mode == .live {
+            request.queue()
+            issue = nil
+            note = nil
             return
         }
         let version = revision
@@ -128,7 +155,7 @@ import MayhemCore
     private var target: (CardRow, CGRect)?
     private var monitor: Any?
     private var active: Bool {
-        state.mode == .live && automatic &&
+        state.mode == .live && (automatic || request.pending) &&
         NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Capture.gameID
     }
     @Published var captureState: String?
@@ -136,6 +163,7 @@ import MayhemCore
 
     @objc private func foregroundChanged() {
         if !active {
+            if target != nil { showingLast = true }
             target = nil
             tracker = Tracker()
             Task { await SharedFeed.current.stop() }
@@ -187,12 +215,13 @@ import MayhemCore
 
                 guard active, !needsAccess, !preparing else {
                     await SharedFeed.current.stop()
-                    captureState = selected == nil ? nil : "Ready · Return to game"
+                    captureState = selected == nil ? nil : "Auto · Standby"
                     target = nil
                     tracker = Tracker()
                     continue
                 }
                 guard !scanning else { continue }
+                if request.pending && !request.shouldRead(gameReady: LeagueSurface.current != nil) { continue }
                 let version = revision
                 do {
                     let result = try await Capture.observe(selected)
@@ -200,17 +229,24 @@ import MayhemCore
                     captureState = selected?.style == .display ? "Display active" : "Window active"
                     stats.record(hasCards: result.0 != nil)
                     issue = nil
+                    let requested = request.pending
                     let count = state.hand.picks.count
                     tracker.observe(result.0?.titles, at: ProcessInfo.processInfo.systemUptime, hand: &state.hand)
+                    request.processed(found: tracker.visible && result.0 != nil)
+                    if requested && !request.pending && result.0 == nil {
+                        note = "No complete row yet. Leave the cards open in League."
+                    }
                     if let row = result.0, tracker.visible {
+                        showingLast = false
                         target = (row, result.1)
                         issue = nil
                         stale = false
                         note = nil
                     } else if !tracker.visible {
-                        if target != nil && state.hand.picks.count == count { stale = true; note = "Watching for cards · Last row unconfirmed" }
+                        if target != nil && state.hand.picks.count == count { showingLast = true }
                         target = nil
                         if state.hand.picks.count > count {
+                            showingLast = false
                             note = "Detected pick · " + (state.hand.picks.last ?? "")
                             stale = false
                         }
@@ -234,7 +270,7 @@ import MayhemCore
                     needsAccess = true
                     let code = (error as NSError).code
                     issue = "Capture stopped (\(code)). Select a source from the ••• menu."
-                    stale = true
+                    if state.hand.offers.contains("") { stale = true }
                     try? await Task.sleep(for: .seconds(2))
                 }
             }

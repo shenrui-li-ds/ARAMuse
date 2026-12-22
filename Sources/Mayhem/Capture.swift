@@ -80,7 +80,7 @@ enum Capture {
             image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
         }
         if let sharedDisplay, LeagueSurface.current?.frame != sharedDisplay { throw Problem.wrongDisplay }
-        return (try Reader.detect(image), frame)
+        return (try Reader.detectLive(image, croppedDisplay: sharedDisplay != nil), frame)
     }
 }
 

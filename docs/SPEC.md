@@ -34,3 +34,7 @@ Offer a display grant for games absent from the window picker. Capture the centr
 ## Capture authorization recovery
 
 A picker grant must use its original SCContentFilter with SCStream. No separate screenshot requests using a picker grant. Discard old frames when sharing changes, focus leaves League or scanning pauses. Do not retry a denied grant in a loop. Display the actual error code, number of processed frames and count of detected rows separately from game API status.
+
+## Focus and overlay regression
+
+Recheck the game window level after fullscreen transitions and keep visible panels above it without raising a panel hidden by the user. Queue desktop scan requests until a valid game surface returns. Keep prior confirmed advice labeled during OCR gaps. Recover the same row immediately after focus changes. Expose the automatic scan state and stop suggesting that an active watcher needs a manual scan.

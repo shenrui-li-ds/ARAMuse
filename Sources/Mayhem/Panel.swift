@@ -211,7 +211,7 @@ struct Panel: View {
             }
             HStack(alignment: .center, spacing: 8) {
                 Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")
-                Text(desk.issue ?? desk.note ?? (desk.needsAccess && session.mode == .live ? "Share the display running fullscreen League, then return to the game." : desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
+                Text(desk.issue ?? desk.liveHint ?? desk.note ?? (desk.needsAccess && session.mode == .live ? "Share the display running fullscreen League, then return to the game." : desk.scanning ? "Reading card titles…" : session.teams.allies[0].isEmpty ? "Choose your champion in the highlighted slot." : report.rollText))
                     .font(.system(size: 12, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }.foregroundStyle(desk.issue != nil || report.roll != nil ? gold : frost)
                 .frame(height: 30)
@@ -350,7 +350,7 @@ struct Panel: View {
             Button { if desk.needsAccess { desk.grant() } else { desk.scan() } } label: {
                 HStack(spacing: 9) {
                     Image(systemName: "viewfinder")
-                    Text(desk.needsAccess ? "Share display" : desk.scanning ? "Reading…" : desk.preparing ? "Preparing OCR…" : "Scan cards").font(.system(size: 14, weight: .bold))
+                    Text(desk.actionTitle).font(.system(size: 14, weight: .bold))
                     Spacer()
                     if !desk.needsAccess { Text("⌃⌥S").opacity(0.75) }
                 }.padding(.horizontal, 16).frame(height: 41)
