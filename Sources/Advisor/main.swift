@@ -11,7 +11,7 @@ struct Request: Decodable {
     var allies, enemies, offers, picks: [String]?
     var lines: [Line]?
     var click, choose: Int?
-    var failed, running, online, pause: Bool?
+    var failed, running, online, pause, resetDemo: Bool?
 }
 
 final class Lookup: @unchecked Sendable {
@@ -78,7 +78,8 @@ final class Advisor {
 
     func respond(_ bytes: Data) throws -> [String:Any] {
         let request = try JSONDecoder().decode(Request.self,from:bytes)
-        if let mode = request.mode.flatMap(Mode.init(rawValue:)), mode != state.mode {
+        if let mode = request.mode.flatMap(Mode.init(rawValue:)),
+           mode != state.mode || (mode == .demo && request.resetDemo == true) {
             reset()
             monitor = MatchMonitor()
             state.switchTo(mode)
@@ -182,6 +183,18 @@ final class Advisor {
                 return item.name + stats + " — " + p.explanation(item)
             }.joined(separator:"\n")
         }
+        func shopping(_ plan:ShoppingPlan?) -> [String:Any] {
+            guard let plan else { return [:] }
+            let targets = plan.targets.map { item -> [String:Any] in
+                let stats = plan.stats(item)
+                let rates = stats.map { String(format:"%.1f%% win · %.1f%% pick · %d games",$0.win,$0.pick,$0.games) }
+                return ["id":item.id, "reason":plan.explanation(item), "rates":rates ?? "No rates in snapshot",
+                        "small":stats.map { $0.games < 30 } ?? false]
+            }
+            return ["path":plan.path.map(\.id), "next":plan.next?.id ?? 0, "price":plan.price,
+                    "remaining":plan.remaining, "reason":plan.reason, "targets":targets,
+                    "rates":targets.first?["rates"] as? String ?? ""]
+        }
         var output:[String:Any] = ["allies":state.teams.allies,"enemies":state.teams.enemies,
             "offers":state.hand.offers,"picks":state.hand.picks,"gold":state.shop.gold ?? -1,
             "live":state.seconds != nil,"stale":stale,"warning":warning,"visible":tracker.visible,
@@ -189,6 +202,10 @@ final class Advisor {
             "action":guide.action,"spike":guide.spike,"why":items(shop.active),"tactics":advice.plan,
             "timing":([tempo.title,tempo.reset,tempo.anvil]+cooldowns+tempo.details).joined(separator:"\n"),
             "online":info?.date ?? "", "route":route ?? "", "pin":pin ?? ""]
+        output["shopping"] = shopping(shop.active)
+        output["bag"] = state.shop.owned
+        output["haste"] = state.combat.haste.map { String(format:"%.0f AH", $0) } ?? ""
+        output["reroll"] = advice.roll ?? -1
         output["buy"] = shop.active.map { ($0.next?.name ?? $0.reason) + " · ≈\($0.price)g" } ?? ""
         output["build"] = shop.active?.path.map(\.name).joined(separator:" → ") ?? ""
         output["plan"] = plan.map { "\($0.build.name) · \($0.status) · \($0.odds.label($0.odds.viable))" } ?? ""
@@ -197,7 +214,11 @@ final class Advisor {
         output["cards"] = advice.options.indices.map { i -> [String:Any] in
             let odds = advice.odds[i].map { $0.percent($0.bestRate) + " to beat best · " + $0.confidence } ?? ""
             let option = advice.options[i]
+            let oddsLabel = advice.odds[i].map { "≈" + $0.percent($0.improveRate) + " · " + $0.confidence } ?? ""
             return ["score":option.score,"odds":odds,"preview":shop.previews[i]?.path.map(\.name).joined(separator:" → ") ?? "",
+                    "shopping":shopping(shop.previews[i]), "fit":option.fit, "improvement":oddsLabel,
+                    "spent":state.hand.spent.contains(i), "tier":option.stats?.tier ?? -1,
+                    "rarity":db.augment(state.hand.offers[i])?.rarity ?? "",
                     "why":option.reasons.joined(separator:"\n") + "\n\n" + items(shop.previews[i])]
         }
         return output

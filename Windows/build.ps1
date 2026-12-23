@@ -1,3 +1,4 @@
+param([string]$OutputName = 'Windows')
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot)
 foreach ($tool in 'swift','dotnet') {
@@ -5,7 +6,7 @@ foreach ($tool in 'swift','dotnet') {
         throw "Missing $tool. See README.md under Windows setup, then reopen the terminal."
     }
 }
-$out = Join-Path $PWD 'dist/Windows'
+$out = Join-Path $PWD "dist/$OutputName"
 $models = Join-Path $out 'tessdata'
 New-Item $models -ItemType Directory -Force | Out-Null
 $model = Join-Path $models 'eng.traineddata'
@@ -15,9 +16,22 @@ if (!(Test-Path $model) -or (Get-FileHash $model).Hash -ne $hash) {
     if ((Get-FileHash "$model.part").Hash -ne $hash) { throw 'English model checksum mismatch' }
     Move-Item "$model.part" $model -Force
 }
-swift build -c release --product Advisor
+# Swift's Clang importer needs both the MSVC and Windows SDK headers.
+# Standalone Build Tools installations can be missed by automatic discovery.
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+if (!$env:INCLUDE -and (Test-Path $vswhere)) {
+    $vcvars = & $vswhere -products '*' -all -find 'VC\Auxiliary\Build\vcvars64.bat' | Select-Object -First 1
+    if ($vcvars) {
+        cmd.exe /d /c "call `"$vcvars`" >nul && set" | ForEach-Object {
+            if ($_ -match '^(INCLUDE|LIB|LIBPATH|PATH|VCToolsInstallDir|WindowsSdkDir|WindowsSDKVersion)=(.*)$') {
+                [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
+            }
+        }
+    }
+}
+swift build --build-system native -c release --product Advisor
 if ($LASTEXITCODE) { throw 'Swift advisor build failed' }
-$bin = swift build -c release --show-bin-path
+$bin = swift build --build-system native -c release --show-bin-path
 if ($LASTEXITCODE) { throw 'Cannot locate Swift output' }
 dotnet publish Windows/ARAMuse.csproj -c Release --self-contained true -o $out
 if ($LASTEXITCODE) { throw 'Windows UI build failed' }

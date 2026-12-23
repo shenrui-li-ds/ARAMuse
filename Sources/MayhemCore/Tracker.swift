@@ -40,7 +40,14 @@ public struct Tracker {
             if hand.offers == updated { confirmed = row.enumerated().map { updated[$0.offset] == $0.element ? $0.element : "" } }
             return
         }
-        if row != last || time - (candidate?.time ?? time) > 1 {
+        // Queued augment rounds can replace all three cards without a blank frame.
+        // Require the same entirely new trio twice. A single-slot reroll cancels the click.
+        let replaced = !hand.offers.contains("") && Set(row).isDisjoint(with: hand.offers)
+        if replaced, let pick = candidate, time - pick.time < 3, visible || row == last {
+            if row != last { visible = false; return }
+            hand.choose(pick.slot)
+            candidate = nil
+        } else if row != last || time - (candidate?.time ?? time) > 1 {
             candidate = nil
         }
         guard row == last || row == hand.offers else { visible = false; return }

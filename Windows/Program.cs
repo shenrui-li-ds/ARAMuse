@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -29,8 +30,18 @@ static class Program
                 var words = scanner.Recognize(image);
                 if (!words.Select(w => w.text).SequenceEqual(names))
                     throw new Exception("OCR failed " + JsonSerializer.Serialize(words));
-                using var panel = new Overlay();
-                panel.CreateControl();
+                using var panel = new Overlay(true);
+                panel.Preview(demo, args.Contains("--preview"));
+                foreach (var game in new[] { new Rectangle(0,0,3440,1440), new Rectangle(-1920,120,1920,1080) }) {
+                    var center=game.Left+game.Width/2;
+                    int step=(int)(game.Height*16.0/9*.19);
+                    for (int i=0;i<3;i++)
+                        if (CardMouse.Slot(game,new Point(center+(i-1)*step,game.Top+game.Height/2))!=i)
+                            throw new Exception("Card alignment failed");
+                    if (CardMouse.Slot(game,new Point(center,game.Top+game.Height*3/4))!=null)
+                        throw new Exception("Click outside card accepted");
+                }
+                panel.TestWindowRecovery();
                 return 0;
             }
             using var instance = new Mutex(true, "Local\\ARAMuse", out bool first);
@@ -47,190 +58,197 @@ static class Program
     }
 }
 
-sealed class Overlay : Form
+sealed partial class Overlay : Form
 {
+    const int ToggleId = 1, WmHotkey = 0x0312;
+    const uint ModAlt = 1, ModControl = 2, ModNoRepeat = 0x4000;
+    const int ShowMinimizedNoActivate = 7, ShowNormalNoActivate = 4;
+    [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr hwnd, int id, uint modifiers, uint key);
+    [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr hwnd, int id);
+    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hwnd, int command);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr hwnd, int index);
+    [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int width, int height, uint flags);
+    bool shortcutRegistered;
+    bool leagueFocused;
+    long checkFocusAt;
+
+    void KeepAboveLeague(long now)
+    {
+        if (now < checkFocusAt) return;
+        checkFocusAt = now + 250;
+        bool focused=!Game.Foreground().IsEmpty;
+        if (!focused) click=null;
+        // Keep the panel pinned even before the game starts or while switching apps.
+        // Only raise an already-pinned panel if League gained focus or covers it.
+        if (Visible && Enabled && WindowState!=FormWindowState.Minimized) {
+            bool covered=focused && WindowFromPoint(PointToScreen(new Point(40,40)))==GetForegroundWindow();
+            RestoreAboveGame(focused && (!leagueFocused || covered));
+        }
+        leagueFocused=focused;
+    }
+
+    void RestoreAboveGame(bool raise)
+    {
+        const int ExtendedStyle = -20, TopmostStyle = 8;
+        const uint NoSize = 1, NoMove = 2, NoActivate = 16;
+        const uint flags=NoSize | NoMove | NoActivate;
+        // Repeating HWND_TOPMOST alone can succeed without restoring WS_EX_TOPMOST.
+        if ((GetWindowLong(Handle, ExtendedStyle) & TopmostStyle)==0) {
+            SetWindowPos(Handle, new IntPtr(-2), 0, 0, 0, 0, flags); // HWND_NOTOPMOST
+            SetWindowPos(Handle, IntPtr.Zero, 0, 0, 0, 0, flags);    // HWND_TOP
+        } else if (!raise) return;
+        SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, flags);
+    }
+
+    internal void TestWindowRecovery()
+    {
+        // Exercise a hidden window without activating it or changing the running app.
+        if (!SetWindowPos(Handle,new IntPtr(-2),0,0,0,0,0x13) || (GetWindowLong(Handle,-20)&8)!=0)
+            throw new Exception("Could not simulate losing topmost");
+        RestoreAboveGame(false);
+        if ((GetWindowLong(Handle,-20)&8)==0) throw new Exception("Topmost recovery failed");
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        shortcutRegistered = RegisterHotKey(Handle, ToggleId, ModControl | ModAlt | ModNoRepeat, (uint)Keys.F);
+        Text = "ARAMuse   /   MAYHEM    ·    Ctrl+Alt+F " + (shortcutRegistered ? "toggle" : "unavailable");
+    }
+
+    protected override void OnHandleDestroyed(EventArgs e)
+    {
+        WatchClicks(false);
+        if (shortcutRegistered) UnregisterHotKey(Handle, ToggleId);
+        shortcutRegistered = false;
+        base.OnHandleDestroyed(e);
+    }
+
+    protected override void WndProc(ref Message m)
+    {
+        if (m.Msg==0x00FF && watching && CardMouse.LeftPressed(m.LParam))
+            CardClick(CardMouse.EventPoint(),Environment.TickCount64);
+        if (m.Msg == WmHotkey && m.WParam == ToggleId && shortcutRegistered)
+        {
+            // Keep the game in focus and the taskbar button available as a fallback.
+            if (Enabled && !editing)
+                ShowWindow(Handle, WindowState == FormWindowState.Minimized
+                    ? ShowNormalNoActivate : ShowMinimizedNoActivate);
+            return;
+        }
+        base.WndProc(ref m);
+    }
+
     static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ARAMuse");
     static readonly string Resources = Path.Combine(AppContext.BaseDirectory,"Resources");
-    static readonly Color Mint = Color.FromArgb(107,237,207);
-    static readonly Color Slate = Color.FromArgb(32,43,62);
-    readonly Engine engine = new(Folder);
+    readonly Engine engine;
     readonly HttpClient client = Game.Client(Path.Combine(Resources,"riotgames.cer"));
     readonly Lazy<Scanner> scanner = new(() => new Scanner());
-    readonly FlowLayoutPanel stack = new() { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown,
-        WrapContents = false, AutoScroll = true, Padding = new Padding(10) };
-    readonly ComboBox mode = ListBoxFor(98), risk = ListBoxFor(110), path = ListBoxFor(170), pin = ListBoxFor(174);
-    readonly CheckBox scan = new() { Text="Scan cards", Width=110, Checked=true };
-    readonly CheckBox online = new() { Text="Online", Width=85 };
-    readonly Label status = Line(38), teams = Line(53), strategy = Line(76), advice = Line(43), buy = Line(66);
-    readonly Button[] cards = new Button[3];
     readonly System.Windows.Forms.Timer tick = new() { Interval=35 };
-    readonly ToolTip hint = new();
+    readonly ToolTip hint = new() { InitialDelay=200, ReshowDelay=80, ShowAlways=true };
     readonly string[] champions, augments;
+    readonly string offline = Path.Combine(Folder,"offline");
     JsonNode? data;
-    bool updating, polling, reading, down, editing;
+    bool polling, reading, down, editing, scan=true, online;
+    bool planOpen=true, cardsOpen=true;
+    string mode="Live", risk="Adaptive";
     int generation, frames;
-    long pollAt, scanAt, clickedAt;
+    long pollAt, scanAt, clickedAt, foldAt;
     int? click;
     Rectangle lastGame;
     string error = "";
 
-    static ComboBox ListBoxFor(int width) => new() { Width=width, DropDownStyle=ComboBoxStyle.DropDownList, DropDownWidth=320 };
-    static Label Line(int height) => new() { Width=354, Height=height, TextAlign=ContentAlignment.MiddleLeft, AutoEllipsis=true };
-    static Button ActionButton(string text,int width,EventHandler action)
+    public Overlay(bool preview=false)
     {
-        var button = new Button { Text=text, Width=width, Height=32, BackColor=Slate, ForeColor=Color.White,
-            FlatStyle=FlatStyle.Flat, Cursor=Cursors.Hand };
-        button.FlatAppearance.BorderSize=0;
-        button.Click += action;
-        return button;
-    }
-    void Row(params Control[] fields)
-    {
-        var row = new FlowLayoutPanel { Width=362, Height=39, WrapContents=false };
-        row.Controls.AddRange(fields);
-        stack.Controls.Add(row);
-    }
-
-    public Overlay()
-    {
-        Text = "ARAMuse   /   MAYHEM";
-        BackColor = Color.FromArgb(14,22,37);
-        ForeColor = Color.WhiteSmoke;
-        Font = new Font("Segoe UI", 10);
-        AutoScaleMode = AutoScaleMode.Dpi;
+        engine = new Engine(preview ? null : Folder);
+        BackColor = Ink;
+        DoubleBuffered = true;
+        AutoScaleMode = AutoScaleMode.None;
+        FormBorderStyle = FormBorderStyle.None;
         TopMost = true;
         StartPosition = FormStartPosition.Manual;
-        var screen = Screen.PrimaryScreen!.WorkingArea;
-        ClientSize = new Size(395,Math.Min(736,screen.Height-65));
-        Location = new Point(screen.Right-Width-12,screen.Top+12);
-        Controls.Add(stack);
         var catalog = JsonNode.Parse(File.ReadAllText(Path.Combine(Resources,"catalog.json")))!;
         string[] Names(string key) => catalog[key]!.AsArray().Select(v=>v!["name"]!.ToString()).Order().ToArray();
         champions = Names("champions");
         augments = Names("augments");
-        mode.Items.AddRange(["Live","Manual","Demo"]);
-        risk.Items.AddRange(["Adaptive","High Roll","Consistent"]);
-        mode.SelectedIndex = risk.SelectedIndex = 0;
-        var opacity = ListBoxFor(121);
-        opacity.Items.AddRange(["100% • Off","85%","70%","55%","40%"]);
-        opacity.SelectedIndex = 0;
-        opacity.SelectedIndexChanged += (_,_) => Opacity = 1 - .15 * opacity.SelectedIndex;
-        Row(mode,risk,opacity);
-        var offline = Path.Combine(Folder,"offline");
-        online.Checked = !File.Exists(offline);
-        online.CheckedChanged += (_,_) => {
-            try {
-                Directory.CreateDirectory(Folder);
-                if (online.Checked) File.Delete(offline);
-                else File.WriteAllText(offline,"");
-            } catch (IOException e) { status.Text = e.Message; }
+        art = new Artwork(catalog);
+        online = !File.Exists(offline);
+        Load += (_,_)=>ResizePanel(true);
+        bool minimized=false;
+        Resize += (_,_)=>{
+            bool restore=minimized && WindowState==FormWindowState.Normal;
+            minimized=WindowState==FormWindowState.Minimized;
+            if (restore) BeginInvoke(()=>ResizePanel());
         };
-        hint.SetToolTip(online,"Check arammayhem.com at match start using your champion ID.");
-        Row(scan,online,ActionButton("Teams",68,(_,_)=>Edit(true)),ActionButton("Cards",67,(_,_)=>Edit(false)));
-        status.ForeColor=Mint;
-        stack.Controls.AddRange([status,teams]);
-        Row(path,pin);
-        stack.Controls.Add(strategy);
-        for (int i=0;i<3;i++)
-        {
-            int slot=i;
-            var card=ActionButton("",351,(_,_)=>Details("cards",slot));
-            card.Height=71;
-            card.TextAlign=ContentAlignment.MiddleLeft;
-            card.Padding=new Padding(7,0,0,0);
-            cards[i]=card;
-            stack.Controls.Add(card);
-        }
-        advice.ForeColor=Mint;
-        stack.Controls.AddRange([advice,buy]);
-        Row(ActionButton("Build · Why?",114,(_,_)=>Details("why")),
-            ActionButton("Timing",84,(_,_)=>Details("timing")),
-            ActionButton("Edit picks",124,(_,_)=>Edit(false)));
-        Row(ActionButton("Next round",112,async (_,_)=>await Send(new {choose=-1})),
-            ActionButton("Tactics",87,(_,_)=>Details("tactics")),
-            ActionButton("Compact",121,(_,_)=>{
-                teams.Visible = strategy.Visible = path.Parent!.Visible = !teams.Visible;
-                ClientSize = new Size(ClientSize.Width,Math.Min(screen.Height-65,
-                    (int)((teams.Visible ? 736 : 555)*DeviceDpi/96.0)));
-            }));
-        Shown += async (_,_)=> { await Send(new {mode="Live"}); tick.Start(); };
-        mode.SelectedIndexChanged += async (_,_)=>{
-            generation++;
-            pollAt=0;
-            frames=0;
-            click=null;
-            error="";
-            await Send(new {mode=mode.Text});
-        };
-        scan.CheckedChanged += async (_,_)=> {
-            click=null;
-            if (scan.Checked) error="";
-            await Send(new {pause=true});
-        };
-        risk.SelectedIndexChanged += async (_,_)=>await Send(new {risk=risk.Text});
-        path.SelectedIndexChanged += async (_,_)=> { if (!updating) await Send(new {route=(path.SelectedItem as Choice)?.Id}); };
-        pin.SelectedIndexChanged += async (_,_)=> { if (!updating) await Send(new {pin=(pin.SelectedItem as Choice)?.Id}); };
+        DpiChanged += (_,_)=>BeginInvoke(()=>ResizePanel());
+        Shown += async (_,_)=> { await Send(new {mode}); if (!IsDisposed) tick.Start(); };
         tick.Tick += Tick;
-        FormClosed += (_,_)=> {
-            tick.Stop();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && !IsDisposed) {
+            WatchClicks(false);
+            tick.Dispose();
             generation++;
             client.Dispose();
             engine.Dispose();
+            hint.Dispose();
+            art.Dispose();
             if (!reading && scanner.IsValueCreated) scanner.Value.Dispose();
-        };
+        }
+        base.Dispose(disposing);
     }
 
-    record Choice(string Id,string Name) { public override string ToString() => Name; }
-    void Choices(ComboBox box,string key,string title,string selected)
+    async void ChangeMode(string next)
     {
-        if (box.DroppedDown) return;
-        var list = data![key]!.AsArray().Select(c=>new Choice(c!["id"]!.ToString(),c["name"]!.ToString()))
-            .Prepend(new Choice("",title)).ToArray();
-        if (!box.Items.Cast<Choice>().SequenceEqual(list)) {
-            box.Items.Clear();
-            box.Items.AddRange(list);
-        }
-        box.SelectedIndex=Math.Max(0,Array.FindIndex(list,c=>c.Id==selected));
+        generation++;
+        mode=next;
+        pollAt=foldAt=0;
+        frames=0;
+        click=null;
+        error="";
+        planOpen=cardsOpen=true;
+        await Send(new {mode,resetDemo=mode=="Demo"});
     }
+
     string[] Values(string key) => data![key]!.AsArray().Select(v=>v!.ToString()).ToArray();
     string Join(string key) => string.Join(" · ",Values(key).Where(v=>v.Length>0));
-    void Render()
+    void Apply(JsonNode result)
     {
-        if (data == null) return;
-        updating=true;
-        try {
-            Choices(path,"paths","Auto path",data["route"]!.ToString());
-            Choices(pin,"strategies","Auto strategy",data["pin"]!.ToString());
-        } finally { updating=false; }
-        var live = data["live"]!.GetValue<bool>();
-        var label = mode.Text!="Live" ? mode.Text : !live ? "Waiting for League" :
-            data["stale"]!.GetValue<bool>() ? "Reconnecting" : $"Live   ·   {frames} frames";
-        status.Text = label + (data["online"]!.ToString()=="" ? "" : "   ·   Online "+data["online"])
-            + "\n" + (error.Length>0 ? error : data["warning"]!.ToString());
-        teams.Text = "Allies   "+Join("allies")+"\nEnemy   "+Join("enemies");
-        strategy.Text = $"{data["style"]}   {data["plan"]}\n{data["action"]}\n{data["spike"]}";
-        for(int i=0;i<3;i++) {
-            var offer=data["offers"]![i]!.ToString();
-            var card=data["cards"]![i]!;
-            bool best=data["best"]!.GetValue<int>()==i;
-            cards[i].ForeColor = best ? Mint : ForeColor;
-            cards[i].Text = offer=="" ? $"  {i+1}   Waiting for card" :
-                $"{(best ? "★ " : "")}{offer}    ·    {card["score"]} fit\n{card["preview"]}\n{card["odds"]}";
+        var previous=data;
+        data=result;
+        AccessibleName="ARAMuse · "+Status;
+        AccessibleDescription=Join("offers")+" | Next buy "+Field("buy")+" | "+Field("build")+" | Picks "+Join("picks");
+        // Arm immediately on confirmation, without waiting for another timer tick.
+        WatchClicks(ShouldWatch);
+        if (result["live"]!.GetValue<bool>() && previous?["live"]?.GetValue<bool>()!=true) {
+            planOpen=true;
+            foldAt=Environment.TickCount64+8000;
         }
-        advice.Text = data["roll"]+"\nPicks   "+Join("picks");
-        var gold=data["gold"]!.GetValue<int>();
-        buy.Text = "Next   "+data["buy"]+(gold<0 ? "" : $"    •    {gold}g held")+"\n"+data["build"];
+        if (previous?["live"]?.GetValue<bool>()==true && !result["live"]!.GetValue<bool>()) {
+            planOpen=cardsOpen=true;
+            foldAt=0;
+        }
+        if (previous!=null && Values("offers")[0]!="" && !JsonNode.DeepEquals(result["offers"],previous["offers"]))
+            cardsOpen=true;
+        if (previous!=null && result["picks"]!.AsArray().Count>previous["picks"]!.AsArray().Count && Values("offers")[0]=="")
+            planOpen=cardsOpen=false;
+        ResizePanel();
     }
+
     async Task Send(object request)
     {
         int before=generation;
         try {
             var result=await engine.Send(request);
             if (before!=generation || IsDisposed) return;
-            data=result;
-            Render();
-        } catch(Exception e) { if (!IsDisposed) status.Text=e.Message; }
+            Apply(result);
+        } catch(Exception e) { if (!IsDisposed) { error=e.Message; Invalidate(); } }
     }
+
     async void Details(string key,int i=-1)
     {
         if(data==null) return;
@@ -270,7 +288,7 @@ sealed class Overlay : Form
         if(dialog.ShowDialog(this)==DialogResult.OK) {
             string[] Read(string[] keys)=>keys.Select(k=>dialog.Controls[k]!.Text).ToArray();
             if(roster) {
-                mode.Text="Manual";
+                mode="Manual"; generation++;
                 await Send(new {mode="Manual",allies=Read(first),enemies=Read(second)});
             } else {
                 var offers=Read(first);
@@ -282,30 +300,33 @@ sealed class Overlay : Form
         editing=false;
     }
 
+    bool ShouldWatch => mode=="Live" && scan && !editing && data?["visible"]?.GetValue<bool>()==true
+        && data["live"]!.GetValue<bool>() && !lastGame.IsEmpty && leagueFocused;
+
     void Tick(object? sender, EventArgs e)
     {
-        if (mode.Text!="Live" || editing) return;
         var now=Environment.TickCount64;
+        KeepAboveLeague(now);
+        if (foldAt!=0 && now>=foldAt && !editing) {
+            foldAt=0;
+            planOpen=false;
+            ResizePanel();
+        }
+        bool track=ShouldWatch;
+        WatchClicks(track);
+        if (mode!="Live" || editing) return;
         if (!polling && now>=pollAt) {
             pollAt=now+4000;
             _=Poll(generation);
         }
-        if (!scan.Checked || data?["live"]?.GetValue<bool>()!=true) return;
-        bool pressed=Game.MouseDown;
-        if (pressed && !down && data["visible"]!.GetValue<bool>() && !lastGame.IsEmpty && Game.Foreground()==lastGame) {
-            var point=Cursor.Position;
-            var band=Scanner.TitleBand(lastGame);
-            var x=.18+.64*(point.X-band.Left)/band.Width;
-            var y=(point.Y-lastGame.Top)/(double)lastGame.Height;
-            int slot=(int)Math.Round((x-.5)/.19)+1;
-            if (slot is >=0 and <=2 && Math.Abs(x-(.31+slot*.19))<.084 && y>.25 && y<.61) {
-                click=slot;
-                clickedAt=now;
-            }
+        if (!scan || data?["live"]?.GetValue<bool>()!=true) return;
+        if (track && !watching) {
+            bool pressed=Game.MouseDown;
+            if (pressed && !down) CardClick(Cursor.Position,now);
+            down=pressed;
         }
-        down=pressed;
         if (!reading && now>=scanAt) {
-            scanAt=now+550;
+            scanAt=now+(track ? 270 : 550);
             _=ReadFrame(generation);
         }
     }
@@ -316,7 +337,7 @@ sealed class Overlay : Form
         try {
             var game=await client.GetFromJsonAsync<JsonElement>("https://127.0.0.1:2999/liveclientdata/allgamedata");
             if (generation!=token) return;
-            await Send(new {game,online=online.Checked});
+            await Send(new {game,online=online});
         }
         catch(Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException) {
             if (generation==token) await Send(new {failed=true,running=Game.Running()});
@@ -336,21 +357,27 @@ sealed class Overlay : Form
                 return;
             }
             lastGame=game;
+            // Associate a click only with a capture started after that click.
+            var nowOfCapture=Environment.TickCount64;
+            var candidate=nowOfCapture-clickedAt<1800?click:null;
+            click=null;
             var lines=await Task.Run(()=>scanner.Value.Read(game));
-            if (generation!=token || !scan.Checked || Game.Foreground()!=game || editing) {
+            if (generation!=token || !scan || Game.Foreground()!=game || editing) {
                 click=null;
                 if (generation==token && !IsDisposed) await Send(new {pause=true});
                 return;
             }
             frames++;
-            var candidate=Environment.TickCount64-clickedAt<1800?click:null;
-            click=null;
+            // Accelerate the second read of a possible trio as well as confirmed offers.
+            if (lines.Count>=3) scanAt=Math.Min(scanAt,nowOfCapture+270);
             await Send(new {lines,click=candidate});
         }
         catch(Exception e) {
             if (IsDisposed) return;
             error="Scan paused · "+e.Message;
-            scan.Checked=false;
+            scan=false;
+            click=null;
+            await Send(new {pause=true});
         }
         finally { reading=false; }
     }
