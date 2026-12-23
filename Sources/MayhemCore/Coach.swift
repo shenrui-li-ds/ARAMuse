@@ -181,11 +181,11 @@ public enum Coach {
             guard let a = db.augment(title), let context else { return Option(stats:nil, score: 0, reasons: []) }
             return context.rate(a)
         }
-        let complete = options.count == 3 && options.allSatisfy { $0.score > 0 } && Set(hand.offers).count == 3
+        let complete = Round.slotCounts.contains(options.count) && options.allSatisfy { $0.score > 0 } && Set(hand.offers).count == options.count
         let winner = complete ? options.indices.max { options[$0].score < options[$1].score } : nil
-        var odds = [RollOdds?](repeating:nil,count:3)
+        var odds = [RollOdds?](repeating:nil,count:options.count)
         var roll: Int?
-        var text = "Fill all three slots to compare."
+        var text = "Fill all slots to compare."
         if let winner, let context {
             var gain = 0.0
             var cache = [String:OfferPool]()
@@ -210,6 +210,6 @@ public enum Coach {
         }
         return Comparison(odds:odds, options: options, best: winner, roll: roll,
                           plan: context?.plan ?? "Connect to a match or enter your champion first.",
-                          alternative: context?.alternative ?? "Press ⌃⌥S when the three cards appear. Use ⌃⌥F to hide or show this panel.", rollText: text)
+                          alternative: context?.alternative ?? "Press ⌃⌥S when the cards appear. Use ⌃⌥F to hide or show this panel.", rollText: text)
     }
 }

@@ -76,9 +76,13 @@ public enum Reader {
         var results = [[String]: CardRow]()
         for (anchor, _) in hits {
             let row = hits.filter { abs($0.0.y-anchor.y) <= 0.038 }
-            guard row.count == 3, Set(row.map(\.1)).count == 3 else { continue }
-            let left = row[1].0.x-row[0].0.x, right = row[2].0.x-row[1].0.x
-            guard min(left,right) > 0.085, abs(left-right) < 0.085 else { continue }
+            guard Round.slotCounts.contains(row.count), Set(row.map(\.1)).count == row.count else { continue }
+            // Reject the offset triple left when either edge of a four-card row is hidden.
+            let span = row[row.count-1].0.x - row[0].0.x
+            let spacing = span / Double(row.count-1)
+            let midpoint = row[0].0.x + span/2
+            guard spacing > 0.085, abs(midpoint-0.5) < spacing*0.32,
+                  row.indices.allSatisfy({ abs(row[$0].0.x - row[0].0.x - Double($0)*spacing) < spacing*0.22 }) else { continue }
             let names = row.map(\.1)
             results[names] = CardRow(titles: names, centers: row.map { CGPoint(x: $0.0.x, y: 1 - $0.0.y) })
         }
@@ -94,7 +98,7 @@ public enum Reader {
         let w = CGFloat(image.width), h = CGFloat(image.height)
         let y: CGFloat = croppedDisplay ? 0.345 : 0.41
         let radius: CGFloat = croppedDisplay ? 0.065 : 0.04
-        let strip = CGRect(x: w*0.18, y: h*(y-radius), width: w*0.64, height: h*radius*2).integral
+        let strip = CGRect(x: w*0.10, y: h*(y-radius), width: w*0.80, height: h*radius*2).integral
         guard let cropped = image.cropping(to: strip) else { return try detect(image) }
         let words = try recognize(cropped)
         if let row = layout(words) {
@@ -103,23 +107,25 @@ public enum Reader {
             })
         }
         if let full = try detect(image) { return full }
-        guard let partial = partialTitles(words, previous: previous) else { return nil }
+        guard let partial = partialTitles(words, previous: previous, width: 0.80) else { return nil }
         return CardRow(titles: partial, centers: [])
     }
 #endif
 
-    // Coordinates are relative to the central 64% title strip. Never infer
+    // Coordinates are relative to the centered title strip. Never infer
     // the covered title or reuse a row without a matching positional anchor.
-    static func partialTitles(_ words: [Word], previous: [String]) -> [String]? {
-        guard previous.count == 3, !previous.contains("") else { return nil }
-        var slots = ["","",""]
+    static func partialTitles(_ words: [Word], previous: [String], width:Double = 0.64) -> [String]? {
+        guard Round.slotCounts.contains(previous.count), !previous.contains("") else { return nil }
+        let middle = Double(previous.count-1)/2
+        let anchors = previous.indices.map { 0.5 + (Double($0)-middle)*0.191/width }
+        var slots = Array(repeating:"",count:previous.count)
         for word in words where word.confidence >= 0.75 && abs(word.y - 0.5) < 0.22 {
             guard let name = Catalog.shared.augment(word.text)?.name,
-                  let i = [0.20,0.50,0.80].firstIndex(where: { abs(word.x - $0) < 0.055 }) else { continue }
+                  let i = anchors.firstIndex(where: { abs(word.x - $0) < 0.035/width }) else { continue }
             guard slots[i].isEmpty else { return nil }
             slots[i] = name
         }
-        guard slots.contains(""), Set(slots).count == 3,
+        guard slots.contains(""), Set(slots).count == previous.count,
               slots.indices.contains(where: { slots[$0] == previous[$0] }) else { return nil }
         return slots
     }
@@ -150,8 +156,8 @@ public struct CardRow {
     public let titles: [String]
     let centers: [CGPoint]
     public func slot(at point: CGPoint, aspect: CGFloat) -> Int? {
-        guard centers.count == 3 else { return nil }
-        let spacing = (centers[2].x - centers[0].x)/2
+        guard Round.slotCounts.contains(centers.count) else { return nil }
+        let spacing = (centers[centers.count-1].x - centers[0].x)/CGFloat(centers.count-1)
         return centers.firstIndex { center in
             abs(center.x-point.x) < spacing*0.45 && abs(center.y-point.y) < spacing*aspect*0.65
         }

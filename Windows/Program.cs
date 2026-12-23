@@ -19,25 +19,37 @@ static class Program
                 var demo = engine.Send(new { mode = "Demo" }).GetAwaiter().GetResult();
                 if (demo["allies"]![0]!.ToString() != "Jinx") throw new Exception("Demo failed");
                 using var scanner = new Scanner();
-                using var image = new Bitmap(1620, 260);
-                string[] names = ["Magic Missile", "Tank Engine", "Critical Rhythm"];
+                using var image = new Bitmap(2160, 290);
+                string[] names = ["Nightstalking", "With Haste", "Arcane Axiom", "BEES!!!"];
                 using (var g = Graphics.FromImage(image))
                 {
                     g.Clear(Color.Black);
                     using var font = new Font("Arial", 30, FontStyle.Bold);
-                    for (int i = 0; i < 3; i++) g.DrawString(names[i],font,Brushes.White,540*i+65,100);
+                    for (int i = 0; i < names.Length; i++)
+                        g.DrawString(names[i],font,Brushes.White,270+540*i-g.MeasureString(names[i],font).Width/2,110);
                 }
                 var words = scanner.Recognize(image);
-                if (!words.Select(w => w.text).SequenceEqual(names))
+                var sample = new {
+                    activePlayer = new { riotId="test" },
+                    allPlayers = new[] { new { riotId="test", team="ORDER", championName="Jinx" } },
+                    gameData = new {gameTime=42, gameMode="KIWI"}
+                };
+                engine.Send(new {mode="Live", game=sample}).GetAwaiter().GetResult();
+                engine.Send(new {lines=words}).GetAwaiter().GetResult();
+                var row = engine.Send(new {lines=words}).GetAwaiter().GetResult();
+                if (!row["offers"]!.AsArray().Select(v=>v!.ToString()).SequenceEqual(names))
                     throw new Exception("OCR failed " + JsonSerializer.Serialize(words));
                 using var panel = new Overlay(true);
-                panel.Preview(demo, args.Contains("--preview"));
+                panel.Preview(demo, row, args.Contains("--preview"));
                 foreach (var game in new[] { new Rectangle(0,0,3440,1440), new Rectangle(-1920,120,1920,1080) }) {
                     var center=game.Left+game.Width/2;
-                    int step=(int)(game.Height*16.0/9*.19);
+                    int step=(int)(game.Height*16.0/9*.191);
                     for (int i=0;i<3;i++)
                         if (CardMouse.Slot(game,new Point(center+(i-1)*step,game.Top+game.Height/2))!=i)
                             throw new Exception("Card alignment failed");
+                    for (int i=0;i<4;i++)
+                        if (CardMouse.Slot(game,new Point(center+(int)((i-1.5)*step),game.Top+game.Height/2),4)!=i)
+                            throw new Exception("Four-card alignment failed");
                     if (CardMouse.Slot(game,new Point(center,game.Top+game.Height*3/4))!=null)
                         throw new Exception("Click outside card accepted");
                 }
@@ -257,7 +269,7 @@ sealed partial class Overlay : Form
         if(name=="") { Edit(false); return; }
         editing=true;
         var choice=MessageBox.Show(this,data[key]![i]!["why"]+"\n\nRecord this pick?",name,MessageBoxButtons.YesNo);
-        if(choice==DialogResult.Yes && data["offers"]![i]!.ToString()==name) await Send(new { choose=i });
+        if(choice==DialogResult.Yes && i<SlotCount && data["offers"]![i]!.ToString()==name) await Send(new { choose=i });
         editing=false;
     }
     async void Edit(bool roster)
@@ -265,7 +277,7 @@ sealed partial class Overlay : Form
         if (data==null) return;
         editing=true;
         using var dialog = new Form { Text=roster ? "Manual teams · your champion first" : "Cards and picks",
-            ClientSize=new Size(335,roster?450:354), StartPosition=FormStartPosition.CenterParent, TopMost=true,
+            ClientSize=new Size(335,roster?450:390), StartPosition=FormStartPosition.CenterParent, TopMost=true,
             AutoScaleMode=AutoScaleMode.Dpi, Font=Font };
         string[] Fields(string key,int count,string label,int offset)
         {
@@ -281,8 +293,8 @@ sealed partial class Overlay : Form
             }
             return Enumerable.Range(0,count).Select(i=>key+i).ToArray();
         }
-        var first=roster?Fields("allies",5,"Ally",0):Fields("offers",3,"Offer",0);
-        var second=roster?Fields("enemies",5,"Enemy",5):Fields("picks",4,"Picked",3);
+        var first=roster?Fields("allies",5,"Ally",0):Fields("offers",4,"Offer",0);
+        var second=roster?Fields("enemies",5,"Enemy",5):Fields("picks",4,"Picked",4);
         var save=new Button { Text=roster?"Use Manual":"Save",Left=186,Top=dialog.ClientSize.Height-46,Width=130,Height=34,DialogResult=DialogResult.OK };
         dialog.Controls.Add(save);
         if(dialog.ShowDialog(this)==DialogResult.OK) {
@@ -292,8 +304,9 @@ sealed partial class Overlay : Form
                 await Send(new {mode="Manual",allies=Read(first),enemies=Read(second)});
             } else {
                 var offers=Read(first);
-                if(offers.Any(x=>x!="") && (offers.Contains("") || offers.Distinct().Count()!=3))
-                    MessageBox.Show(this,"Choose three different offers or clear all three.");
+                if(offers[3]=="") offers=offers[..3];
+                if(offers.Any(x=>x!="") && (offers.Contains("") || offers.Distinct().Count()!=offers.Length))
+                    MessageBox.Show(this,"Choose three or four distinct offers in order, or clear them all.");
                 else await Send(new {offers,picks=Read(second).Where(x=>x!="").ToArray(),choose=offers.Contains("")?(int?)-1:null});
             }
         }
@@ -368,7 +381,7 @@ sealed partial class Overlay : Form
                 return;
             }
             frames++;
-            // Accelerate the second read of a possible trio as well as confirmed offers.
+            // Accelerate the second read of a possible row as well as confirmed offers.
             if (lines.Count>=3) scanAt=Math.Min(scanAt,nowOfCapture+270);
             await Send(new {lines,click=candidate});
         }

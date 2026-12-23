@@ -330,7 +330,7 @@ private struct Offer: View {
     var body: some View {
         let hand = desk.state.hand
         let option = report.options[index]
-        let name = hand.offers[index]
+        let name = index < hand.offers.count ? hand.offers[index] : ""
         let item = db.augment(name)
         let ranking = !desk.stale && !desk.scanning && report.best != nil
         let best = ranking && report.best == index
@@ -344,7 +344,7 @@ private struct Offer: View {
                         .frame(width: 27, height: 30).foregroundStyle(accent)
                         .background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 7))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(name.isEmpty ? "Add \(["left", "middle", "right"][index]) card" : name)
+                        Text(name.isEmpty ? "Add card \(index+1)" : name)
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(name.isEmpty ? frost : Color.white).lineLimit(1).minimumScaleFactor(0.78)
                         if let item {
@@ -360,7 +360,7 @@ private struct Offer: View {
                 .popover(isPresented: $editing) {
                     Search(champion: false, excluded: hand.offers.filter { $0 != name }) { value in
                         desk.discardScan()
-                        desk.state.hand.offers[index] = value
+                        if desk.state.hand.offers.indices.contains(index) { desk.state.hand.offers[index] = value }
                         editing = false
                     }
                 }
@@ -509,7 +509,7 @@ struct Panel: View {
                 eyebrow("AUGMENTS")
                 if session.mode == .live {
                     Text("\(desk.stats.frames) frames · \(desk.stats.rows) reads").font(.caption2).foregroundStyle(frost)
-                        .help("Frames analyzed and frames with three recognized cards")
+                        .help("Frames analyzed and frames with a complete row")
                 }
                 if !session.hand.picks.isEmpty {
                     Text("\(session.hand.picks.count) picked").font(.caption).foregroundStyle(frost)
@@ -520,10 +520,10 @@ struct Panel: View {
                     desk.discardScan()
                     desk.state.hand.choose(nil)
                 }.foregroundStyle(frost).disabled(session.hand.offers.allSatisfy(\.isEmpty))
-                    .help("Clear the three offers without recording a pick")
+                    .help("Clear the offers without recording a pick")
             }
             VStack(spacing: 7) {
-                ForEach(0..<3, id: \.self) { i in Offer(desk: desk, index: i, report: report, preview: plans.previews[i]) }
+                ForEach(session.hand.offers.indices, id: \.self) { i in Offer(desk: desk, index: i, report: report, preview: plans.previews[i]) }
             }
             HStack(alignment: .center, spacing: 8) {
                 Image(systemName: desk.issue != nil ? "exclamationmark.triangle" : "arrow.triangle.2.circlepath")

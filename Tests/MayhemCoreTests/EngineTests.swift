@@ -353,3 +353,55 @@ func actualMatch() async throws {
 private func monitorFailure(_ monitor: inout MatchMonitor,_ running:Bool) -> Bool {
     monitor.failed(running:running)
 }
+
+private let fourTitles = ["Nightstalking","With Haste","Arcane Axiom","BEES!!!"]
+
+@Test func fourCardRound() throws {
+    let words = fourTitles.enumerated().map { Word($0.element,0.213 + 0.191 * Double($0.offset),0.59) }
+    #expect(Reader.row(words) == fourTitles)
+    #expect(Reader.row(Array(words.dropLast())) == nil)
+    #expect(Reader.row(Array(words.dropFirst())) == nil)
+    var hand = Round()
+    var tracker = Tracker()
+    tracker.observe(fourTitles,at:0,hand:&hand)
+    tracker.observe(fourTitles,at:0.5,hand:&hand)
+    #expect(hand.offers == fourTitles)
+    let report = Coach.compare(.demo,hand)
+    #expect(report.options.count == 4)
+    #expect(report.odds.compactMap { $0 }.count == 4)
+    var s = Session()
+    s.teams = .demo
+    s.hand = hand
+    #expect(Shopper.plans(s).previews.count == 4)
+    var log = OfferHistory()
+    let learned = log.record(fourTitles,champion:"Jinx",start:10,round:1)
+    #expect(learned && log.count == 4)
+    let changed = Array(fourTitles.prefix(3)) + ["Critical Rhythm"]
+    tracker.observe(changed,at:1,hand:&hand)
+    tracker.observe(changed,at:1.5,hand:&hand)
+    #expect(hand.spent == [3])
+    #expect(Coach.compare(.demo,hand).best == 3)
+    tracker.click(3,at:1.6)
+    tracker.observe(nil,at:2,hand:&hand)
+    tracker.observe(nil,at:2.4,hand:&hand)
+    #expect(hand.picks == ["Critical Rhythm"])
+    #expect(hand.offers == ["","",""] && hand.spent.isEmpty)
+}
+
+@Test(.enabled(if: ProcessInfo.processInfo.environment["FOUR_CARD_SAMPLE"] != nil))
+func fourCardScreenshot() throws {
+    let path = try #require(ProcessInfo.processInfo.environment["FOUR_CARD_SAMPLE"])
+    let source = try #require(CGImageSourceCreateWithURL(URL(fileURLWithPath:path) as CFURL,nil))
+    let image = try #require(CGImageSourceCreateImageAtIndex(source,0,nil))
+    #expect(try Reader.scan(image) == fourTitles)
+    for cropped in [false,true] {
+        let w = CGFloat(image.width), h = CGFloat(image.height)
+        let area = CGRect(x:0,y:0.21*h,width:w,height:0.58*h)
+        let frame = try #require(cropped ? image.cropping(to:area) : image)
+        let row = try #require(try Reader.detectLive(frame,croppedDisplay:cropped))
+        #expect(row.titles == fourTitles)
+        let aspect = w / CGFloat(frame.height)
+        #expect(row.slot(at:CGPoint(x:0.787,y:cropped ? 0.345 : 0.41),aspect:aspect) == 3)
+        #expect(row.slot(at:CGPoint(x:0.787,y:cropped ? 0.855 : 0.705),aspect:aspect) == nil)
+    }
+}

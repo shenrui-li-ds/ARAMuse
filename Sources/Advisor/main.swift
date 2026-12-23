@@ -135,7 +135,7 @@ final class Advisor {
         if request.pause == true { tracker = Tracker() }
         if state.mode == .live, state.seconds != nil, let lines = request.lines {
             let time = ProcessInfo.processInfo.systemUptime
-            if let index = request.click, (0..<3).contains(index) { tracker.click(index,at:time) }
+            if let index = request.click, state.hand.offers.indices.contains(index) { tracker.click(index,at:time) }
             let words = lines.prefix(60).map { Word($0.text,$0.x,1-$0.y) }
             tracker.observe(Reader.row(words),at:time,hand:&state.hand)
             if let confirmed = tracker.confirmed, let hero = db.champion(state.teams.allies[0]),

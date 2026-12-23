@@ -2,7 +2,8 @@ public struct OverlayLayout: Equatable {
     public var team = true
     public var cards = true
     public private(set) var pendingFold = false
-    public var height: Double { 348 + (team ? 280 : 0) + (cards ? 590 : 0) }
+    private var extraCard = false
+    public var height: Double { 348 + (team ? 280 : 0) + (cards ? (extraCard ? 720 : 590) : 0) }
     public init() {}
 
     public mutating func update(from old: Session, to new: Session) {
@@ -11,6 +12,7 @@ public struct OverlayLayout: Equatable {
             self = Self()
             pendingFold = new.mode == .live && new.seconds != nil
         }
+        extraCard = new.hand.offers.count == 4
         if new.hand.offers.allSatisfy(\.isEmpty) && new.hand.picks.count > old.hand.picks.count {
             team = false
             cards = false

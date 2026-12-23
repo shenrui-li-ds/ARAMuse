@@ -57,14 +57,15 @@ static class CardMouse
         return new Point((short)p,(short)(p>>16));
     }
 
-    public static int? Slot(Rectangle game,Point point)
+    public static int? Slot(Rectangle game,Point point,int count=3)
     {
         if (!game.Contains(point)) return null;
         var band=Scanner.TitleBand(game);
-        var x=.18+.64*(point.X-band.Left)/band.Width;
+        var x=.10+.80*(point.X-band.Left)/band.Width;
         var y=(point.Y-game.Top)/(double)game.Height;
-        int index=(int)Math.Round((x-.5)/.19)+1;
-        return index is >=0 and <=2 && Math.Abs(x-(.31+index*.19))<.085 && y>.225 && y<.635 ? index : null;
+        double left=.5-(count-1)*.191/2;
+        int index=(int)Math.Round((x-left)/.191);
+        return index>=0 && index<count && Math.Abs(x-(left+index*.191))<.085 && y>.225 && y<.635 ? index : null;
     }
 }
 
@@ -91,7 +92,7 @@ sealed partial class Overlay
     {
         if (editing || !scan || mode!="Live" || click!=null || data?["visible"]?.GetValue<bool>()!=true
             || lastGame.IsEmpty || Game.Foreground()!=lastGame) return;
-        if (CardMouse.Slot(lastGame,point) is int slot) {
+        if (CardMouse.Slot(lastGame,point,SlotCount) is int slot) {
             click=slot;
             clickedAt=now;
             scanAt=now;

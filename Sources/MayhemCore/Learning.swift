@@ -38,7 +38,7 @@ public struct OfferHistory: Codable {
     // Match start is estimated from the local game clock. Allow polling jitter on reconnect.
     public mutating func record(_ row:[String], champion:String, start:Double, round:Int) -> Bool {
         let titles = row.filter { !$0.isEmpty }
-        guard row.count == 3, titles.count >= 2, Set(titles).count == titles.count,
+        guard Round.slotCounts.contains(row.count), titles.count >= row.count-1, Set(titles).count == titles.count,
               titles.allSatisfy({ Catalog.shared.augment($0) != nil }),
               Catalog.shared.champion(champion) != nil else { return false }
         if lastChampion != champion || abs((lastStart ?? start) - start) > 45 {

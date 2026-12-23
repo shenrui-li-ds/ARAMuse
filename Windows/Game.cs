@@ -72,7 +72,7 @@ sealed class Scanner : IDisposable
 
     internal List<Title> Read(Rectangle game)
     {
-        // Only the band containing the three titles crosses into the OCR worker.
+        // Only the band containing the card titles crosses into the OCR worker.
         var area = TitleBand(game);
         using var band = new Bitmap(area.Width, area.Height);
         using (var g = Graphics.FromImage(band))
@@ -86,7 +86,7 @@ sealed class Scanner : IDisposable
     internal static Rectangle TitleBand(Rectangle game)
     {
         // HUD elements stay centered on ultrawide displays.
-        int width = (int)(Math.Min(game.Width, game.Height * 16.0 / 9) * .64);
+        int width = (int)(Math.Min(game.Width, game.Height * 16.0 / 9) * .80);
         return new Rectangle(game.Left + (game.Width-width)/2, game.Top + (int)(game.Height * .32),
             width, (int)(game.Height * .19));
     }
@@ -95,33 +95,31 @@ sealed class Scanner : IDisposable
     {
         var hits = new List<Title>();
         // Normalize the title font size across HUD resolutions. Invert light text on dark cards.
-        int width = 540;
-        int height = (int)(width * 3.0 * band.Height / band.Width);
+        int width = 2160;
+        int height = (int)((double)width * band.Height / band.Width);
         using var attrs = new ImageAttributes();
         attrs.SetColorMatrix(new ColorMatrix(new float[][] {
             [-1,0,0,0,0], [0,-1,0,0,0], [0,0,-1,0,0], [0,0,0,1,0], [1,1,1,0,1]
         }));
-        for (int i = 0; i < 3; i++)
+        using var tile = new Bitmap(width, height, PixelFormat.Format24bppRgb);
+        using (var g = Graphics.FromImage(tile))
+            g.DrawImage(band, new Rectangle(0,0,width,height), 0,0,band.Width,band.Height,GraphicsUnit.Pixel,attrs);
+        using var stream = new MemoryStream();
+        tile.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+        using var pix = Pix.LoadFromMemory(stream.ToArray());
+        using var page = engine.Process(pix, PageSegMode.SparseText);
+        using var iterator = page.GetIterator();
+        iterator.Begin();
+        do
         {
-            using var tile = new Bitmap(width, height, PixelFormat.Format24bppRgb);
-            using (var g = Graphics.FromImage(tile))
-                g.DrawImage(band, new Rectangle(0,0,width,height), band.Width*i/3,0,band.Width/3,band.Height,GraphicsUnit.Pixel,attrs);
-            using var stream = new MemoryStream();
-            tile.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
-            using var pix = Pix.LoadFromMemory(stream.ToArray());
-            using var page = engine.Process(pix, PageSegMode.SparseText);
-            using var iterator = page.GetIterator();
-            iterator.Begin();
-            do
-            {
-                const PageIteratorLevel level = PageIteratorLevel.TextLine;
-                var text = iterator.GetText(level)?.Trim();
-                if (string.IsNullOrEmpty(text) || iterator.GetConfidence(level) < 55 ||
-                    !iterator.TryGetBoundingBox(level, out var box)) continue;
-                var y = .32 + .19 * (box.Y1 + box.Y2) / (2.0 * height);
-                hits.Add(new Title(text, .18 + .64*(i+.5)/3, y));
-            } while (iterator.Next(PageIteratorLevel.TextLine));
-        }
+            const PageIteratorLevel level = PageIteratorLevel.TextLine;
+            var text = iterator.GetText(level)?.Trim();
+            if (string.IsNullOrEmpty(text) || iterator.GetConfidence(level) < 55 ||
+                !iterator.TryGetBoundingBox(level, out var box)) continue;
+            var y = .32 + .19 * (box.Y1 + box.Y2) / (2.0 * height);
+            var x = .10 + .80 * (box.X1 + box.X2) / (2.0 * width);
+            hits.Add(new Title(text, x, y));
+        } while (iterator.Next(PageIteratorLevel.TextLine));
         return hits;
     }
 }

@@ -12,7 +12,8 @@ sealed partial class Overlay
     readonly Artwork art;
     const int PanelWidth=420, HeaderHeight=118, PlanHeight=300, ShopHeight=214;
     bool HasCards => data?["offers"]?[0]?.ToString().Length>0;
-    int CardsHeight => HasCards ? 394 : 94;
+    int SlotCount => data?["offers"]?.AsArray().Count ?? 3;
+    int CardsHeight => HasCards ? 70 + 108 * SlotCount : 94;
     int PanelHeight => HeaderHeight + (planOpen ? PlanHeight : 0) + (cardsOpen ? CardsHeight : 0)
         + ShopHeight + (cardsOpen || planOpen ? 65 : 16);
     float scale=1;
@@ -217,14 +218,14 @@ sealed partial class Overlay
         Hit(new(304,y,98,32),"Clear current offers",async ()=>await Send(new {choose=-1}));
         if (!HasCards) {
             Box(g,new(19,y+35,382,49),Slate);
-            LabelText(g,mode=="Live" && scan ? "Waiting for cards   ·   Enter manually  ›" : "Add three cards to compare  ›",
+            LabelText(g,mode=="Live" && scan ? "Waiting for cards   ·   Enter manually  ›" : "Add cards to compare  ›",
                 25,y+59,370,13,Frost,true,Center);
             Hit(new(19,y+35,382,49),"Enter offers manually",()=>Edit(false));
             return;
         }
-        for (int i=0;i<3;i++) Card(g,i,y+36+i*108);
-        LabelText(g,"⟳  "+Field("roll"),19,y+373,382,12.5f,Gold,true);
-        Hit(new(18,y+357,384,33),Field("roll"));
+        for (int i=0;i<SlotCount;i++) Card(g,i,y+36+i*108);
+        LabelText(g,"⟳  "+Field("roll"),19,y+CardsHeight-21,382,12.5f,Gold,true);
+        Hit(new(18,y+CardsHeight-37,384,33),Field("roll"));
     }
 
     void Card(Graphics g,int i,int y)
@@ -302,7 +303,7 @@ sealed partial class Overlay
     void Footer(Graphics g,int y)
     {
         bool demo=mode=="Demo";
-        int slot=Enumerable.Range(0,3).Reverse().FirstOrDefault(i=>!data!["cards"]![i]!["spent"]!.GetValue<bool>(),-1);
+        int slot=Enumerable.Range(0,SlotCount).Reverse().FirstOrDefault(i=>!data!["cards"]![i]!["spent"]!.GetValue<bool>(),-1);
         bool canRoll=HasCards && slot>=0;
         string primary=demo ? canRoll ? $"⟳   Simulate reroll #{slot+1}" : "No rerolls available"
             : mode=="Live" ? scan ? "Ⅱ   Pause scanning" : "▷   Resume scanning" : "Edit teams";
@@ -313,7 +314,7 @@ sealed partial class Overlay
         if (enabled) Hit(first,primary,async ()=>{
             if (demo) {
                 var offers=Values("offers");
-                offers[slot]=new[]{"Recursion","Firebrand","Scopier Weapons"}[slot];
+                offers[slot]=new[]{"Recursion","Firebrand","Scopier Weapons","Magic Missile"}[slot];
                 await Send(new {offers});
             } else if (mode=="Live") ToggleScan();
             else Edit(true);
@@ -325,7 +326,7 @@ sealed partial class Overlay
     }
 
     // Exercise both layouts without starting a live poll, a screen capture or a history write.
-    internal void Preview(JsonNode demo,bool save)
+    internal void Preview(JsonNode demo,JsonNode four,bool save)
     {
         TestOpacityMenu();
         mode="Demo";
@@ -345,6 +346,8 @@ sealed partial class Overlay
         RenderState("picked-windows.png");
         mode="Live";
         planOpen=cardsOpen=true;
+        Apply(four);
+        RenderState("four-windows.png");
         Apply(Task.Run(()=>engine.Send(new {mode})).GetAwaiter().GetResult());
         RenderState("waiting-windows.png");
     }

@@ -185,7 +185,8 @@ extension Strategy {
                     return extras.contains(card) ? 1 : 0
                 }
                 let live = r == first && current.contains(where:{$0 != nil})
-                var row = (0..<3).map { live && current[$0] != nil ? hand.offers[$0] : draw(tier) }
+                let count = live ? current.count : 3
+                var row = (0..<count).map { live && current[$0] != nil ? hand.offers[$0] : draw(tier) }
                 let hold = row.indices.max { value(row[$0]) < value(row[$1]) }!
                 for i in row.indices where !(live && hand.spent.contains(i)) {
                     if i == hold && value(row[i]) > 0 { continue }

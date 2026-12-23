@@ -29,8 +29,8 @@ public struct Tracker {
         if row.contains("") {
             candidate = nil
             visible = false
-            guard row.count == 3, row == last, !hand.offers.contains(""),
-                  row.filter({ !$0.isEmpty }).count == 2,
+            guard row.count == hand.offers.count, row == last, !hand.offers.contains(""),
+                  row.filter({ !$0.isEmpty }).count == row.count-1,
                   row.indices.contains(where: { row[$0] == hand.offers[$0] }) else { return }
             var updated = hand.offers
             for slot in row.indices where !row[slot].isEmpty && !hand.spent.contains(slot) {
@@ -40,8 +40,8 @@ public struct Tracker {
             if hand.offers == updated { confirmed = row.enumerated().map { updated[$0.offset] == $0.element ? $0.element : "" } }
             return
         }
-        // Queued augment rounds can replace all three cards without a blank frame.
-        // Require the same entirely new trio twice. A single-slot reroll cancels the click.
+        // Queued augment rounds can replace all cards without a blank frame.
+        // Require the same entirely new row twice. A single-slot reroll cancels the click.
         let replaced = !hand.offers.contains("") && Set(row).isDisjoint(with: hand.offers)
         if replaced, let pick = candidate, time - pick.time < 3, visible || row == last {
             if row != last { visible = false; return }

@@ -69,3 +69,22 @@ assert.deepEqual(rows[26].offers,next)
 assert.deepEqual(rows[28].picks,['First-Aid Kit','Recursion','Archmage'])
 assert.deepEqual(rows.at(-1).picks,rows[28].picks) // pause clears pending click
 console.log('Advisor smoke test passed')
+
+const four = ['Nightstalking', 'With Haste', 'Arcane Axiom', 'BEES!!!']
+function fourFrame(names) {
+  return {lines: names.map((text,i)=>({text,x:.213+i*.191,y:.41}))}
+}
+const rerolled = [...four.slice(0,3), 'Critical Rhythm']
+const sequence = [{game}, fourFrame(four), fourFrame(four), fourFrame(rerolled), fourFrame(rerolled),
+  {click:3,lines:[]}, {lines:[]}, frame(cards), frame(cards)]
+const fourResult = spawnSync(process.argv[2], [], {
+  input: sequence.map(x=>JSON.stringify(x)).join('\n')+'\n', encoding:'utf8', timeout:60000
+})
+assert.equal(fourResult.status,0,fourResult.stderr)
+const fourRows = fourResult.stdout.trim().split('\n').map(x=>JSON.parse(x))
+assert.deepEqual(fourRows[2].offers,four)
+assert.equal(fourRows[2].cards.length,4)
+assert.equal(fourRows[4].best,3)
+assert.deepEqual(fourRows[6].picks,['Critical Rhythm'])
+assert.deepEqual(fourRows[8].offers,cards)
+console.log('Four-card detection, reroll and pick passed')

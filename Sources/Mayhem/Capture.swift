@@ -12,7 +12,7 @@ enum Capture {
             case .waiting: return "Stream open · Waiting for a fresh game frame."
             case .wrongDisplay: return "Return to fullscreen League on the shared display."
             case .missing: return "No visible League game. Open a match or import an image."
-            case .unclear: return "Couldn’t read three cards. Check the slots or scan again."
+            case .unclear: return "Couldn’t read all cards. Check the slots or scan again."
             case .file: return "Couldn’t read this file. Try PNG or JPEG."
             case .permission: return "Allow Screen Recording for ARAMuse, then reopen it."
             }

@@ -182,6 +182,7 @@ public struct Game {
 }
 
 public struct Round {
+    public static let slotCounts = 3...4
     public var offers: [String]
     public var spent = Set<Int>()
     public var golden = Set<Int>()
@@ -191,7 +192,12 @@ public struct Round {
     public init(_ offers: [String] = ["","",""]) { self.offers = offers }
 
     public mutating func receive(_ next: [String]) {
-        guard next.count == 3, Set(next).count == 3, next.allSatisfy({ Catalog.shared.augment($0) != nil }) else { return }
+        guard Self.slotCounts.contains(next.count), Set(next).count == next.count, next.allSatisfy({ Catalog.shared.augment($0) != nil }) else { return }
+        if next.count != offers.count {
+            choose(nil)
+            offers = next
+            return
+        }
         for i in offers.indices where !offers[i].isEmpty && next[i] != offers[i] {
             previous.insert(offers[i])
             spent.insert(i)
